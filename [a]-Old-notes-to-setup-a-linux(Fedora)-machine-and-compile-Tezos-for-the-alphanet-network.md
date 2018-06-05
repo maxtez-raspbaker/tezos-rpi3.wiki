@@ -35,7 +35,7 @@ Time required:
 Optimistic estimate: a day (skipping the Fedora setup, considering only the time to build up a Tezos node may take few hours/half a day if everything goes more or less smoothly).
 Realistic estimate: several days (with some breaks, and a lot of coffee)
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-1) Download fedora ARM servers minimal instructions here
 Write an image on the SD card using Etcher instructions here
@@ -53,7 +53,7 @@ $ su
 followed by the root password. 
 (NOTE: I do not particularly like the use of the sudo  command)
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-2) Enlarge the root partition
 
@@ -67,7 +67,7 @@ $ resize2fs /dev/mmcblk0p4
 
 $ df -h
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-3) List of active services (link1, link2)
 
@@ -75,7 +75,7 @@ To get an overview of what is running on Fedora, type:
 
 $ systemctl list-units --type=service
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-4) Define the local name of the machine
 
@@ -87,7 +87,7 @@ $ hostnamectl status
 
 where <name-of-the-machine> is the name you have chosen for the Raspberry PI.
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-5) Installation and minimal setup of X11 (X windows) (link1, link2, link3)
 
@@ -124,7 +124,7 @@ $ startx
 
 (NOTE: to copy and paste text in X windows: copy-> highlight the text holding the left button of the mouse, paste-> press the central button of the mouse, text will be passed at the location of the cursor).
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-6) Install few more packages (link1, link2, link3)
 
@@ -146,7 +146,7 @@ to look for open ports:
 
 $ nmap -sT -O localhost
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-7) Get familiar with the firewall and change default access port number of the SSH server (22) to a different number (for example 19899) (link1, link2)
 
@@ -178,7 +178,7 @@ open the file ssh.xml with the editor and replace in <port protocol="tcp" port="
 
 $ systemctl restart firewalld
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-8) Add the new port for ssh to SELinux
 
@@ -202,7 +202,7 @@ or:
 
 sestatus
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-9) Changes in the configuration file of the service enabling the SSH server
 
@@ -222,7 +222,7 @@ Restart the service:
 
 systemctl restart sshd
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-10) Basic general instructions to open ports on the modem and router
 
@@ -236,7 +236,7 @@ On the web-browser type the IP address to access the web interface of the device
 
 In the router a static internal IP address should be set for the Raspberry PI, for example something like 10.0.0.5.  If no router is present the same should be done instead in the modem. Find the port forwarding option and for the machine with IP 10.0.0.5 open the public/private port 19899.
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-11) Setup a static hostname when the Raspberry PI is connected to the internet via a dynamic IP address
 
@@ -282,7 +282,7 @@ to check how it is working:
 
 ddclient -daemon -debug -verbose -noquiet
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-12) Configure the hosts file
 
@@ -295,7 +295,7 @@ where:
 <localname> -> is the name given to the Raspberry PI with the command hostnamectl at the beginning of the installation.
 <hostname> -> is the name registered with the DNS service (e.g. if the domain is <mydomain>.dynu.net  then <hostname> is equal to <mydomain>).
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-13) Access remotely the Raspberry PI using a ssh client
 
@@ -309,7 +309,7 @@ and for the port:
 At the input request for the username provides the name of the user that was defined during the initial installation of Fedora on the Raspberry PI and then input the relative password.
 (NOTE: the computer used to access the Raspberry PI server should not be on the same internet line of the server, basically it should have access internet from a different IP address)
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-14) Access the Raspberry PI using Key-Based authentication instead of password-based login
 
@@ -333,7 +333,7 @@ PasswordAuthentication no
 
 Now to access remotely the Raspberry PI no password will be require if the login is made from the same machine where the RSA key pair was generated.
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-15) Little extra protection against possible intrusions
 
@@ -350,7 +350,7 @@ Finally enable the service on boot:
 
 systemctl enable fail2ban
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 F-16) Final remarks
 
@@ -367,18 +367,18 @@ And to reboot the Raspberry PI:
 shutdown -r now
 
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
+—————————————————————————————————
 Installation of Tezos and related stuff
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
+—————————————————————————————————
 Installation of a Tezos node connected to the alphanet should be simpler using Docker. 
 Unfortunately I could not make it working. Docker CE is recommended with Tezos (see for example here), however Docker CE is not available for Fedora Arm platform (some info). I am not even sure if anyone was able to run Docker CE + Tezos on a Raspberry PI with a different linux distribution. The only solution at the moment is to compile Tezos from scratch using OCaml.
 
 To be honest, I knew nothing about OCaml when I started this project and I know very little know, just enough to  clear the installation process and get through few hiccups along the way. I have applied the following instructions to two Raspberry PI and different issues came up. Anyway in both cases the Tezos node was compiled and installed successfully. Just please be aware that your installation may not necessarily comply exactly with the same steps outlined here, but eventually will work!
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-1) Preliminary step
 
@@ -414,7 +414,7 @@ dnf install pkgconf-pkg-config
 
 dnf install rpcbind
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-2) Enable sudo (I don't like it but is needed)
 
@@ -424,7 +424,7 @@ usermod <user> -a -G wheel
 
 where <user> is the name of the user that has access to the Raspberry PI (<user> is the name assigned during the initial Fedora installation. It will be invoked frequently further below). To activate the change, log out and log in again with the <user> name.
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-3) Set rpcbind at boot and through the firewall
 
@@ -444,7 +444,7 @@ and check that it is enabled:
 
 firewall-cmd --list-all-zones
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-4) Installation of OCaml
 
@@ -465,7 +465,7 @@ opam init --comp= 4.04.2
 this will initialize OPAM and compile OCaml 4.04.2 (the current version of OCaml needed by Tezos). 
 The process may take a while (warning about aspcud could be ignored).
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-5) Install Tezos (part I)
 
@@ -483,7 +483,7 @@ end of the NOTE)
 
 Now type:
 
-opam switch â€œtezosâ€ --alias-of 4.04.2
+opam switch “tezos” --alias-of 4.04.2
 
 eval `opam config env`
 
@@ -506,7 +506,7 @@ make build-deps
 It may take a while but eventually it will fail (guarantee it will fail!).
 (NOTE: there are some warnings related to rsync WARNING Rsync partially failed: symlink has no referent.... So far I have ignored them with no apparent harm).
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-6) Install Tezos (part II): first fix (specific to Fedora distribution)
 
@@ -527,7 +527,7 @@ make build-deps
 (NOTE: this must be the second call of make build-deps because even though the first call failed, it installed some necessary packages that otherwise won't be included when opam depext tezos is commented). 
 If everything goes as planned, after a while it will fail (yes, again) but this time the problem is with a package called uri.
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-7) Install Tezos (part III): specific procedure for any computer with ARM architecture
 
@@ -592,7 +592,7 @@ opam pin add uri uri.1.9.5
 
 By doing this the modified package uri.1.9.5 will be compiled successfully and pinned locally.
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-8) Install Tezos (part IV)
 
@@ -622,7 +622,7 @@ rm -rf .opam
 
 then go back to the beginning and start over the OCaml-OPAM-Tezos installation!!
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-9) Install Tezos (part V)
 
@@ -630,14 +630,14 @@ Final step in /home/<user>/tezos type as user:
 
 make
 
-this should create ðŸ’štezos-node, ðŸ’štezos-client and ðŸ’štezos-protocol-compiler. Check them out:
+this should create 💚tezos-node, 💚tezos-client and 💚tezos-protocol-compiler. Check them out:
 
 ls -l
 
 and see that the three (green) files are there (not the hearts though).
 During the compilation on the first Raspberry PI there was a problem about EndianBigstring in minutils. Thanks to Milo Davis, there is a easy fix. Just edit jbuild in /home/<user>/tezos/src/minutils and add a line following the instruction in the easy fix link.
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-10) To switch to the alphanet branch of the Tezos project AFTER compilation of the source from the main branch
 
@@ -663,7 +663,7 @@ make clean
 
 make
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-11) Open ports for Tezos
 
@@ -681,7 +681,7 @@ systemctl restart firewalld
 
 This may come handy if more than one machine is running Tezos using the same internet line.
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-12) Running the show (first rehearsal)
 
@@ -765,7 +765,7 @@ Here are two links (1 and 2) to see the activities on the Tezos network.
 
 Hopefully with the official release of the network more info in particular about the tezos-client service will be released and a easy front-end for the various commands will be available. In the meantime a web-browser client for Tezos developed by Fredcy is available here.
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-13) Recompile Tezos (e.g. when a new release becomes available)
 
@@ -783,7 +783,7 @@ git checkout alphanet
 
 Now in /home/<user> type:
 
-opam switch â€œtezosâ€ --alias-of 4.04.2
+opam switch “tezos” --alias-of 4.04.2
 
 eval `opam config env`
 
@@ -799,7 +799,7 @@ make
 
 will re-create the 3 green executables, tezos-node, tezos-client and tezos-protocol-compiler.
 
-â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+—————————————————————————————————
 
 T-14) Raspberry PI 3 limitations (work in progress)
 
