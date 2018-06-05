@@ -24,7 +24,7 @@ _Go to page [f] Updates and start downloading the file RPI3-TEZOS-050618.img_
 * [Super easy transition to the zeronet network](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Bb-2%5D-Super-easy-transition-to-the-zeronet-network)
 * [Some unpolished instructions on installing OCaml and compiling Tezos for the alphanet (new May 22 18)](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-alphanet-(new-May-22-18))
 * [Playing with the alphanet (in progress)](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Bd%5D-Playing-with-the-alphanet-(in-progress))
-* [Open discussion about RAM usage](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Bed%5D-Open-discussion-about-RAM-usage)
+* [Open discussion about RAM usage](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Be%5D-Open-discussion-about-RAM-usage)
 <!--- * [About RPI3 on the betanet and mainnet network](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Be%5D-About-RPI3-on-the-betanet-and-mainnet-network) ---> 
 * [Updates](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Bf%5D-Updates)
 
