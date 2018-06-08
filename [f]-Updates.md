@@ -10,7 +10,7 @@ the following script is also needed:
 
 `wget -NO /home/tzuser/tz-switch.sh https://www.dropbox.com/s/sfm3v98pix590we/tz-switch060818.sh`
 
-To install the new Tezos program, please follow the instructions in the previous post (05/18/2018).
+Please make sure you have installed first the latest Fedora F28 (see previous posts). To install the new Tezos program, please follow the instructions in the previous post (05/18/2018).
 
 ***
 ****05/18/2018****: Back to the alphanet (last chance to play with unreal XTZ). From `./home/tzuser` as a user, download the precompiled Tezos for the alphanet here:
