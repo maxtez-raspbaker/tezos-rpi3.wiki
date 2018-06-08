@@ -1,4 +1,5 @@
 ### NEWS
+- ****06/08/18**** Problems on the zeronet, better staying on the alphanet 
 - ****06/06/18**** New precompiled Tezos for the new zeronet (closest version to the incoming betanet), go to Updates [f]
 - ****05/22/18**** New instructions to install OCaml and compile Tezos for the new alphanet on page [c]
 - ****05/18/18**** Back to the alphanet! Grab the new precompiled Tezos for RPI3 on the [f] Updates page
