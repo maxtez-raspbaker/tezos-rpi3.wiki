@@ -2,6 +2,22 @@
 Links to updates files (e.g. new precompiled tezos for the zeronet/alphanet/betanet/mainnet(maybe) network) will be posted here.
 
 ***
+****06/12/2018****:  When the node is started on the zeronet, baking does not happen by default. The baker client and daemon need to be launched. The following scripts (replacing the existing ones) will open and close "tezos-alpha-baker" automatically:
+
+`wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/k4avnjs6x9wyiz4/tz-start061218.sh`
+
+`wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/kiuzkdnm521xh9b/tz-stop061218.sh`
+
+Please note that if no delegate action  (baking/endorsing) is taken for 5 cycles, the baking privilege is deactivated. 
+Find out using this command:
+
+` ./tezos-client rpc get /chains/main/blocks/head/context/delegates/<delegate_public_key_hash>`
+
+To reinstate the delegate, just re-register the key/name of the delegate:  
+
+` ./tezos-client register key <name/key> as delegate`
+
+***
 ****06/08/2018****: The closest Tezos version to the incoming betanet (including the new RPCs commands) is here:
 
 `wget https://www.dropbox.com/s/adw04hzdy9pq738/tz-zero060818.zip`
