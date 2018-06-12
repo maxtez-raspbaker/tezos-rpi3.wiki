@@ -18,7 +18,7 @@ To reinstate the delegate, just re-register the key/name of the delegate:
 ` ./tezos-client register key <name/key> as delegate`
 
 ***
-****06/08/2018****: The closest Tezos version to the incoming betanet (including the new RPCs commands) is here:
+****06/08/2018****: The closest Tezos version to the incoming betanet (which includes the new RPCs commands) is here:
 
 `wget https://www.dropbox.com/s/adw04hzdy9pq738/tz-zero060818.zip`
 
