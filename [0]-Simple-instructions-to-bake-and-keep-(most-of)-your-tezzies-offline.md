@@ -1,5 +1,5 @@
 
-Here are some basic simple instructions to setup the necessary accounts to bake your own tezzies safely. I assume a tezos node is available and accessible, regardless of the OS (with or without docker).
+Here I put some basic simple instructions to setup the necessary accounts to bake your own tezzies safely. I assume a tezos node is available and accessible, regardless of the OS (with or without docker).
 For docker users the commands are slightly different, for example (docker) "_./alphanet.sh client_" is equivalent
 to (no docker) "_./tezos-client_".
 
