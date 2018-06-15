@@ -17,7 +17,7 @@ the first step is to activate one or more [primary accounts]:
 
 `./tezos-client activate account [primary_account] with [dir]/.tezos-client/tz1---initial-wallet----------------.json`
 
-where _[dir]_ is the location of the json file. Then generate a [baking_account]:
+where _[dir]_ is the location of the json file. Then generate an empty [baking_account]:
 
 `./tezos-client gen keys [baking_account]`
 
