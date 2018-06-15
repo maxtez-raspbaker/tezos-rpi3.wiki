@@ -80,7 +80,7 @@ _[ { "name": "[primary_account]",_\
     _"value":_\
       _"unencrypted:edsk3KpR233RzJ9EnZHWr2j9ZV8CYFFkhE6Epj1nQZe3Q55HU48koepM" } ]_
 
-after removing the key:
+after removing the key it looks like this:
 
 _[ { "name": "baking_account]",_\
     _"value":_\
