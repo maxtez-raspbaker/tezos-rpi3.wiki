@@ -12,7 +12,7 @@ The rest of the tezzies are transferred from the [primary_account] to another ac
 Once the private key of the [primary_account] is removed from the tezos node, it is possible to move or "steal" the tezzies stored in the [secondary_account] while they are still contributing to the rolls entitled for baking.
 
 Here is how it is done.\
-After acquiring a json file (betanet) or multiple json files (zeronet),
+After acquiring a json file (betanet, your ICO contribution) or multiple json files (zeronet, free xtz from the faucet),
 the first step is to activate one or more [primary accounts]:
 
 `./tezos-client activate account [primary_account] with [dir]/.tezos-client/tz1---initial-wallet----------------.json`
