@@ -105,7 +105,7 @@ _{ "balance": "2000000002", "frozen_balance": "0",_\
   _"grace_period": 63 }_
 
 where _balance_ is the xtz in the [baking_account] (2000 xtz), _delegated balance_ the xtz from the [secondary_account] (18000 xtz) and _staking balance_ is the sum of the two (20000 xtz) which is the actual amount considered for baking (2 rolls).
-_Grace period_ is the cycle at which the [baking_account] is no longer considered an active baker. It may happen if no baking/endorsing activities are registered for 5 cycles. If this is the case then simply re-register the delegate account:\
+_Grace period_ is the cycle at which the [baking_account] is no longer considered an active baker. It can happen when no baking/endorsing activities are registered for 5 cycles. If this is the case, then simply re-register the delegate account:\
 `./tezos-client register key [baking_account] as delegate`
 
 On the zeronet it takes at least 15hrs to have the delegate process activated.
