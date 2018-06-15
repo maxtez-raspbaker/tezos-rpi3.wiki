@@ -110,8 +110,8 @@ _Grace period_ is the cycle at which the [baking_account] is no longer considere
 
 On the zeronet it takes at least 15hrs to have the delegate process activated.
 On the betanet it takes ~3 weeks. Until then the [baking_account] will have only the deposit funds
-(in the example above 2000 xtz) and the account won't be selected for baking or endorsing (no rolls no baking).
-The tezos block explorer _tzscan_ gives a nice overview of the [baking_account],
+(in the example above 2000 xtz) and the account won't be selected for baking or endorsing (no rolls, no baking).
+The Tezos block explorer _tzscan.io_ gives a nice overview of the [baking_account],
 the current web-link on the zeronet is something like this:\
 `http://zeronet.tzscan.io/tz1------[baking-account]-----------`
 
