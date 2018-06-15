@@ -9,7 +9,7 @@ it is called an "implicit account") secured offline.
 Only a fraction of the total tezzies that are needed for the bonds are kept online in a different account,
 which is called [baking_account] (another implicit account).
 The rest of the tezzies are transferred from the [primary_account] to another account [secondary_account] (in the Tezos Dev Res it is called an "originated account or contract") which is managed by the [primary_account] but delegated to the [baking_account].
-Once the private key of the [primary_account] is removed from the tezos node, it is impossible to move/"steal" the tezzies stored in the [secondary_account] while they are still contributing to the rolls entitled for baking.
+Once the private key of the [primary_account] is removed from the tezos node, it is possible to move or "steal" the tezzies stored in the [secondary_account] while they are still contributing to the rolls entitled for baking.
 
 Here is how it is done.\
 After acquiring a json file (betanet) or multiple json files (zeronet),
