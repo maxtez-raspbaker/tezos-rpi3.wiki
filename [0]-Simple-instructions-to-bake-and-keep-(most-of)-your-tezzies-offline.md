@@ -113,7 +113,7 @@ On the betanet it takes ~3 weeks. Until then the [baking_account] will have only
 (in the example above 2000 xtz) and the account won't be selected for baking or endorsing (no rolls, no baking).
 The Tezos block explorer _tzscan.io_ gives a nice overview of the [baking_account],
 the current web-link on the zeronet is something like this:\
-_http://zeronet.tzscan.io/tz1------[baking-account]-----------_
+_zeronet.tzscan.io/tz1------[baking-account]-----------_
 
 When the node is selected for baking/endorsing the previous `rpc get` command will create an output similar to this:
 
