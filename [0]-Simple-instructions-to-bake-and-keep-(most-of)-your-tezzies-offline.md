@@ -9,7 +9,7 @@ it is called an "implicit account") secured offline.
 Only a fraction of the total tezzies that are needed for the bonds are kept online in a different account,
 which is called [baking_account] (another implicit account).
 The rest of the tezzies are transferred from the [primary_account] to another account [secondary_account] (in the Tezos Dev Res it is called an "originated account or contract") which is managed by the [primary_account] but delegated to the [baking_account].
-Once the private key of the [primary_account] is removed from the tezos node, it is possible to move or "steal" the tezzies stored in the [secondary_account] while they are still contributing to the rolls entitled for baking.
+Once the private key of the [primary_account] is removed from the tezos node, it is impossible to move or "steal" the tezzies stored in the [secondary_account] while they are still contributing to the rolls entitled for baking.
 
 Here is how it is done.\
 After acquiring a json file (betanet, your ICO contribution) or multiple json files (zeronet, free xtz from the faucet),
@@ -24,7 +24,7 @@ where _[dir]_ is the location of the json file. Then generate an empty [baking_a
 These commands will create a pair of keys for each account. The private and secret keys of these two accounts are stored in the files _secret_keys_, _public_keys_ and _public_key_hash_ located in in folder _/.tezos-client_. At this point a certain amount of tezzies are transferred to
 the [baking_account] to cover for the various deposits that may be needed.
 How much? hard to say precisely, one can start with a certain amount
-and while the node is running see if it is too much or too little, then adjust accordingly (the so-called empirical approach).
+and, while the node is running, see if it is too much or too little, then adjust accordingly (the so-called empirical approach).
 In the following example let's assume that the [primary_account]s has/have 20000 xtz in total and
 10% is put out for bonds with the following command:
 
@@ -55,7 +55,7 @@ and check again the balance:
 `./tezos-client get balance for [secondary_account]`
 
 
-Additional info with these commands:\
+Additional info are provided by these commands:\
 `./tezos-client list known identities`
 
 the output is something like this:\
@@ -125,7 +125,7 @@ _{ "balance": "1940000002", "frozen_balance": "64000000",_\
   _"delegated_balance": "18000000000", "deactivated": false,_\
   _"grace_period": 67 }_
 
-where the _frozen balance_ is 64 xtz and the _reward_ for this particular block endorsement is 2 xtz.
+where the _frozen balance_ taken from the [baking_account] is 64 xtz and the _reward_ for this particular block endorsement is 2 xtz.
 
 Work in progress:\
 The secret key of the [baking_account] is vulnerable because it is still stored in the tezos node unless it is manually moved in/out when a deposit is required. Assuming that the node cannot be accessed remotely (secure measure), it would be nice to have a strategy to protect the secret key somehow.
