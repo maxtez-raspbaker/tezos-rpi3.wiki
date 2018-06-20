@@ -63,13 +63,15 @@ To save some space remove any OCaml version that is not 4.06.1, for example:
 
 ***
 
-**Part II** Compile and install Tezos (alphanet) \
+**Part II** Compile and install Tezos (alphanet/zeronet) \
 The procedure to compile and install tezos is much smoother than before. To get Tezos for the alphanet, as a _user_ move to this location _/home/tzuser_ and remove any existing folder named _/home/tzuser/tezos_:\
 `rm -rf tezos`
 
 then get the latest copy of tezos for the alphanet:
 
-`git clone -b alphanet https://gitlab.com/tezos/tezos.git`
+`git clone -b alphanet https://gitlab.com/tezos/tezos.git`\
+or\
+`git clone -b zeronet https://gitlab.com/tezos/tezos.git`\
 
 (note in the image file "RPI3-TEZOS-050618.img" for F28, the default user name is _tzuser_)\
 Install manually the following library :
@@ -87,6 +89,11 @@ and then
 
 The last two steps should be completed without errors (verified on 05/18/18). Look in the folder _/home/tzuser/tezos_ for the green light! e.g. _tezos-node_, _tezos-client_ and few others.
 
+[**Edit 06/20/18**] for the zeronet version, two Fedora packages need to be installed before compiling tezos. As a super-user:
+
+`dnf install hidapi`\
+and\
+`dnf install hidapi-devel`
 
 
 
