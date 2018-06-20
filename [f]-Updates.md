@@ -2,6 +2,23 @@
 Links to updates files (e.g. new precompiled tezos for the zeronet/alphanet/betanet/mainnet(maybe) network) will be posted here.
 
 ***
+****06/20/2018****:  Here is the latest Tezos for the zeronet. All the necessary files are here (to be downloaded as a user _tzuser_ from the home folder _/home/tzuser_). Replace old files and scripts if necessary:
+
+`wget https://www.dropbox.com/s/nv7y9w8sof9qacb/tz-zero062018.zip`
+
+`wget -NO /home/tzuser/tz-switch.sh https://www.dropbox.com/s/5chqz5co0ty2qv2/tz-switch062018.sh`
+
+`wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/rnyoidhxk5dm6xy/tz-start062018.sh`
+
+`wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/xq97w3cui9r8kkj/tz-stop062018.sh`
+
+As usual, run the script `./tz-switch.sh` to install tezos and use the new scripts `tz_start.sh` and `tz_stop.sh` to start/stop _tezos-node_, _tezos-client_ and _tezos-alpha-baker_.
+Please let me know if there is any trouble running the node. It may be necessary to install a couple of Fedora packages.
+
+Also keep Fedora OS updated with:\
+`sudo dnf upgrade`
+
+***
 ****06/12/2018****:  When the node is started on the zeronet, baking does not happen by default. The baker client and daemon need to be launched. The following scripts (replacing the existing ones) will open and close "tezos-alpha-baker" automatically:
 
 `wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/k4avnjs6x9wyiz4/tz-start061218.sh`
