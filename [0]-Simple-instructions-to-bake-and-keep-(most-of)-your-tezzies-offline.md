@@ -5,10 +5,10 @@ to (no docker) "_./tezos-client_".
 
 First an overview of the task. The idea is to have a 
 [primary_account] (in the [Tezos Dev Res](http://doc.tzalpha.net/introduction/alphanet.html#how-to-bake-on-the-alphanet) 
-it is called an "implicit account") secured offline.
+it is of a type called "implicit") secured offline.
 Only a fraction of the total tezzies that are needed for the bonds are kept online in a different account,
 which is called [baking_account] (another implicit account).
-The rest of the tezzies are transferred from the [primary_account] to another account [secondary_account] (in the Tezos Dev Res it is called an "originated account or contract") which is managed by the [primary_account] but delegated to the [baking_account].
+The rest of the tezzies are transferred from the [primary_account] to another account [secondary_account] (in the Tezos Dev Res it is of a type called "originated" also called "contract") which is managed by the [primary_account] but delegated to the [baking_account].
 Once the private key of the [primary_account] is removed from the tezos node, it is impossible to move or "steal" the tezzies stored in the [secondary_account] while they are still contributing to the rolls entitled for baking.
 
 Here is how it is done.\
@@ -21,7 +21,7 @@ where _[dir]_ is the location of the json file. Then generate an empty [baking_a
 
 `./tezos-client gen keys [baking_account]`
 
-These commands will create a pair of keys for each account. The private and secret keys of these two accounts are stored in the files _secret_keys_, _public_keys_ and _public_key_hash_ located in in folder _/.tezos-client_. At this point a certain amount of tezzies are transferred to
+These commands will create a pair of keys for each account. The public and secret keys of these two accounts are stored in the files _secret_keys_, _public_keys_ and _public_key_hash_ located in in folder _/.tezos-client_. At this point a certain amount of tezzies are transferred to
 the [baking_account] to cover for the various deposits that may be needed.
 How much? hard to say precisely, one can start with a certain amount
 and, while the node is running, see if it is too much or too little, then adjust accordingly (the so-called empirical approach).
@@ -128,5 +128,5 @@ _{ "balance": "1940000002", "frozen_balance": "64000000",_\
 where the _frozen balance_ taken from the [baking_account] is 64 xtz and the _reward_ for this particular block endorsement is 2 xtz.
 
 Work in progress:\
-The secret key of the [baking_account] is vulnerable because it is still stored in the tezos node unless it is manually moved in/out when a deposit is required. Assuming that the node cannot be accessed remotely (secure measure), it would be nice to have a strategy to protect the secret key somehow.
+The secret key of the [baking_account] is potentially vulnerable because it is still stored in the tezos node unless it is manually moved in/out when a deposit is required. Assuming that the node cannot be accessed remotely (ssh disabled for security), it would be nice to have a strategy to protect the secret key. Here are few options to be explored. Invisible file controlled by a non-baking user. Move the key to a different node within a local network, password protected steganography
 
