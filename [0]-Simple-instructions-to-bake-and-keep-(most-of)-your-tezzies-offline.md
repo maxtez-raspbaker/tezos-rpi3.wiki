@@ -39,7 +39,7 @@ At this point the [baking_account] needs to be registered for baking:
 
 `./tezos-client register key [baking_account] as delegate`
 
-Now the tricky part. We transfer the rest of the xtz in a [secondary_account] that is delegated to the [baking_account] but the manager, who has control over it, is still the [primary_account]. This is the command that will do the job:
+Now the tricky part. We transfer the rest of the xtz in a [secondary_account] that is delegated to the [baking_account] but the manager, who has control over the [secondary_account], is still the [primary_account]. This is the command that will do the job:
 
 `./tezos-client originate account [secondary_account] for [primary_account] transferring 18000 from [primary_account] --delegate [baking_account]`
 
@@ -128,5 +128,5 @@ _{ "balance": "1940000002", "frozen_balance": "64000000",_\
 where the _frozen balance_ taken from the [baking_account] is 64 xtz and the _reward_ for this particular block endorsement is 2 xtz.
 
 Work in progress:\
-The secret key of the [baking_account] is potentially vulnerable because it is still stored in the tezos node unless it is manually moved in/out when a deposit is required. Assuming that the node cannot be accessed remotely (ssh disabled for security), it would be nice to have a strategy to protect the secret key. Here are few options to be explored. Invisible file controlled by a non-baking user. Move the key to a different node within a local network. Password protected steganography. All these option should be automated using a crontab script.
+The secret key of the [baking_account] is potentially vulnerable because it is still stored in the tezos node, unless it is manually moved in/out when a deposit is required. Assuming that the node cannot be accessed remotely (ssh disabled for security), it would be nice to have a strategy to protect the secret key. Here are few options to be explored. Invisible file controlled by a non-baking user. Move the key to a different node within a local network. Password protected steganography. All these option should be automated using a crontab script.
 
