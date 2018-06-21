@@ -1,5 +1,5 @@
 ### NEWS
-- ****06/21/18**** Page [0]
+- ****06/21/18**** Page [0] Simple instructions to bake and keep (most of) your tezzies offline
 - ****06/20/18**** New Tezos for the zeronet. All necessary files and scripts are included in the [f] Updates page.
 - ****06/12/18**** Baking on the zeronet? please go to the update page and get the new scripts _tz-start.sh_ and _tz-stop.sh_ 
 - ****06/08/18**** New precompiled Tezos for the zeronet (closest version to the incoming betanet with new RPCs), go to [f] Updates
