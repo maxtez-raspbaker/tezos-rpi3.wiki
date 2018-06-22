@@ -12,7 +12,7 @@ Links to updates files (e.g. new precompiled tezos for the zeronet/alphanet/beta
 
 `wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/xq97w3cui9r8kkj/tz-stop062018.sh`
 
-As usual, run the script `./tz-switch.sh` to install tezos and use the new scripts `tz_start.sh` and `tz_stop.sh` to start/stop _tezos-node_, _tezos-client_ and _tezos-alpha-baker_.
+As usual, run the script `./tz-switch.sh` to install tezos and use the new scripts `tz_start.sh` and `tz_stop.sh` to start/stop _tezos-node_, _tezos-client_, _tezos-alpha-baker_ and _tezos-alpha-endorser_.
 Please let me know if there is any trouble running the node. It may be necessary to install a couple of Fedora packages.
 
 Also keep Fedora OS updated with:\
