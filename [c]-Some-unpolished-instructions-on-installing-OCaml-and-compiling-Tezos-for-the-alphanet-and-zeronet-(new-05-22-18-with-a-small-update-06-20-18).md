@@ -71,7 +71,7 @@ then get the latest copy of tezos for the alphanet:
 
 `git clone -b alphanet https://gitlab.com/tezos/tezos.git`\
 or\
-`git clone -b zeronet https://gitlab.com/tezos/tezos.git`\
+`git clone -b zeronet https://gitlab.com/tezos/tezos.git`
 
 (note in the image file "RPI3-TEZOS-050618.img" for F28, the default user name is _tzuser_)\
 Install manually the following library :
