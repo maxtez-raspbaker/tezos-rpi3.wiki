@@ -2,7 +2,18 @@
 Links to updates files (e.g. new precompiled tezos for the zeronet/alphanet/betanet/mainnet(maybe) network) will be posted here.
 
 ***
-****06/27/2018****:  Possibly the **last** version of Tezos on the zeronet (instructions can be found the previous posts):
+****06/29/2018****:  THE **last** version of Tezos on the zeronet (instructions can be found the previous posts):
+
+`wget coming...`
+
+`wget -NO /home/tzuser/tz-switch.sh https://www.dropbox.com/s/jgjs74rsk85vnh7/tz-switch062918.sh`
+
+`wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/48ahsjo9fau6j9v/tz-start062918.sh`
+
+`wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/fcbx2gza3saa5d1/tz-stop062918.sh`
+
+***
+****06/27/2018****:  The one before the **last** version of Tezos on the zeronet (instructions can be found the previous posts):
 
 `wget https://www.dropbox.com/s/pupb5b2ylk0egxu/tz-zero062718.zip`
 
