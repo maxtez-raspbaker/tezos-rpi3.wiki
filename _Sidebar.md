@@ -1,5 +1,5 @@
 ### NEWS
-- ****06/27/18**** The **last** Tezos for the zeronet is here. All necessary files and scripts are included in the [f] Updates page.
+- ****06/27/18**** The **last** Tezos for the zeronet is here. All necessary files and scripts are included in the [f] Updates page (revised 06/28/18).
 - ****06/24/18**** New Tezos for the zeronet. All necessary files and scripts are included in the [f] Updates page.
 - ****06/22/18**** Please re-download the scripts _tz-start.sh_ and _tz-stop.sh_ (now they also include endorsing)
 - ****06/21/18**** Page [0] Simple instructions to bake and keep (most of) your tezzies offline
