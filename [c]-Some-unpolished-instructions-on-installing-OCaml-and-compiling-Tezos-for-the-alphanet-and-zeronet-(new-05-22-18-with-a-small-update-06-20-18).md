@@ -27,7 +27,7 @@ Use the commands given above to make sure that Opam 2.0.0 and OCaml 4.06.1 are i
 \
 In case Opam 2.0.0 is not installed (find out with `opam config list`), then as a _root/superuser_ type:
 
-`wget https://github.com/ocaml/opam/releases/download/2.0.0-rc/opam-2.0.0-rc-armhf-linux`
+`wget https://github.com/ocaml/opam/releases/download/2.0.0-rc3/opam-2.0.0-rc3-armhf-linux`
 
 and\
 `cp opam-2.0.0-rc-armhf-linux /usr/local/bin/opam`
