@@ -12,6 +12,8 @@ Links to updates files (e.g. new precompiled tezos for the zeronet/alphanet/beta
 
 `wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/cwydg3xondldohp/tz-stop062718.sh`
 
+Note _tz-zero062718.zip_ is based on the latest Tezos for zeronet (06/28/18).
+
 ***
 ****06/24/2018****:  Same as the previous post, just new files here:
 
