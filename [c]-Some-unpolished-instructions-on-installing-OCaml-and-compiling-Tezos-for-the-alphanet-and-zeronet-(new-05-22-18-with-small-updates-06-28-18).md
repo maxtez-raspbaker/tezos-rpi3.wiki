@@ -39,7 +39,7 @@ then as a _user_ type:
 \
 \
 \
-In case OCaml 4.06.1 is not the default version (find out with `opam show`), then as a _user_ type:
+In case OCaml 4.06.1 is not the default version (find out with `opam switch list`), then as a _user_ type:
 
 `opam switch 4.06.1`
 
