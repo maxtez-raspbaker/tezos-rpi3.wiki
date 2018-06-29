@@ -89,12 +89,12 @@ and then
 
 The last two steps should be completed without errors (verified on 05/18/18). Look in the folder _/home/tzuser/tezos_ for the green light! e.g. _tezos-node_, _tezos-client_ and few others.
 
-[**Edit 06/20/18**] for the zeronet version, three Fedora packages need to be installed before compiling tezos. As a super-user type:
+[**Edit 06/29/18**] for the zeronet version, three Fedora packages need to be installed before compiling tezos. As a super-user type:
 
 `dnf install hidapi`\
 \
 `dnf install hidapi-devel`\
-and\
+\
 `dnf install bubblewrap`
 
 
