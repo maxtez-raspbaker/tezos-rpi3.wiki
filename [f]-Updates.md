@@ -4,7 +4,7 @@ Links to updates files (e.g. new precompiled tezos for the zeronet/alphanet/beta
 ***
 ****06/29/2018****:  THE **last** version of Tezos on the zeronet (instructions can be found the previous posts):
 
-`wget coming...`
+`wget https://www.dropbox.com/s/9wgye5gla1u88hu/tz-zero062918.zip`
 
 `wget -NO /home/tzuser/tz-switch.sh https://www.dropbox.com/s/jgjs74rsk85vnh7/tz-switch062918.sh`
 
