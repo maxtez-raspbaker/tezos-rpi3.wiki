@@ -134,7 +134,7 @@ _{ "balance": "1940000002", "frozen_balance": "64000000",_\
 
 where the _frozen balance_ taken from the [baking_account] is 64 xtz and the _reward_ for this particular block endorsement is 2 xtz.
 
-Final note: since the baking account is password encrypted, the programs _tezos-alpha-baking_ and _tezos-alpha-endorsing_, which manage the baking and endorsing operations, will require to input the password to access the funds in the baking_account at the time the block is the most recent on the blockchain.
+Final note: since the baking account is password encrypted, the programs _tezos-alpha-baking_ and _tezos-alpha-endorsing_, which manage the baking and endorsing operations, will require to input the password to access the funds in the baking_account at the time the selected block is the most recent on the blockchain.
 
 Work in progress:\
 The secret key of the [baking_account] is potentially vulnerable because it is still stored in the tezos node, unless it is manually moved in/out when a deposit is required. Assuming that the node cannot be accessed remotely (ssh disabled for security), it would be nice to have a strategy to protect the secret key. Here are few options to be explored. Invisible file controlled by a non-baking user. Move the key to a different node within a local network. Password protected steganography. All these options should be automated using a crontab script.
