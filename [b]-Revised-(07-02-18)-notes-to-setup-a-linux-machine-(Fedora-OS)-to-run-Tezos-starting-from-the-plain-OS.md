@@ -3,7 +3,7 @@ Please Note: The following steps are revised notes that includes only the setup 
 
 ***
 
-### **Step by step setup of a Raspberry Pi 3 with Fedora OS (instructions to install Opam, OCaml and Tezos on a different page)**
+### **Step by step setup of a Raspberry Pi 3 with Fedora OS (instructions to install Opam, OCaml and Tezos can be found on page [c])**
 
 The following instructions will prepare a Raspberry PI 3 Model B to run a Tezos node. The main features are:
 
@@ -11,7 +11,7 @@ The following instructions will prepare a Raspberry PI 3 Model B to run a Tezos 
 - only ssh server will be available to access the machine remotely through a non-standard port, firewall enabled.
 - setup of the DNS service and a domain for the Raspberry PI when the ISP assigns only a dynamic IP address for internet access.
 
-(use of ssh is not recommended for security reasons. In cans the steps involving the setup of the ssh service can be skipped).
+(use of ssh is not recommended for security reasons. In case the steps involving the setup of the ssh service can be skipped).
 
 I try to provide detailed instructions (mainly on "how" rather than "why" of the various commands) assuming minimal knowledge of the subjects. Time to complete the project may vary depending on experience. Links to additional info are posted along the way. For further details and/or for better understanding of the various commands, web-browsing of the internet is the best option.
 There is only one specific requirement before starting, that is to have some familiarity with a command-line based text editor for linux (some editors [here](https://www.tecmint.com/best-open-source-linux-text-editors/)). My editor of choice is Vi mainly because it is preinstalled in all linux distributions ([quick tutorial](https://www.tutorialspoint.com/unix/unix-vi-editor.htm)). 
@@ -25,7 +25,7 @@ I assume all this is in hand:
     Micro SD card (some options [here](http://www.pidramble.com/wiki/benchmarks/microsd-cards))
     The one I have is a Samsung MB-MC32GA/EU 32GB EVO Plus Micro SD UHS-I Card (speed up to 95MB/s).
 
-Similar steps can be applied using a different OS (e.g. Raspbian, Ubuntu, etc), the commands and the name of the packages may be slightly different.
+Similar steps can be applied using a different OS (e.g. Raspbian, Ubuntu, etc), the commands and the name of the packages may be slightly different.\
 —————————————————————————————————
 
 F-1) Download fedora ARM servers minimal instructions [here](https://arm.fedoraproject.org/)
@@ -425,5 +425,5 @@ shutdown -r now
 
 —————————————————————————————————
 
-Installation of Tezos and related stuff on a different page.\
+Installation of Opam, OCaml and Tezos on page [c].\
 —————————————————————————————————
