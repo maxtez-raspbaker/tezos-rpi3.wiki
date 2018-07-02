@@ -1,5 +1,5 @@
 
-Please Note: the notes are a short version of some instructions that includes only the setup of the linux. Original notes available [here](https://stackedit.io/viewer#!provider=gist&gistId=de093464b378455ed9a32958f4c57364&filename=RaspberryPI-Tezos.md)
+Please Note: The following steps are revised notes that includes only the setup of the OS. The OLD original instructions are available [here](https://stackedit.io/viewer#!provider=gist&gistId=de093464b378455ed9a32958f4c57364&filename=RaspberryPI-Tezos.md)
 
 ***
 
