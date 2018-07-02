@@ -18,7 +18,7 @@ or
 
 
 <!--- * We have started gathering all the info about our experience on running a node on RPI3 that were scattered since December 2017.  --->
-#### tezos-RPI3 notes (the list of pages is available clicking the button "*pages*" on the upper right side)
+#### tezos-RPI3 notes (the list of pages is available clicking the button "*Pages*" on the upper right side)
 
 * [[0] Simple instructions to bake and keep (most of) your tezzies offline](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5B0%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline)
 * [[a] Instructions to install Fedora(OS) tuned for Tezos from an image file and compile the Tezos program (zeronet or betanet)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora(OS)-tuned-for-Tezos-from-an-image-file-and-compile-the-Tezos-program-(zeronet-or-betanet))
