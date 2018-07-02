@@ -9,12 +9,13 @@ Looking for info or willing to share your experience about Tezos self-delegation
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Tezos + RPI3 is possible, it is real and it is simple!
 
-#### Major renovation of this wiki under way. 
+#### Major renovation of this wiki is under way. 
 ***
 To run a Tezos node with RPI3 two options are described in this wiki:
-* Install the linux OS of your choice (page [b]) and use the instructions on page [c] to compile and install Opam, OCaml and Tezos (zeronet/betanet)
+* Download the image file of Fedora 28 tuned for Tezos and follow simple instructions to compile Tezos (zeronet/betanet) on page [a]
 or 
-* Download the image file of Fedora 28 and follow simple instructions to compile Tezos (zeronet/betanet), page [a]
+* Install the linux OS of your choice (some notes on page [b]) and use the instructions on page [c] to compile and install Opam, OCaml and Tezos (zeronet/betanet)
+
 
 <!--- * We have started gathering all the info about our experience on running a node on RPI3 that were scattered since December 2017.  --->
 ## tezos-RPI3 notes
