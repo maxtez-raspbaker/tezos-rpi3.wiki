@@ -13,11 +13,13 @@ Looking for info or willing to share your experience about Tezos self-delegation
 ***
 To run a Tezos node with RPI3 two options are described in this wiki:
 * Download the image file of Fedora 28 tuned for Tezos and follow simple instructions to compile Tezos (zeronet/betanet) on page [a]\
-or 
+**or**
 * Install the linux OS of your choice (some notes on page [b]) and use the instructions on page [c] to compile and install Opam, OCaml and Tezos (zeronet/betanet)
 
+For info/requests/questions: maxtez.raspbaker@gmail.com
 
-<!--- * We have started gathering all the info about our experience on running a node on RPI3 that were scattered since December 2017.  --->
+***
+
 #### tezos-RPI3 notes (the list of pages is available clicking the button "*Pages*" on the upper right side)
 
 * [[0] Simple instructions to bake and keep (most of) your tezzies offline](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5B0%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline)
@@ -29,17 +31,7 @@ or
 * [[f] Updates](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Bf%5D-Updates)
 
 
-
-
-<!--- *There will be constant updates before launch of the mainnet mainly regarding the setup for the zeronet/alphanet/betanet network. 
-For future support of Tezos on the betanet and mainnet see [page [e]](https://github.com/demodun/tezos-RPI3/wiki/%5Be%5D-About-RPI3-on-the-betanet-and-mainnet-network).  --->
-
-For info/requests/questions: maxtez.raspbaker@gmail.com
-
-
-
 ***
-
 ### Various links to Tezos stuff (partial list):
 * [Tezos (The Code)](https://gitlab.com/tezos/tezos)
 * [Tezos Home (more coming soon)](https://tezos.com)
@@ -69,13 +61,8 @@ For info/requests/questions: maxtez.raspbaker@gmail.com
 * [Tezos good stuff](https://martin.pospech.cz/post/)
 * [Tezos store](https://shop.spreadshirt.com/tezos-store/)
 
-
-
-
-
-
-
 ***
+<!---   --->
 
 Contributions to these pages from anyone in the Tezos and github communities are welcome.
 
