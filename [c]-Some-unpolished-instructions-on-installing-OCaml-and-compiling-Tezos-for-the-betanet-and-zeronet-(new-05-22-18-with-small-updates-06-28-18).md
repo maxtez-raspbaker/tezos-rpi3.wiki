@@ -1,6 +1,6 @@
 \
 \
-Here some bare bones info to install OCaml and Opam and compile Tezos for the alphanet.
+Here some bare bones info to install OCaml and Opam and compile Tezos for the betanet or zeronet.
 
 ***
 
@@ -63,13 +63,13 @@ To save some space remove any OCaml version that is not 4.06.1, for example:
 
 ***
 
-**Part II** Compile and install Tezos (alphanet/zeronet) \
-The procedure to compile and install tezos is much smoother than before. To get Tezos for the alphanet, as a _user_ move to this location _/home/tzuser_ and remove any existing folder named _/home/tzuser/tezos_:\
+**Part II** Compile and install Tezos (betanet/zeronet) \
+The procedure to compile and install tezos is much smoother than before. To get Tezos for the betanet/zeronet, as a _user_ move to this location _/home/tzuser_ and remove any existing folder named _/home/tzuser/tezos_:\
 `rm -rf tezos`
 
-then get the latest copy of tezos for the alphanet:
+then get the latest copy of tezos for the betanet or zeronet:
 
-`git clone -b alphanet https://gitlab.com/tezos/tezos.git`\
+`git clone -b betanet https://gitlab.com/tezos/tezos.git`\
 or\
 `git clone -b zeronet https://gitlab.com/tezos/tezos.git`
 
