@@ -7,9 +7,9 @@ Please Note: The following steps are revised notes that includes only the setup 
 
 The following instructions will prepare a Raspberry PI 3 Model B to run a Tezos node. The main features are:
 
-- no desktop environment like Gnome or KDE, just basic X windows (X11) to allow for opening multiple terminals on the screen.\
-- only ssh server will be available to access the machine remotely through a non-standard port, firewall enabled.\
-- setup of the DNS service and a domain for the Raspberry PI when the ISP assigns only a dynamic IP address for internet access.\
+- no desktop environment like Gnome or KDE, just basic X windows (X11) to allow for opening multiple terminals on the screen.
+- only ssh server will be available to access the machine remotely through a non-standard port, firewall enabled.
+- setup of the DNS service and a domain for the Raspberry PI when the ISP assigns only a dynamic IP address for internet access.
 
 (use of ssh is not recommended for security reasons. In cans the steps involving the setup of the ssh service can be skipped).
 
