@@ -12,16 +12,23 @@ The rest of the tezzies are transferred from the [primary_account] to another ac
 Once the private key of the [primary_account] is removed from the tezos node, it is impossible to move or "steal" the tezzies stored in the [secondary_account] while they are still contributing to the rolls entitled for baking.
 
 Here is how it is done.\
-After acquiring a json file (betanet, your ICO contribution) or multiple json files (zeronet, free xtz from the faucet),
+For the zeronet:\
+After acquiring one or more json files (free xtz from the faucet),
 the first step is to activate one or more [primary accounts]:
 
 `./tezos-client activate account [primary_account] with [dir]/.tezos-client/tz1---initial-wallet----------------.json`
 
-where _[dir]_ is the location of the json file. Then generate an empty [baking_account]:
+where _[dir]_ is the location of the json file. 
+
+For the betanet use the following command:\
+`./tezos-client import fundraiser secret key <primary_account>`\
+`./tezos-client activate fundraiser account <primary_account> with <activation key from verification>`
+
+For both zeronet and betanet the next step is to generate an empty [baking_account]:
 
 `./tezos-client gen keys [baking_account]`
 
-These commands will create a pair of keys for each account. The public and secret keys of these two accounts are stored in the files _secret_keys_, _public_keys_ and _public_key_hash_ located in in folder _/.tezos-client_. At this point a certain amount of tezzies are transferred to
+These commands will create a pair of keys for each account. A password needs to be created and it will be required for any operation started from the baking_account. The public and secret keys of these two accounts are stored in the files _secret_keys_, _public_keys_ and _public_key_hash_ located in in folder _/.tezos-client_. At this point a certain amount of tezzies are transferred to
 the [baking_account] to cover for the various deposits that may be needed.
 How much? hard to say precisely, one can start with a certain amount
 and, while the node is running, see if it is too much or too little, then adjust accordingly (the so-called empirical approach).
@@ -66,9 +73,9 @@ and\
 `./tezos-client list known contracts`
 
 this is the output:\
-_output: TZ1------[secondary_account]-------_
+_output: KT1------[secondary_account]-------_
 
-where _tz1----_ and _TZ1----_ are the public hash tags of the various accounts.
+where _tz1----_ and _KT1----_ are the public hash tags of the various accounts.
 Now the secret key of the [primary_account] can be removed from the node,
 and stored in a safe usb flash drive, ledger, paper wallet, etc.
 Before removing the key, the file _secret_keys_ looks like this:
@@ -100,7 +107,7 @@ the output is something like this:
 
 _{ "balance": "2000000002", "frozen_balance": "0",_\
   _"frozen_balance_by_cycle": [], "staking_balance": "20000000002",_\
-  _"delegated_contracts": [ "TZ1----[secondary-account]----------" ],_\
+  _"delegated_contracts": [ "KT1----[secondary-account]----------" ],_\
   _"delegated_balance": "18000000000", "deactivated": false,_\
   _"grace_period": 63 }_
 
@@ -121,11 +128,13 @@ _{ "balance": "1940000002", "frozen_balance": "64000000",_\
   _"frozen_balance_by_cycle":_\
     _[ { "cycle": 61, "deposit": "64000000", "fees": "0",_\
         _"rewards": "2000000" } ], "staking_balance": "20000000002",_\
-  _"delegated_contracts": [ "TZ1----[secondary-account]----------" ],_\
+  _"delegated_contracts": [ "KT1----[secondary-account]----------" ],_\
   _"delegated_balance": "18000000000", "deactivated": false,_\
   _"grace_period": 67 }_
 
 where the _frozen balance_ taken from the [baking_account] is 64 xtz and the _reward_ for this particular block endorsement is 2 xtz.
+
+Final note: since the baking account is password encrypted, the programs _tezos-alpha-baking_ and _tezos-alpha-endorsing_, which manage the baking and endorsing operations, will require to input the password to access the funds in the baking_account at the time the block is the most recent on the blockchain.
 
 Work in progress:\
 The secret key of the [baking_account] is potentially vulnerable because it is still stored in the tezos node, unless it is manually moved in/out when a deposit is required. Assuming that the node cannot be accessed remotely (ssh disabled for security), it would be nice to have a strategy to protect the secret key. Here are few options to be explored. Invisible file controlled by a non-baking user. Move the key to a different node within a local network. Password protected steganography. All these options should be automated using a crontab script.
