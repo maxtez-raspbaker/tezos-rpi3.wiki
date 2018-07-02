@@ -39,7 +39,7 @@ this is absolutely mandatory. It will inflate the OS to take the entire space on
 
 ***
 Compilation of Tezos (betanet or zeronet) is very simple, although it takes some time (~1hr or so).
-First get the latest copy of Tezos. As a user (not root/superuser) open a text shell and from this location _/home/tzuser_ for the betanet version type:
+First get the latest copy of Tezos. As a user (not root/superuser) open a text shell and move to this location _/home/tzuser_. Then for the betanet version type:
 
 `git clone -b betanet https://gitlab.com/tezos/tezos.git`\
 or the zeronet\
