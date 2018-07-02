@@ -1,21 +1,17 @@
 
-Please Note: the notes provide only a general outline since some of the specifics are outdated. 
+Please Note: the notes are a short version of some instructions that includes only the setup of the linux. Original notes available [here](https://stackedit.io/viewer#!provider=gist&gistId=de093464b378455ed9a32958f4c57364&filename=RaspberryPI-Tezos.md)
 
-Completely revised notes will be released at some point in future.
 ***
 
-maxtez-raspbaker on 12-18-17
-### [**Step by step setup of a Raspberry Pi 3 with Fedora and Tezos**](https://stackedit.io/viewer#!provider=gist&gistId=de093464b378455ed9a32958f4c57364&filename=RaspberryPI-Tezos.md)
-
-first release: 18/Dec/2017\
-revised(r1): xx/xxx/xx
+### **Step by step setup of a Raspberry Pi 3 with Fedora OS (instructions to install Opam, OCaml and Tezos on a different page)**
 
 The following instructions will prepare a Raspberry PI 3 Model B to run a Tezos node. The main features are:
 
 - no desktop environment like Gnome or KDE, just basic X windows (X11) to allow for opening multiple terminals on the screen.\
-- only ssh server will be available to access the machine remotely through a non-standard port, firewall and SELinux enabled.\
+- only ssh server will be available to access the machine remotely through a non-standard port, firewall enabled.\
 - setup of the DNS service and a domain for the Raspberry PI when the ISP assigns only a dynamic IP address for internet access.\
-- install [OCaml](https://ocaml.org/)  with [OPAM](https://opam.ocaml.org/), compile and install the Tezos node without [Docker](https://www.docker.com/).
+
+(use of ssh is not recommended for security reasons. In cans the steps involving the setup of the ssh service can be skipped).
 
 I try to provide detailed instructions (mainly on "how" rather than "why" of the various commands) assuming minimal knowledge of the subjects. Time to complete the project may vary depending on experience. Links to additional info are posted along the way. For further details and/or for better understanding of the various commands, web-browsing of the internet is the best option.
 There is only one specific requirement before starting, that is to have some familiarity with a command-line based text editor for linux (some editors [here](https://www.tecmint.com/best-open-source-linux-text-editors/)). My editor of choice is Vi mainly because it is preinstalled in all linux distributions ([quick tutorial](https://www.tutorialspoint.com/unix/unix-vi-editor.htm)). 
@@ -29,10 +25,7 @@ I assume all this is in hand:
     Micro SD card (some options [here](http://www.pidramble.com/wiki/benchmarks/microsd-cards))
     The one I have is a Samsung MB-MC32GA/EU 32GB EVO Plus Micro SD UHS-I Card (speed up to 95MB/s).
 
-Time required: 
-Optimistic estimate: a day (skipping the Fedora setup, considering only the time to build up a Tezos node may take few hours/half a day if everything goes more or less smoothly).
-Realistic estimate: several days (with some breaks, and a lot of coffee)
-
+Similar steps can be applied using a different OS (e.g. Raspbian, Ubuntu, etc), the commands and the name of the packages may be slightly different.
 —————————————————————————————————
 
 F-1) Download fedora ARM servers minimal instructions [here](https://arm.fedoraproject.org/)
@@ -202,6 +195,8 @@ or:
 
 sestatus
 
+If SElinux is causing troubles, edit the file selinux locate in /etc/sysconfig and replace _enabled_ with _disabled_. Restart the machine after the change.
+
 —————————————————————————————————
 
 F-9) [Changes in the configuration file of the service enabling the SSH server](https://www.server-world.info/en/note?os=Fedora_25&p=ssh)
@@ -354,37 +349,7 @@ systemctl enable fail2ban
 
 —————————————————————————————————
 
-F-16) Final remarks
-
-Keep the Fedora packages updated regularly:
-
-dnf upgrade
-
-To turn off the Raspberry PI, type as a superuser:
-
-halt
-
-And to reboot the Raspberry PI:
-
-shutdown -r now
-
-
-—————————————————————————————————\
-—————————————————————————————————\
-Installation of Tezos and related stuff
-
-—————————————————————————————————\
-—————————————————————————————————\
-Installation of a Tezos [node](https://github.com/tezos/tezos/tree/alphanet) connected to the alphanet should be simpler using [Docker](https://www.docker.com/). 
-Unfortunately I could not make it working. Docker CE is recommended with Tezos (see for example [here](https://forums.tezos.community/t/launching-alphanet/384/8)), however Docker CE is not available for Fedora Arm platform ([some info](https://docs.docker.com/engine/installation/#server)). I am not even sure if anyone was able to run Docker CE + Tezos on a Raspberry PI with a different linux distribution. The only solution at the moment is to compile Tezos from scratch using [OCaml](https://ocaml.org/).
-
-To be honest, I knew nothing about OCaml when I started this project and I know very little know, just enough to  clear the installation process and get through few hiccups along the way. I have applied the following instructions to two Raspberry PI and different issues came up. Anyway in both cases the Tezos node was compiled and installed successfully. Just please be aware that your installation may not necessarily comply exactly with the same steps outlined here, but eventually will work!
-
-—————————————————————————————————
-
-T-1) Preliminary step
-
-Install a bunch of fedora packages (more may be installed automatically later), type (as a superuser):
+F-16) Additional Fedora packages that need to be installed:
 
 dnf install git
 
@@ -414,11 +379,9 @@ dnf install snappy-devel
 
 dnf install pkgconf-pkg-config
 
-dnf install rpcbind
-
 —————————————————————————————————
 
-T-2) Enable sudo (I don't like it but is needed)
+F-17) Enable sudo 
 
 As a root (superuser) type:
 
@@ -428,246 +391,7 @@ where <[]()user[]()> is the name of the user that has access to the Raspberry PI
 
 —————————————————————————————————
 
-T-3) Set rpcbind at boot and through the firewall
-
-Type (as a superuser):
-
-systemctl enable rpcbind
-
-systemctl start rpcbind
-
-semanage permissive -a rpcbind_t
-
-firewall-cmd --permanent --zone=public --add-service=rpc-bind
-
-systemctl restart firewalld
-
-and check that it is enabled:
-
-firewall-cmd --list-all-zones
-
-—————————————————————————————————
-
-T-4) Installation of OCaml
-
-Some some info, [here1](https://opam.ocaml.org/doc/Install.html),  [here2](https://opam.ocaml.org/doc/FAQ.html) and [here3](https://opam.ocaml.org/doc/Usage.html)
-
-As a superuser type:
-
-wget https://raw.github.com/ocaml/opam/master/shell/opam_installer.sh -O - | sh -s /usr/local/bin
-
-then as a user move to the folder /home/<[]()user[]()>:
-
-cd /home/<[]()user[]()>
-
-then type:
-
-opam init --comp= 4.04.2
-
-this will initialize OPAM and compile OCaml 4.04.2 (the current version of OCaml needed by Tezos). 
-The process may take a while (warning about aspcud could be ignored).
-
-—————————————————————————————————
-
-T-5) Install Tezos (part I)
-
-Some info, [here1](https://github.com/tezos/tezos), [here2](https://fred.yankowski.com/2017/10/04/build-tezos-on-debian-9/) and [here3](https://forums.tezos.community/t/compile-tezos-in-32bit-architecture/677)
-
-As a user in /home/<[]()user[]()> type:
-
-git clone https://github.com/tezos/tezos
-
-(NOTE: to install Tezos from the alphanet branch, move to /home/<[]()user[]()>/tezos and type:
-
-git checkout alphanet
-
-end of the NOTE)
-
-Now type:
-
-opam switch “tezos” --alias-of 4.04.2
-
-eval `opam config env`
-
-then type:
-
-opam update
-
-opam upgrade
-
-The above steps opam switch.., opam update and opam upgrade may take a while.
-I found that the next step was needed during the installation on the second Raspberry PI. I think it won't do any harm to do it anyway (always as a user):
-
-opam install git-unix
-
-if it is already installed, nothing will happen.
-Now the big move, type:
-
-make build-deps
-
-It may take a while but eventually it will fail (guarantee it will fail!).\
-(NOTE: there are some warnings related to rsync WARNING Rsync partially failed: symlink has no referent.... So far I have ignored them with no apparent harm).
-
-—————————————————————————————————
-
-T-6) Install Tezos (part II): first fix (specific to Fedora distribution)
-
-One reason for the make build-deps failure is that Tezos needs a package pkgconfig that in Fedora has been renamed pkgconf-pkg-config. During the installation it is recognized as the replacement for pkgconfig but during a final check it is marked as a missing package and the compilation stops. The problem has been discussed [here](https://github.com/ocaml/opam-repository/issues/10337). The way around this issue is to move as a user to /home/<[]()user[]()>/tezos/script:
-
-cd /home/<[]()user[]()>/tezos/script
-
-then edit the file install_build_deps.sh and comment the following line:
-opam depext tezos
-
-basically replace the above line with:
-#opam depext tezos
-
-Now try again:
-
-make build-deps
-
-(NOTE: this must be the second call of make build-deps because even though the first call failed, it installed some necessary packages that otherwise won't be included when opam depext tezos is commented). 
-If everything goes as planned, after a while it will fail (yes, again) but this time the problem is with a package called [uri](https://opam.ocaml.org/packages/uri/uri.1.9.5/).
-
-—————————————————————————————————
-
-T-7) Install Tezos (part III): specific procedure for any computer with ARM architecture
-
-The OPAM package uri needed by Tezos does not compile on ARM architecture. The problem has been discussed [here](https://github.com/mirage/ocaml-uri/issues/106). The workaround is the following.
-As a user  move to /home/<[]()user[]()>/.opam/tezos/build:
-
-cd /home/<[]()user[]()>/.opam/tezos/build
-
-and create a folder temp by typing:
-
-mkdir temp
-
-Move to the temp folder:
-
-cd temp
-
-and type:
-
-opam source uri.1.9.5
-
-This will download and extract the package files.\
-A file called jbuild needs to be modified in 3 locations. The locations are:
-
-/home/<[]()user[]()>/.opam/tezos/build/temp/uri.1.9.5/config\
-/home/<[]()user[]()>/.opam/tezos/build/temp/uri.1.9.5/etc\
-/home/<[]()user[]()>/.opam/tezos/build/temp/uri.1.9.5/lib
-
-Every jbuild file consist of block of instructions (called [stanzas](http://jbuilder.readthedocs.io/en/latest/jbuild.html?highlight=ocamlopt)). The blocks look like this:
-
-(library\
-            (  )\
-            (  )\
-            ..\
-            ..\
-            (  ))
-
-or similar ones with library replaced for example by executable. Now in each block that begins  with library or executable the following two lines should be added (where the dots ... are shown in the above stanza):
-
-(flags (:standard -w -3))\
-(ocamlopt_flags (:standard -fno-thumb))
-
-One extra step. The jbuild file in /home/user/.opam/tezos/build/temp/uri.1.9.5/etc includes four stanzas. Two stanzas look like this:
-
-(rule\
-             (service_full)\
-              ..\
-              ..\
-              (  ))\
-
-and this:
-
-(library\
-             (service_full)\
-              ..\
-              ..\
-              (  ))
-
-they both should be deleted so that only two stanzas remain in the jbuild file.\
-Now in the folder /home/<[]()user[]()>/.opam/tezos/build/temp type:
-
-opam pin add uri uri.1.9.5
-
-By doing this the modified package uri.1.9.5 will be compiled successfully and [pinned](https://opam.ocaml.org/doc/Packaging.html) locally.
-
-—————————————————————————————————
-
-T-8) Install Tezos (part IV)
-
-If everything goes well this time:
-
-make build-deps
-
-will complete without errors. If not, then try again in sequence:
-
-opam update
-
-opam upgrade
-
-eval `opam config env`
-
-make build-deps
-
-if still doesn't work then...see previous links for some help or more reading here1, here2 and here3.
-
-If everything failed, delete the tezos and .opam folder. Type as a user:
-
-cd /home/<[]()user[]()>
-
-rm -rf tezos
-
-rm -rf .opam
-
-then go back to the beginning and start over the OCaml-OPAM-Tezos installation!!
-
-—————————————————————————————————
-
-T-9) Install Tezos (part V)
-
-Final step in /home/<[]()user[]()>/tezos type as user:
-
-make
-
-this should create 💚tezos-node, 💚tezos-client and 💚tezos-protocol-compiler. Check them out:
-
-ls -l
-
-and see that the three (green) files are there (not the hearts though).
-During the compilation on the first Raspberry PI there was a [problem](https://github.com/tezos/tezos/issues/141) about *EndianBigstring* in *minutils*. Thanks to Milo Davis, there is a [easy fix](https://github.com/tezos/tezos/commit/f2c27c78ab6d2f978e489deaea600ab9ac06e1e9). Thanks to Milo Davis, there is a easy fix. Just edit jbuild in /home/<[]()user[]()>/tezos/src/minutils and add a line following the instruction in the easy fix link.
-
-—————————————————————————————————
-
-T-10) To switch to the alphanet branch of the Tezos project AFTER compilation of the source from the main branch
-
-Move to the folder /home/<[]()user[]()>/tezos/script and in the file install_build_deps.sh uncomment the following line:
-
-#opam depext tezos
-
-that is remove #. Then in folder /home/<[]()user[]()>/tezos type (as a user):
-
-git checkout alphanet
-
-eval `opam config env`
-
-make build-deps
-
-Reintroduce the comment(#) of opam depext tezos (file install_build_deps.sh) and repeat:
-
-make build-deps
-
-and finally:
-
-make clean
-
-make
-
-—————————————————————————————————
-
-T-11) Open ports for Tezos
+F-18) Open ports for Tezos
 
 Assuming that the default ports for the network, RPC and peers search (9732, 8732, 7732) respectively will be changed to 9733(tcp), 8733(tcp and udc), 7733(udc), first open the ports in the modem and router following the procedure outlined earlier for the ssh service (in the previous example port 19899 was opened for ssh). Then type as a superuser:
 
@@ -685,172 +409,21 @@ This may come handy if more than one machine is running Tezos using the same int
 
 —————————————————————————————————
 
-T-12) Running the show (first rehearsal)
+F-19) Final remarks
 
-More info [here](https://github.com/tezos/tezos) and [here](https://github.com/tezos/tezos/tree/alphanet).
+Keep the Fedora packages updated regularly:
 
-In the folder home/<[]()user[]()>/.tezos-node as a user create with the editor a file config.json that includes the following lines:
+dnf upgrade
 
-{\
-      "rpc": {\
-        "listen-addr": "localhost:8733"\
-   },\
-      "net": {\
-         "bootstrap-peers": [\
-            "bootstrap.tezos.com",\
-            "localhost:7733"\
-         ],\
-         "listen-addr": "localhost:9733"\
-   }\
-}
+To turn off the Raspberry PI, type as a superuser:
 
-(NOTE: more info about the format and options of file config.json can be  found by typing ./tezos-node config --help and then try one of the available options, for example ./tezos-node config --connections=20 will show the correct format to limit the number of connections).
+halt
 
-Now in home/<[]()user[]()>/tezos type:
+And to reboot the Raspberry PI:
 
-./tezos-node identity generate 24.
-
-and start the service:
-
-./tezos-node run 
-
-more options ara available (see the above links). For example to manually setup the various IP addresses type:
-
-./tezos-node run --net-addr localhost:9733 --rpc-addr localhost:8733 --peer localhost:7733 
-
-While the tezos node is running, in another terminal shell type:
-
-./tezos-client --port 8733 network stat
-
-the IP address connecting the Raspberry PI to the internet (https://www.whatismyip.com/) should be in the list. For staking type:
-
-./tezos-client --port 8733 launch daemon
-
- More commands are available, see the above links or type:
-
-./tezos-client --port 8733 --help
-
-and also:
-
-./tezos-client --port 8733 man
-
-For example, following the instructions from the above links, to generate a cryptographic identity type:
-
-./tezos-client --port 8733 gen keys <[]()my_identity[]()>
-
-where <[]()my_identity[]()> is...your chosen name for an identity. Then to get yourself a ~virtual~ reward of 100000 tezzies, type:
-
-./tezos-client --port 8733 originate free account <[]()my_account[]()> for <[]()my_identity[]()>
-
-where <[]()my_account[]()> should be replaced by your chosen name for a ~virtual~ account. To check the balance type:
-
-./tezos-client --port 8733 get balance for <[]()my_account[]()>
-
-and to delegate your staking right to a baker (in this case yourself), type:
-
-./tezos-client --port 8733 get delegate for <[]()my_account[]()>
-
-./tezos-client --port 8733 transfer 50,000.00 from <[]()my_account[]()> to <[]()my_identity[]()>
-
-where with the last command you provide bonds taken from your default account in order to claim the delegation privilege.
-To stop the services, type:
-
-ps aux
-
-then:
-
-kill -9 <[]()PID[]()>
-
-where <[]()PID[]()> is the number associated to the command ./tezos-node or ./tezos-client.\
-(NOTE: as pointed out [here]( https://github.com/tezos/tezos/issues/144) terminating the Tezos-node with the Ctrl-C sequence may lead to problems after restarting the Tezos service. I confirm this issue. [The Tezos development team seems to be aware of the inconvenience](https://www.reddit.com/r/tezos/comments/7k32jh/tezos_dev_update_coming_to_you_from_milo_this_week/)).
-
-Here are two links ([1](https://tezos.id/tezos-peers.php) and [2](http://www.ostez.com/)) to see the activities on the Tezos network. 
-
-
-Hopefully with the official release of the network more info in particular about the tezos-client service will be released and a easy front-end for the various commands will be available. In the meantime a web-browser client for Tezos developed by Fredcy is available [here](https://github.com/fredcy/tezos-client).
+shutdown -r now
 
 —————————————————————————————————
 
-T-13) Recompile Tezos (e.g. when a new release becomes available)
-
-Remove the folder tezos in /home/<[]()user[]()>:
-
-rm -rf tezos
-
-then:
-
-git clone https://github.com/tezos/tezos
-
-to switch to the alphanet branch, move to /home/<[]()user[]()>/tezos and type as a user:
-
-git checkout alphanet
-
-Now in /home/<[]()user[]()> type:
-
-opam switch “tezos” --alias-of 4.04.2
-
-eval `opam config env`
-
-then:
-
-make build-deps
-
-As discussed earlier, the compilation will fail. Move to the directory /home/<[]()user[]()>/tezos/script then edit the file install_build_deps.sh and comment the following line: opam depext tezos.  Now repeat the command make build-deps and this time the compilation should be successful. The final step:
-
-make clean
-
-make
-
-will re-create the 3 green executables, tezos-node, tezos-client and tezos-protocol-compiler.
-
+Installation of Tezos and related stuff on a different page.\
 —————————————————————————————————
-
-T-14) Raspberry PI 3 limitations (work in progress)
-
-The service tezos-node runs as expected for a certain amount of time but eventually will crash. At the present time I am not sure the exact reason, the error logs are not consistent (out of memory, too many open files etc.). My guess is that the Raspberry PI 3 has a problem handling the increased number of peer connections that are established over time. I am considering the following possible remedies: 1) keep the amount of CPU used by tezos-node under control below 100%, 2) reduce the number of peer connections, 3) a combination of both.
-
-There are few options to control the CPU usage, see for example [here](http://blog.scoutapp.com/articles/2014/11/04/restricting-process-cpu-usage-using-nice-cpulimit-and-cgroups). I am testing the program cpulimit. 
-In /home/<[]()user[]()> type:
-
-wget -O cpulimit.zip https://github.com/opsengine/cpulimit/archive/master.zip
-
-then:
-
-unzip cpulimit.zip
-
-cd cpulimit-master
-
-make
-
-in the folder /home/<[]()user[]()>/cpulimit-master/src type as a root:
-
-cp cpulimit /usr/bin
-
-This will complete the installation of cpulimit.
-To launch tezos-node, in /home/<[]()user[]()>/tezos type as a user:
-
-cpulimit -l 50 ./tezos-node run
-
-where for example 50 is the maximum CPU in % allowed for the process (work in progress). Additional options to control cpulimit can be found in the previous link or [here](https://www.tecmint.com/limit-cpu-usage-of-a-process-in-linux-with-cpulimit-tool/).
-
-To control the number of connections, the file config.json in *home/<[]()user[]()>/.tezos-node8 should look like this:
-
-{\
-      "rpc": {\
-        "listen-addr": "localhost:8733"\
-   },\
-      "net": {\
-         "bootstrap-peers": [\
-            "bootstrap.tezos.com",\
-            "localhost:7733"\
-         ],\
-         "listen-addr": "localhost:9733",\
-         "limits": {\
-           "min-connections": 1,\
-           "expected-connections": 10,\
-           "max-connections": 11\
-                       }\
-                }\
-}
-
-where the numbers in min-connections, expected-connections and max-connections should be adjusted (work in progress). See my note in T-12) about the format of this file.
