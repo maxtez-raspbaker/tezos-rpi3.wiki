@@ -9,6 +9,7 @@ The main features are:
 * unnecessary ports are closed, firewall up and ssh is disabled
 * opam and OCaml already installed.
 * kernel setup and tezos configuration (config.json) already tuned for minimal RAM usage
+* restart of the node every 3 days is automatically enforced with crontab
 
 The image file (RPI3-TEZOS-070218.img) is rather large ~7GB (sorry), it can be downloaded from here:
 https://drive.google.com/file/d/xxxxxxxxxxxx (coming soon)
