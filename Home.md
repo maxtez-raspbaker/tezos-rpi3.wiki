@@ -12,9 +12,12 @@ Looking for info or willing to share your experience about Tezos self-delegation
 #### Major renovation of this wiki is under way. 
 ***
 To run a Tezos node with RPI3 two options are described in this wiki:
-* Download the image file of Fedora 28 tuned for Tezos and follow simple instructions to compile Tezos (zeronet/betanet) on page [a]\
+* Download the image file of Fedora 28 tuned for Tezos and follow simple instructions to compile Tezos (betanet/zeronet) on page [a]\
 **or**
-* Install the linux OS of your choice (some notes on page [b]) and use the instructions on page [c] to compile and install Opam, OCaml and Tezos (zeronet/betanet)
+* Install the linux OS of your choice (some notes on page [b]) and use the instructions on page [c] to compile and install Opam, OCaml and Tezos (betanet/zeronet)
+
+#### betanet -> Tezos blockchain with real tezzies (xtz).
+#### zeronet -> Tezos blockchain with virtual xtz, useful only for testing purposes.
 
 For info/requests/questions: maxtez.raspbaker@gmail.com
 
