@@ -11,8 +11,8 @@ The main features are:
 * kernel setup and tezos configuration (config.json) already tuned for minimal RAM usage
 * restart of the node every 3 days is automatically enforced with crontab
 
-The image file (RPI3-TEZOS-070218.img) is rather large ~7GB (sorry), it can be downloaded here:
-https://drive.google.com/file/d/xxxxxxxxxxxx (coming soon)
+The image file (RPI3-TEZOS-070218.img) is rather large ~7GB (sorry), it can be downloaded here:  
+https://drive.google.com/file/d/1mxXyGeDHn5zitr7WLRjnBrPaB65nKZwd
 
 Requirement:
 
@@ -62,6 +62,15 @@ If this is the first time a tezos node runs on the RPI3, the following command:
 
 will initialize the new node and will give it a unique identification fingerprint on the network (it takes several minutes).
 
+Before starting the node, the following file needs to replace the existing one:   
+`wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/eienap1sw6conzw/tz-start.sh`  
+
+then if the node will run on the zeronet, as a user download this:  
+`wget -NO /home/tzuser/.tezos-node/config.json https://www.dropbox.com/s/ntjzokkkzsn70lc/config-zero.json`
+
+or with the betanet:  
+`wget -NO /home/tzuser/.tezos-node/config.json https://www.dropbox.com/s/zc49v1w94cfx2k7/config-beta.json`
+***
 To start running the node simply type:
 
 `./tz-start.sh`
