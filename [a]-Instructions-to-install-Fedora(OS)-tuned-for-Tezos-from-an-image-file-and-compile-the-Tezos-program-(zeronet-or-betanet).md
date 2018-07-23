@@ -81,7 +81,7 @@ To start running the node simply type:
 
 This will open 4 text shells, one for the screen output of the _tezos-node_ program, the second one for the output of the _tezos-client_, the third and fourth shells are for _tezos-alpha-endorser_ and _tezos-alpha-baker_.
 
-That's it. You have a functioning Tezos node.
+That's it. You have a functioning Tezos node. Note that there is a crontab script that will automatically restart the 4 programs every 3 days at 1am (not sure which time zone).
 
 After few mins you'll see on one screen the node will start syncing and on the other screen a script like this: "Current Head: BLxxx" and then the script "bootstrapped".
 
