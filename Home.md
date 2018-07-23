@@ -27,7 +27,7 @@ For info/requests/questions: maxtez.raspbaker@gmail.com
 
 * [[0a] Simple instructions to bake and keep (most of) your tezzies offline](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5B0a%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline)
 * [[0b] Learn how to use the tezos signer program with a tcp port or a unix socket](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5B0b%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket)
-* [[0c] Few steps to increase security without a ledger nano]()
+* [[0c] Few steps to increase security of the baker account without a ledger nano](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5B0c%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano)
 * [[a] Instructions to install Fedora(OS) tuned for Tezos from an image file and compile the Tezos program (zeronet or betanet)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora(OS)-tuned-for-Tezos-from-an-image-file-and-compile-the-Tezos-program-(zeronet-or-betanet))
 * [[b] Revised (07 02 18) notes to setup a linux machine (Fedora OS) to run Tezos starting from the plain OS](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Revised-(07-02-18)-notes-to-setup-a-linux-machine-(Fedora-OS)-to-run-Tezos-starting-from-the-plain-OS)
 * [[c] Some unpolished instructions on installing OCaml and compiling Tezos for the betanet and zeronet (new 05 22 18 with small updates 06 28 18)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(new-05-22-18-with-small-updates-06-28-18))
