@@ -115,7 +115,7 @@ where _balance_ is the xtz in the [baking_account] (2000 xtz), _delegated balanc
 _Grace period_ is the cycle at which the [baking_account] is no longer considered an active baker. It can happen when no baking/endorsing activities are registered for 5 cycles. If this is the case, then simply re-register the delegate account:\
 `./tezos-client register key [baking_account] as delegate`
 
-On the zeronet it takes at least 15hrs to have the delegate process activated.
+On the zeronet it takes at least 6hrs to have the delegate process activated (currently blocks are created every 20 seconds).
 On the betanet it takes ~3 weeks. Until then the [baking_account] will have only the deposit funds
 (in the example above 2000 xtz) and the account won't be selected for baking or endorsing (no rolls, no baking).
 The Tezos block explorer _tzscan.io_ gives a nice overview of the [baking_account],
@@ -134,8 +134,10 @@ _{ "balance": "1940000002", "frozen_balance": "64000000",_\
 
 where the _frozen balance_ taken from the [baking_account] is 64 xtz and the _reward_ for this particular block endorsement is 2 xtz.
 
-Final note: since the baking account is password encrypted, the programs _tezos-alpha-baking_ and _tezos-alpha-endorsing_, which manage the baking and endorsing operations, will require to input the password to access the funds in the baking_account at the time the selected block is the most recent on the blockchain.
+Final note: since the baking account is password encrypted, the programs _tezos-baking-xxx_ and _tezos-endorsing-xxx_, which manage the baking and endorsing operations, will require to input the password to access the funds when the programs are launched.\
+The baking and endorsing managers are called differently on the zeronet and betanet. On the zeronet: _tezos-baking-alpha_ and _tezos-endorsing-alpha_, on the betanet: _tezos-baking-002-PsYLVpVv_ and _tezos-endorsing-002-PsYLVpVv_ 
 
-Work in progress:\
-The secret key of the [baking_account] is potentially vulnerable because it is still stored in the tezos node, unless it is manually moved in/out when a deposit is required. Assuming that the node cannot be accessed remotely (ssh disabled for security), it would be nice to have a strategy to protect the secret key. Here are few options to be explored. Invisible file controlled by a non-baking user. Move the key to a different node within a local network. Password protected steganography. All these options should be automated using a crontab script.
+Further steps:
+- On page [0b] Learn how to use the _tezos-signer_ daemon which supervise the baking and endorsing managers.
+- On page [0c] Add a bit more security to protect the secret key of the baking account.
 
