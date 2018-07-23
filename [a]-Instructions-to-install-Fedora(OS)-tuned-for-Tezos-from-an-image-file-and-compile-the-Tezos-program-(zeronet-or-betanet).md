@@ -55,6 +55,7 @@ this may take a while and at some point will ask for the tzuser password. Once c
 followed by:\
 `make`
 
+***
 Tezos is now compiled and ready to start.
 If this is the first time a tezos node runs on the RPI3, the following command:
 
@@ -62,20 +63,23 @@ If this is the first time a tezos node runs on the RPI3, the following command:
 
 will initialize the new node and will give it a unique identification fingerprint on the network (it takes several minutes).
 
-Before starting the node, the following file needs to replace the existing one:   
-`wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/eienap1sw6conzw/tz-start.sh`  
+Before starting the node, the following file needs to replace the existing ones:   
+**zeronet**\
+`wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/eienap1sw6conzw/tz-start-zero.sh`  
 
-then if the node will run on the zeronet, as a user download this:  
 `wget -NO /home/tzuser/.tezos-node/config.json https://www.dropbox.com/s/ntjzokkkzsn70lc/config-zero.json`
 
-or with the betanet:  
+**betanet**\
+`wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/eienap1sw6conzw/tz-start-beta.sh`  
+
 `wget -NO /home/tzuser/.tezos-node/config.json https://www.dropbox.com/s/zc49v1w94cfx2k7/config-beta.json`
+
 ***
 To start running the node simply type:
 
 `./tz-start.sh`
 
-This will open 4 text shells, one for the screen output of the tezos-node program, the second one for the output of the tezos-client, the third and fourth shells are for tezos-alpha-endorser and tezos-alpha-baker.
+This will open 4 text shells, one for the screen output of the _tezos-node_ program, the second one for the output of the _tezos-client_, the third and fourth shells are for _tezos-alpha-endorser_ and _tezos-alpha-baker_.
 
 That's it. You have a functioning Tezos node.
 
@@ -109,7 +113,7 @@ Then use the `git` command given above here to download the new version. The com
 ***
 
 I encourage to explore the system by opening additional text shells, in particular have a look at the
-files that I modified, config.json located in /home/tzuser/.tezos-node and the kernel configuration file sysctl.config located in the folder /etc.
+files that I modified, _config.json_ located in /home/tzuser/.tezos-node and the kernel configuration file _sysctl.config_ located in the folder /etc.
 It is probably wise to update the OS from time to time, type:
 
 sudo dnf upgrade (followed by the root password)
