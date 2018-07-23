@@ -94,7 +94,7 @@ and to shutdown the RPI3:
 `./tz-sleep.sh`
 
 Additional commands, for example to create an identity or to transfer tezzies from an account
-should follow the syntax described in the Tezos documentation (http://doc.tzalpha.net). Some info to store your xtz safely can be found in this wiki on page xxx
+should follow the syntax described in the Tezos documentation (http://doc.tzalpha.net). Some info to store your xtz safely can be found in this wiki on page [0a].
 
 ***
 
