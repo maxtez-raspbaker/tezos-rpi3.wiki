@@ -17,7 +17,7 @@ To run a Tezos node with RPI3 two options are described in this wiki:
 * Install the linux OS of your choice (some notes on page [b]) and use the instructions on page [c] to compile and install Opam, OCaml and Tezos (betanet/zeronet)
 
 #### betanet -> Tezos blockchain with real tezzies (xtz).
-#### zeronet -> Tezos blockchain with virtual xtz, useful only for testing purposes.
+#### zeronet -> Tezos blockchain with virtual xtz, useful for experimenting and running tests.
 
 For info/requests/questions: maxtez.raspbaker@gmail.com
 
