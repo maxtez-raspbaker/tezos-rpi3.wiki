@@ -5,6 +5,7 @@ For example if the keys are stored on a different machine with no internet acces
 
 With the unix socket the keys are stored in a different folder on the machine running the node. This folder and the files can be protected in various ways, as it will be shown later.
 
+**It is strongly recommended to try experimenting first on the zeronet network (virtual xtz) before making real changes on the betanet (real xtz)**
 ***
 **_tezos-signer_ with a tcp port**
 
