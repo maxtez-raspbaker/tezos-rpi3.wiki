@@ -20,7 +20,7 @@ The status of the file _secret\_keys_ now can be changed with the following comm
 `chmod 660 secret_keys`\
 in this way the key can be read only by the root/administrator. By doing so, the programs that need to access the key should also run with root privilege, which is done using the command "sudo". The commands to launch the tezos-signer is now the following:\
 `sudo ./tezos-signer -d /home/tzuser/.tezos-signer launch local signer -s /home/tzuser/.tezos-signer/socket`\
-at this point the password for the <[]()user[]()> tzuser needs to be provided, followed by the password for the encrypted baker account "tzuser1" stored in the _secret\_keys_ file (input required only one time). Note that every time the tezos-signer demon is stopped a socket file in ./tezos-signer needs to be deleted (no root privilege is required).\
+at this point the password for the <[]()user[]()> tzuser needs to be provided, followed by the password for the encrypted baker account "tzuser1" stored in the _secret\_keys_ file (input required only one time). Note that every time the tezos-signer demon is stopped a socket file in ./tezos-signer needs to be deleted (no root privilege is required).
 
 The tezos-baker-xxx and tezos-endorser-xxx commands are the following:\
 `sudo ./tezos-endorser-xxx -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=tz1-----pkh----- run tzuser1`\
@@ -29,6 +29,7 @@ and\
 The programs assumes different names with the zeronet or betanet network. For the zeronet: tezos-baker-alpha and tezos-endorser-alpha, for the betanet: tezos-baker-002-PsYLVpVv and tezos-endorser-002-PsYLVpVv.
 
 As a general precaution the "sudo" command should be disabled because it allows for anyone with access to a user account to take full control of the machine. However certain "sudo" commands should be enabled for the method described here to work smoothly. As a root/administrator type `visudo` and at the end of the file that will pop up, add the following lines:\
+
 _tzuser ALL=(root) !ALL_\
 _tzuser ALL=(root) /home/tzuser/tezos/tezos-signer_\
 _tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-endorser-xxx_\
@@ -43,13 +44,55 @@ in this way "sudo" can be used only to run tezos-signer, tezos-endorser-xxx, tez
 tezos-baker-xxx with the correct names for the zeronet or betanet network.
 To kill the processes tezos-signer, tezos-endorser-xxx and tezos-baker-xxx the command `sudo kill pid` show be used (pid is the identification number of the process). 
 
+***
+PART II: encrypt the folder ./.tezos-signer when the machine power is off or when the node is not running
+
+The main advantage of having the folder ./.tezos-signer encrypted is to secure the secret data from hard drive or SD card theft.\
+This is done with a program called "ecryptfs". First install the package with this command (as a root/administrator):\
+`dnf install ecryptfs-utils`\
+or similar one, like yum, apt-get, pacman, emerge. Then type:
+`modprobe ecryptfs`\
+
+I assume the manager of the node is the only <[]()user[]()> (e.g. tzuser) allowed to have access to the _secret\_keys_ file, and the _secret\_keys_ file can be only accessed with root privilege as shown in PART I.
+The first time the program "ecryptfs" is used, the folder ./.tezos-signer should be empty. Therefore to prevent accidental loss of data, all the files should be moved in a temporary location. As a user type:\
+`mkdir /home/tzuser/temp`\
+then as a root administrator, move all the files in the new location:\
+`mv /home/tzuser/.tezos-signer/* /home/tzuser/temp`
 
 
+To start "ecryptfs" as a user just type:\
+`sudo mount -t ecryptfs /home/tzuser/.tezos-signer /home/tzuser/.tezos-signer`
 
+The first time this command is typed, the program will ask some questions about security measures, password etc (some info [here](https://www.unixmen.com/encrypt-directories-partitions-ecryptfs-linux/)). It is important to remember these choices because they will be asked again upon remounting the folder.\
+Now all the files in the temporary location can be put back. As root type:\
+`mv /home/tzuser/temp/* /home/tzuser/.tezos-signer`
 
+The files in the folder can be edited, read, etc. like any other file. Make sure the group/ownership is preserved and the _secret\_keys_ file has root privilege and limited read/write access.
+When the node is stopped or before the machine is turned off, the folder should be unmounted with:\
+`sudo umount /home/tzuser/.tezos-signer`\
+It is possible to oOpen the files in the unmounted folder but the content will include "strange things", everything is now encrypted. Even when the machine is turned off abruptly (e.g. power surge or theft) while the node is still running, the folder is forced into the unmounted state (encrypted).
 
 ***
-PART II: encrypt the folder ./.tezos-signer when the machine power is off or when the node is not running\
+PART III: change the solo-baker account and delegate the contracts to a new baker account
+
+For solo-bakers with a 3 accounts-scheme (page [s-1]), it seems wise to delegate to a different baking account once in a while, assuming the delegate account (contract or secondary account) is delegatable, that means it can be delegated to 
+another baking account. To find out if the contract/secondary account is delegatable:
+
+`./tezos-client rpc get /chains/main/blocks/head/context/contracts/<pkh_contract>/delegatable`
+
+then simply create a new account with:\
+`./tezos-client gen keys <new_baking_account>`\
+transfer some xtz (needed for the deposit) to the new baking account and register the account as a delegate:\
+`./tezos-client register key <new_baking_account> as delegate`\
+then remove the delegate from the old baking account with:\
+`./tezos-client withdraw delegate from <pkh_contract>`\
+and delegate to the new baking account:\
+`./tezos-client set delegate for <pkh_contract> to <alias_new_bake_account>`\
+
+Some funds should be left in the old baking account to cover the deposit during the cycles in which baking/endorsing have been already assigned to the old baking account). It will take 7 cycles for the new baking account to begin to endorse/bake blocks, however during the first 5 cycles the old baking account will continue to endorse/bake even after the contract has been delegated to the new baker account.
 
 ***
-PART III: change the solo-baker account and delegate the contracts to the new baker\
+
+Next in my to do list:\\
+- [SoftHSM](https://www.opendnssec.org/softhsm/) + [pkcs11-tool](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM) + small signer program
+- interface with ZymKey 5, end of August ([Zymbit](https://www.zymbit.com/))
