@@ -42,7 +42,7 @@ _tzuser ALL=(root) /bin/rpm_
 
 in this way "sudo" can be used only to run tezos-signer, tezos-endorser-xxx, tezos-baker-xxx, and few other commands, nothing else. Please replace "tzuser" with the name of the <[]()user[]()> running the tezos node and tezos-endorser-xxx, 
 tezos-baker-xxx with the correct names for the zeronet or betanet network.
-To kill the processes tezos-signer, tezos-endorser-xxx and tezos-baker-xxx the command `sudo kill pid` show be used (pid is the identification number of the process). 
+To kill the processes tezos-signer, tezos-endorser-xxx and tezos-baker-xxx the command `sudo kill -9 pid` show be used (pid is the identification number of the process). 
 
 ***
 PART II: encrypt the folder ./.tezos-signer when the machine power is off or when the node is not running
