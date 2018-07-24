@@ -48,8 +48,9 @@ At this point the [baking_account] needs to be registered for baking:
 
 Now the tricky part. We transfer the rest of the xtz in a [secondary_account] that is delegated to the [baking_account] but the manager, who has control over the [secondary_account], is still the [primary_account]. This is the command that will do the job:
 
-`./tezos-client originate account [secondary_account] for [primary_account] transferring 18000 from [primary_account] --delegate [baking_account]`
+`./tezos-client originate account [secondary_account] for [primary_account] transferring 18000 from [primary_account] --delegate [baking_account] --delegatable`
 
+The command should be self-explanatory. The last flag (--delegatable) is highly recommended because it allows in future to change the baker to whom the contract is delegated.\
 Find out that everything is correct:
 
 `./tezos-client get manager for [secondary_account]`\
