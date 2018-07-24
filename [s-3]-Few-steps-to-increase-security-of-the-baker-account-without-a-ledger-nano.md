@@ -93,6 +93,8 @@ Some funds should be left in the old baking account to cover the deposit during 
 
 ***
 
-Next in my to do list:\\
+Next in my to do list:
 - [SoftHSM](https://www.opendnssec.org/softhsm/) + [pkcs11-tool](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM) + small signer program
-- interface with ZymKey 5, end of August ([Zymbit](https://www.zymbit.com/))
+- interface Tezos with ZymKey 5 secure module, first release end of August ([Zymbit](https://www.zymbit.com/))
+
+***
