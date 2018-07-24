@@ -2,13 +2,46 @@
 Here there are 3 independent steps that can be applied to keep the baking account (see page [s-1]) a bit more safe. The 3-accounts scheme described on page [s-1] is highly recommended but not necessary for the implementation of the following steps. Part I and Part II here below are based on the use of the tezos-signer daemon and a unix socket connection, therefore the following instructions are easier to understand after digesting the discussion on page [s-2].
 
 ***
-PART I: set the access to the baker secret key only with root privilege\
+PART I: set the access to the baker secret key only with root privilege
+
 If the _secret\_keys_ file stored in the folder ./.tezos-signer can be accessed only with root/administrator privilege,
-a possible intruder has to break in the machine but also acquire root access (and since the key is encrypted also decrypt the key). In addition the machine can be left unattended without fear that a physical intruder can export the secret key of the baker, for example on a usb flash drive.\
+a possible intruder has to break in the machine but also acquire root access (and since the key is encrypted also decrypt the key) in order to take possess of the fund in the baking account. In addition after setting the _secret\_keys_ file with root access, the machine running the node can be left unattended without fearing that a physical intruder can export the secret key of the baker, for example on a usb flash drive.
+
 The method uses a unix socket connection (see page [s-1] for details). The first step is to copy the key files in ./.tezos-signer, if the folder does not exist, then as a <[]()user[]()> (e.g. tzuser) from /home/tzuser, type `mkdir .tezos-signer`. Now the _secret\_keys_ file can be removed from the original location, ./tezos-client.
-Launch the tezos-signer program:\
+Then launch the tezos-signer program:\
 `./tezos-signer -d /home/tzuser/.tezos-signer launch local signer -s /home/tzuser/.tezos-signer/socket`\
-assuming the name of the user is "tzuser". And now establish a connection between the ./.tezos-signer folder where the key is stored and the folder ./.tezos-client where the key will be accessed by the tezos pgroam
+assuming the name of the <[]()user[]()> is "tzuser". And now establish a connection between the ./.tezos-signer folder where the key is stored and the folder ./.tezos-client where the key will be accessed by the tezos program\
+`./tezos-client import secret key tzuser1 unix:/home/tzuser/.tezos-signer/socket?pkh=tz1-----pkh----- -f`\
+assuming that "tzuser1" is the alias of the baking account (the flag -f at the end of the command simply enforces the import command). The secret key is still stored only in the folder ./.tezos-signer (see [s-2] for details).
+
+The status of the file _secret\_keys_ now can be changed with the following commands typed as root/administrator:\
+`chown root secret_keys`\
+`chgrp root secret_keys`\
+`chmod 660 secret_keys`\
+in this way the key can be read only by the root/administrator. By doing so, the programs that need to access the key should also run with root privilege, which is done using the command "sudo". The commands to launch the tezos-signer is now the following:\
+`sudo ./tezos-signer -d /home/tzuser/.tezos-signer launch local signer -s /home/tzuser/.tezos-signer/socket`\
+at this point the password for the <[]()user[]()> tzuser needs to be provided, followed by the password for the encrypted baker account "tzuser1" stored in the _secret\_keys_ file (input required only one time). Note that every time the tezos-signer demon is stopped a socket file in ./tezos-signer needs to be deleted (no root privilege is required).\
+
+The tezos-baker-xxx and tezos-endorser-xxx commands are the following:\
+`sudo ./tezos-endorser-xxx -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=tz1-----pkh----- run tzuser1`\
+and\
+`sudo ./tezos-baker-xxx -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=tz1-----pkh----- run with local node /home/tzuser/.tezos-node tzuser1`\
+The programs assumes different names with the zeronet or betanet network. For the zeronet: tezos-baker-alpha and tezos-endorser-alpha, for the betanet: tezos-baker-002-PsYLVpVv and tezos-endorser-002-PsYLVpVv.
+
+As a general precaution the "sudo" command should be disabled because it allows for anyone with access to a user account to take full control of the machine. However certain "sudo" commands should be enabled for the method described here to work smoothly. As a root/administrator type `visudo` and at the end of the file that will pop up, add the following lines:\
+_tzuser ALL=(root) !ALL_\
+_tzuser ALL=(root) /home/tzuser/tezos/tezos-signer_\
+_tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-endorser-xxx_\
+_tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-baker-xxx_\
+_tzuser ALL=(root) NOPASSWD:/usr/bin/kill_\
+_tzuser ALL=(root) /usr/bin/umount_\
+_tzuser ALL=(root) /usr/bin/mount_\
+_tzuser ALL=(root) /bin/yum_\
+_tzuser ALL=(root) /bin/rpm_
+
+in this way "sudo" can be used only to run tezos-signer, tezos-endorser-xxx, tezos-baker-xxx, and few other commands, nothing else. Please replace "tzuser" with the name of the <[]()user[]()> running the tezos node and tezos-endorser-xxx, 
+tezos-baker-xxx with the correct names for the zeronet or betanet network.
+To kill the processes tezos-signer, tezos-endorser-xxx and tezos-baker-xxx the command `sudo kill pid` show be used (pid is the identification number of the process). 
 
 
 
