@@ -9,7 +9,6 @@ Looking for info or willing to share your experience about Tezos self-delegation
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Tezos + RPI3 is possible, it is real and it is simple!
 
-#### Major renovation of this wiki is under way. 
 ***
 To run a Tezos node with RPI3 two options are described in this wiki:
 * Download the image file of Fedora 28 tuned for Tezos and follow simple instructions to compile Tezos (betanet/zeronet) on page [a]\
