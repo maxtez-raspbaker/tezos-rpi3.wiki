@@ -11,6 +11,8 @@ which is called [baking_account] (another implicit account).
 The rest of the tezzies are transferred from the [primary_account] to another account [secondary_account] (in the Tezos Dev Res it is of a type called "originated" also called "contract") which is managed by the [primary_account] but delegated to the [baking_account].
 Once the private key of the [primary_account] is removed from the tezos node, it is impossible to move or "steal" the tezzies stored in the [secondary_account] while they are still contributing to the rolls entitled for baking.
 
+**It is strongly recommended to try experimenting first on the zeronet network (virtual xtz) before making real changes on the betanet (real xtz)**
+
 Here is how it is done.\
 For the zeronet:\
 After acquiring one or more json files (free xtz from the faucet),
