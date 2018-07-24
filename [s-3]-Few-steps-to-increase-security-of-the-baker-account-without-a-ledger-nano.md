@@ -1,6 +1,7 @@
 
 Here there are 3 independent steps that can be applied to keep the baking account (see page [s-1]) a bit more safe. The 3-accounts scheme described on page [s-1] is highly recommended but not necessary for the implementation of the following steps. Part I and Part II here below are based on the use of the tezos-signer daemon and a unix socket connection, therefore the following instructions are easier to understand after digesting the discussion on page [s-2].
 
+**It is strongly recommended to try experimenting first on the zeronet network (virtual xtz) before making real changes on the betanet (real xtz)**
 ***
 PART I: set the access to the baker secret key only with root privilege
 
