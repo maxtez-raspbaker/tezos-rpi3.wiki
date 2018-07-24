@@ -1,6 +1,7 @@
 ### NEWS
 - ****07/24/18**** New page [s-3] describing few steps to increase security of a baker account
 - ****07/23/18**** New page [s-2] on using the tezos-signer program with a tcp port or a unix socket
+- ****07/20/18**** New page [s-1] simple instructions to bake while keeping (most of) your xtz safe
 - ****07/19/18**** An image file of Fedora 28 tuned to run Tezos (betanet/zeronet) is available on page [a] (not yet compatible with RPI3 B+)
 
 <!---
