@@ -98,3 +98,34 @@ and in another text shell:  \
 
 Final remark, every time the _tezos-signer_ program is launched with the unix socket, a socket file is created in the folder ./.tezos-signer. If the program is stopped, the socket file remains and it needs to be deleted before restarting the program.
 
+***
+To use the unix socket with the image file described on page [a], the file _tz-start.sh_ should be edited:
+
+**zeronet**\
+the following lines should be replaced:\
+`DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-alpha run with local node /home/tzuser/.tezos-node"&`
+
+`DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-alpha run"&`
+
+with these 2 lines:\
+`DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-alpha -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run with local node /home/tzuser/.tezos-node <baker_alias>"&`
+
+`DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-alpha -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run <baker_alias>"&`
+
+**betanet**\
+the following lines should be replaced:\
+`DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-002-PsYLVpVv run with local node /home/tzuser/.tezos-node"&`
+
+`DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-002-PsYLVpVv run"&`
+
+with these 2 lines:\
+`DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-002-PsYLVpVv -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run with local node /home/tzuser/.tezos-node <baker_alias>"&`
+
+`DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-002-PsYLVpVv -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run <baker_alias>"&`
+
+where `<baker_alias>` and `<pkh_baker>` are the alias name of the baker account and the pkh of the baker account.
+
+The tezos-signer should be launched independently on another text shell with the following command:\
+`/home/tzuser/tezos/tezos-signer -d /home/tzuser/.tezos-signer launch local signer -s /home/tzuser/.tezos-signer/socket`
+
+
