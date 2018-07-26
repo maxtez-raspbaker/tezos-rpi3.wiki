@@ -50,7 +50,7 @@ To use the root protected _secret\_keys_ file and the unix socket with the image
 the tezos-signer should be launched independently on another text shell with the following command:\
 `sudo /home/tzuser/tezos/tezos-signer -d /home/tzuser/.tezos-signer launch local signer -s /home/tzuser/.tezos-signer/socket`
 
-In addition the file _tz-start.sh_ should be edited.
+In addition the file _tz-start.sh_ should be edited as follow.
 
 **zeronet**\
 the following lines should be replaced:
