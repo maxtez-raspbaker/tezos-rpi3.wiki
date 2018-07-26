@@ -63,7 +63,7 @@ If this is the first time a tezos node runs on the RPI3, the following command:
 
 will initialize the new node and will give it a unique identification fingerprint on the network (it takes several minutes).
 
-Before starting the node, the following file needs to replace the existing ones:   
+Before starting the node, the following files need to replace the existing ones:   
 **zeronet**\
 `wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/eienap1sw6conzw/tz-start-zero.sh`  
 
