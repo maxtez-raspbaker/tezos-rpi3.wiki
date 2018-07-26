@@ -59,7 +59,8 @@ _DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/
 
 _DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-alpha run"&_
 
-with these 2 lines:\
+with these 2 lines:
+
 _DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "sudo /home/tzuser/tezos/tezos-baker-alpha -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run with local node /home/tzuser/.tezos-node <baker_alias>"&_
 
 _DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "sudo /home/tzuser/tezos/tezos-endorser-alpha -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run <baker_alias>"&_
@@ -73,7 +74,8 @@ _DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/
 
 _DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-002-PsYLVpVv run"&_
 
-with these 2 lines:\
+with these 2 lines:
+
 _DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "sudo /home/tzuser/tezos/tezos-baker-002-PsYLVpVv -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run with local node /home/tzuser/.tezos-node <baker_alias>"&_
 
 _DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "sudo /home/tzuser/tezos/tezos-endorser-002-PsYLVpVv -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run <baker_alias>"&_
