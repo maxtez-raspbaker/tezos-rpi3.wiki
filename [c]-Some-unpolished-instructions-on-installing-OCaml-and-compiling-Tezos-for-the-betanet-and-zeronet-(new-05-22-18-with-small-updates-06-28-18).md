@@ -22,6 +22,9 @@ then as a _user_ move to the folder _/home/<[]()user>_ and type:
 
 this will initialize Opam and compile OCaml 4.06.1 (the current version of OCaml needed by Tezos).                                                                                                                                                             The process may take a while (warning about *aspcud* could be ignored).
 Use the commands given above to make sure that Opam 2.0.0 and OCaml 4.06.1 are installed correctly.
+
+The following package should be installed:\
+`opam install opam-depext`
 \
 \
 \
@@ -78,7 +81,7 @@ Install manually the following library :
 
 `opam install conf-libev`
 
-This operation will recompile some of the packages already installed (e.g. lwt)\
+(the linux OS should have already installed _libev-devel_, if not then as a root type `dnf install libev-devel`). The above operation will recompile some of the packages already installed (e.g. lwt)\
 then type: 
 
 `make build-deps` 
