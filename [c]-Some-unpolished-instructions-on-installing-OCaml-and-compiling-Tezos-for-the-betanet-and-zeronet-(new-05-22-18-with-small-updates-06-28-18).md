@@ -7,14 +7,25 @@ Here some bare bones info to install OCaml and Opam and compile Tezos for the be
 **Part I** Install or update OCaml (version 4.06.1) and Opam (version 2.0.0).\
 If you have already installed Fedora 28 using the image file provided in this wiki pages (RPI3-TEZOS-050618.img), then
 the correct versions of OCaml and Opam are already installed.
-If you like have a look with the following commands then jump to **Part II** here below.\
+You can have a look with the following 2 commands then jump to **Part II** here below.\
 `opam show`\
 `opam config list`
 \
 \
 If OCaml was never installed before, as a _root/superuser_ type:
 
-`wget https://raw.github.com/ocaml/opam/master/shell/opam_installer.sh -O - | sh -s /usr/local/bin`
+<!-- `wget https://raw.github.com/ocaml/opam/master/shell/opam_installer.sh -O - | sh -s /usr/local/bin`-->
+`wget https://github.com/ocaml/opam/releases/download/2.0.0-rc3/opam-2.0.0-rc3-armhf-linux`\
+then type\
+`cp opam-2.0.0-rc-armhf-linux /usr/local/bin/opam`\
+and\
+`chmod 755 /usr/local/bin/opam`
+
+also install the following packages:
+
+`dnf install rsync`\
+`dnf install mercurial`\
+`dnf install darcs`
 
 then as a _user_ move to the folder _/home/<[]()user>_ and type:
 
