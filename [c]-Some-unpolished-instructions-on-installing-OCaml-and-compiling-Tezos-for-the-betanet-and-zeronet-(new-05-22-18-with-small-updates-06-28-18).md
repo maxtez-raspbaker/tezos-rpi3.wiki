@@ -15,9 +15,9 @@ You can have a look with the following 2 commands then jump to **Part II** here 
 If OCaml was never installed before, as a _root/superuser_ type:
 
 <!-- `wget https://raw.github.com/ocaml/opam/master/shell/opam_installer.sh -O - | sh -s /usr/local/bin`-->
-`wget https://github.com/ocaml/opam/releases/download/2.0.0-rc3/opam-2.0.0-rc3-armhf-linux`\
+`wget https://github.com/ocaml/opam/releases/download/2.0.0-rc4/opam-2.0.0-rc4-armhf-linux`\
 then type\
-`cp opam-2.0.0-rc-armhf-linux /usr/local/bin/opam`\
+`cp opam-2.0.0-rc4-armhf-linux /usr/local/bin/opam`\
 and\
 `chmod 755 /usr/local/bin/opam`
 
@@ -41,10 +41,10 @@ The following package should be installed:\
 \
 In case Opam 2.0.0 is not installed (find out with `opam config list`), then as a _root/superuser_ type:
 
-`wget https://github.com/ocaml/opam/releases/download/2.0.0-rc3/opam-2.0.0-rc3-armhf-linux`
+`wget https://github.com/ocaml/opam/releases/download/2.0.0-rc4/opam-2.0.0-rc4-armhf-linux`
 
 and\
-`cp opam-2.0.0-rc-armhf-linux /usr/local/bin/opam`
+`cp opam-2.0.0-rc4-armhf-linux /usr/local/bin/opam`
 
 then as a _user_ type:
 
