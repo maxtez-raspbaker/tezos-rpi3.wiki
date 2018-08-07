@@ -109,7 +109,11 @@ The last two steps should be completed without errors (verified on 05/18/18). Lo
 \
 `dnf install hidapi-devel`\
 \
-`dnf install bubblewrap`
+`dnf install bubblewrap`\
+\
+`dnf install gmp`\
+\
+`dnf install gmp-devel`
 
 
 
