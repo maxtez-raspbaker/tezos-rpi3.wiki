@@ -29,7 +29,7 @@ also install the following packages:
 
 then as a _user_ move to the folder _/home/<[]()user>_ and type:
 
-`opam init --comp= 4.06.1`
+`opam init --bare`
 
 this will initialize Opam and compile OCaml 4.06.1 (the current version of OCaml needed by Tezos).                                                                                                                                                             The process may take a while (warning about *aspcud* could be ignored).
 Use the commands given above to make sure that Opam 2.0.0 and OCaml 4.06.1 are installed correctly.
