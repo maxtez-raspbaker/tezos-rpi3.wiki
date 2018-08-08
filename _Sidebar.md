@@ -1,4 +1,5 @@
 ### NEWS
+- ****08/08/18**** New page [e] How to clone the SD card and shrink the image, and revised page [a]
 - ****07/24/18**** New page [s-3] describing few steps to increase security of a baker account
 - ****07/23/18**** New page [s-2] on using the tezos-signer program with a tcp port or a unix socket
 - ****07/20/18**** New page [s-1] simple instructions to bake while keeping (most of) your xtz safe
