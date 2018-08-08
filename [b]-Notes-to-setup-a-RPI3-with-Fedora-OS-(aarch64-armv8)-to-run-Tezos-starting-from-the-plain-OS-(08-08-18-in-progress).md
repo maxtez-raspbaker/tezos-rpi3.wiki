@@ -1,5 +1,7 @@
 
-Please Note: The following steps are revised notes that includes only the setup of the OS. The OLD original instructions are available [here](https://stackedit.io/viewer#!provider=gist&gistId=de093464b378455ed9a32958f4c57364&filename=RaspberryPI-Tezos.md)
+The steps in this section follow as close as possible the setup of my Tezos nodes running on the betanet (and zeronet), baking and endorsing are working on both chains!!
+
+The ancient original instructions are still available [here](https://stackedit.io/viewer#!provider=gist&gistId=de093464b378455ed9a32958f4c57364&filename=RaspberryPI-Tezos.md)
 
 ***
 
@@ -17,7 +19,7 @@ I try to provide detailed instructions (mainly on "how" rather than "why" of the
 There is only one specific requirement before starting, that is to have some familiarity with a command-line based text editor for linux (some editors [here](https://www.tecmint.com/best-open-source-linux-text-editors/)). My editor of choice is Vi mainly because it is preinstalled in all linux distributions ([quick tutorial](https://www.tutorialspoint.com/unix/unix-vi-editor.htm)). 
 I assume all this is in hand:
 
-    Raspberry Pi 3 Model B+
+    Raspberry Pi 3 Model B (model B+ should work as well, pending confirmation)
     usb mouse and keyboard
     monitor with HDMI port 
     Raspberry Pi Power Supply 5V 3A (Micro USB) 
@@ -25,10 +27,11 @@ I assume all this is in hand:
     Micro SD card (some options [here](http://www.pidramble.com/wiki/benchmarks/microsd-cards))
     The one I have is a Samsung MB-MC32GA/EU 32GB EVO Plus Micro SD UHS-I Card (speed up to 95MB/s).
 
-Similar steps can be applied using a different OS (e.g. Raspbian, Ubuntu, etc), the commands and the name of the packages may be slightly different.\
-—————————————————————————————————
+Similar steps can be applied using a different OS (e.g. Raspbian, Ubuntu, etc), the commands and the name of the packages may be slightly different.
 
-F-1) Download fedora ARM servers minimal instructions [here](https://arm.fedoraproject.org/)
+***
+
+F-1) Download fedora ARM minimal (aarch64/armv8) [here](https://alt.fedoraproject.org/alt/)
 Write an image on the SD card using Etcher instructions [here](https://etcher.io/)
 
 Install the SD card in the Raspberry Pi and power on. During the first boot the following steps should be executed:
@@ -39,47 +42,53 @@ Install the SD card in the Raspberry Pi and power on. During the first boot the 
 NOTE: unless explicitly mentioned, all the following commands, steps F-1) through F-15) should be typed as root (superuser). 
 The first login should be as a user then to login as a root (superuser, administrator) type:
 
-$ su
+`su`
 
 followed by the root password. 
 (NOTE: I do not particularly like the use of the [`sudo` command](https://www.sudo.ws/intro.html))
 
 
-—————————————————————————————————
+***
 
 F-2) [Enlarge the root partition](https://fedoraproject.org/wiki/Architectures/ARM/F26/Installation)
 
-To expand Fedora over the entire available space of the SD card, type as a root:
+To expand Fedora (only for aarch64/armv8) over the entire available space of the SD card, type as a root:
 
-$ df -h
+`df -h`
 
-$ growpart /dev/mmcblk0 4
+`growpart /dev/mmcblk0 4`
 
-$ resize2fs /dev/mmcblk0p4
+`growpart /dev/mmcblk0 5`
 
-$ df -h
+`resize2fs /dev/mmcblk0p5`
 
-—————————————————————————————————
+`df -h`
+
+***
 
 F-3) List of active services ([link1](https://docs-old.fedoraproject.org/en-US/Fedora/18/html/System_Administrators_Guide/s1-services-running.html), [link2](https://fedoraproject.org/wiki/Systemd))
 
 To get an overview of what is running on Fedora, type:
 
-$ systemctl list-units --type=service
+`systemctl list-units --type=service`
 
-—————————————————————————————————
+
+***
+
 
 F-4) Define the local name of the machine
 
 Type:
 
-$ hostnamectl set-hostname <[]()name-of-the-machine[]()>
+`hostnamectl set-hostname <[]()name-of-the-machine[]()>`
 
-$ hostnamectl status
+`hostnamectl status`
 
 where <[]()name-of-the-machine[]()> is the name you have chosen for the Raspberry PI.
 
-—————————————————————————————————
+
+***
+
 
 F-5) Installation and minimal setup of X11 (X windows) ([link1](https://ask.fedoraproject.org/en/question/92176/how-to-install-and-start-x-on-a-fedora-minimal-installation/), [link2](http://blog.mclaughlinsoftware.com/2015/06/09/fedora-x11-install/), [link3](https://itservices.usc.edu/unix/xwin/xwincustom/))
 
@@ -423,7 +432,8 @@ And to reboot the Raspberry PI:
 
 shutdown -r now
 
-—————————————————————————————————
 
+***
 Installation of Opam, OCaml and Tezos on page [c].\
-—————————————————————————————————
+***
+
