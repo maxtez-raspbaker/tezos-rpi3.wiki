@@ -71,7 +71,7 @@ _end: 22582976s_
 
 (at the request if it is acceptable, the answer is yes). Now type again:\
 `resize2fs /dev/loop0p5`\
-`e2fsck -f /dev/loop0p5`'\
+`e2fsck -f /dev/loop0p5`\
 and find out that the new partition is correct with:\
 `fdisk -l /dev/loop0`\
 the output is something like this:
