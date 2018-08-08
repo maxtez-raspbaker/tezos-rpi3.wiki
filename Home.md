@@ -13,7 +13,7 @@ Looking for info or willing to share your experience about Tezos self-delegation
 ***
 To run a Tezos node with RPI3 two options are described in this wiki:
 * Download the image file of Fedora 28 tuned for Tezos and follow simple instructions to compile Tezos (betanet/zeronet) on page [a]\
-_please note: the image file contains Fedora aarch32/armv7, on the zeronet baking/endorsing is confirmed to work fine, on the betanet endorsing is working, baking has been reported having some problems (see [issue #271 on gitlab](https://gitlab.com/tezos/tezos/issues/271)), I cannot confirm the baking problem on the betanet._
+_please note: the image file contains Fedora aarch32/armv7. On the zeronet baking/endorsing is confirmed to work fine, on the betanet endorsing is working, baking has been reported having some problems (see [issue #271 on gitlab](https://gitlab.com/tezos/tezos/issues/271)), I cannot confirm the baking problem on the betanet._
  
 **or**
 
