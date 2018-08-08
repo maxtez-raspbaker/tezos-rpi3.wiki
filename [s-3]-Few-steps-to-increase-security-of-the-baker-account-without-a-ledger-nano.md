@@ -138,7 +138,9 @@ and delegate to the new baking account:\
 Some funds should be left in the old baking account to cover the deposit during the cycles in which baking/endorsing have been already assigned to the old baking account). It will take 7 cycles for the new baking account to begin to endorse/bake blocks, however during the first 5 cycles the old baking account will continue to endorse/bake even after the contract has been delegated to the new baker account.
 
 ***
+FINAL REMARK: because the cost of setting up a RPI3 node is very small, running more than one node should not be a problem. The advantages are: 1) spread the rolls over different accounts, each one located on a separate node 2) if something goes wrong on one node (e.g. hardware failure, blockchain problems, or security breach), the account on that node can be moved to an another node and continue the operations smoothly (careful with double baking!). In addition having an additional node on the zeronet allows for experimenting new features.
 
+***
 Next in my to do list:
 - [SoftHSM](https://www.opendnssec.org/softhsm/) + [pkcs11-tool](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM) + small signer program
 - interface Tezos with ZymKey 5 secure module, first release end of August ([Zymbit](https://www.zymbit.com/))
