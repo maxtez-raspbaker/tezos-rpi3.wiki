@@ -92,97 +92,119 @@ where <[]()name-of-the-machine[]()> is the name you have chosen for the Raspberr
 
 F-5) Installation and minimal setup of X11 (X windows) ([link1](https://ask.fedoraproject.org/en/question/92176/how-to-install-and-start-x-on-a-fedora-minimal-installation/), [link2](http://blog.mclaughlinsoftware.com/2015/06/09/fedora-x11-install/), [link3](https://itservices.usc.edu/unix/xwin/xwincustom/))
 
-This will provide the environment to open multiple terminal shells. First download and install some packages:
+This will provide the environment to open multiple terminal shells with a beautiful GUI ([Motif](https://en.wikipedia.org/wiki/Motif_(software))). First download and install some packages:
 
-$ dnf groupinstall base-x
-
-$ dnf install twm
-
-$ dnf install xorg-x11-apps
+`dnf install xorg-x11-xinit motif xorg-x11-server-Xorg xterm libglvnd-egl xorg-x11-drv-libinput xorg-x11-drv-fbdev`
 
 then change the directory:
 
-$ cd /etc/x11
+`cd /etc/x11`
 
-To list the content of the folder type:
+To list the content of the folder type:\
+`ls`\
+or alternatively: \
+`ls -l`
 
-$ ls
+With the editor of choice open the file _Xresources_ and at the end of the file add the following text to configure a bit the terminal shells in X windows (NOTE: to use the vi editor just type vi Xresources):
 
-or alternatively: 
+_xterm*vt100*Geometry: 120x40+0+0_\
+_xterm*Background: black_\
+_xterm*Foreground: white_\
+_xterm*Savelines: 2000_
 
-$ ls -l
-
-With the editor of choice open the file Xresources and at the end of the file add the following text to configure a bit the terminal shells in X windows (NOTE: to use the vi editor just type vi Xresources):
-
-xterm*vt100*Geometry: 120x40+0+0\
-xterm*Background: black\
-xterm*Foreground: white\
-xterm*Savelines: 2000
+then in /etc/X11/xinit edit the file _xinitrc_ and after the following line _. /etc/X11/xinit/xinitrc-common_ 
+add this instruction:\
+_exec /usr/bin/mwm_
 
 To start X windows type as a user (not root):
 
-$ startx
+`startx`
 
 (NOTE: to copy and paste text in X windows: copy-> highlight the text holding the left button of the mouse, paste-> press the central button of the mouse, text will be passed at the location of the cursor).
 
-—————————————————————————————————
+
+***
+
 
 F-6) Install few more packages ([link1](https://fedoraproject.org/wiki/Networking/CLI), [link2](https://docs-old.fedoraproject.org/en-US/Fedora/11/html/Security_Guide/sect-Security_Guide-Server_Security-Verifying_Which_Ports_Are_Listening.html), [link3](https://hackertarget.com/nmap-cheatsheet-a-quick-reference-guide/))
 
 Type:
 
-$ dnf install nmap
-
-$ dnf install policycoreutils-python-utils
+`dnf install nmap policycoreutils-python-utils`
 
 check the status of the network and disable the wifi connection (for security reason):
 
-$ nmcli general status
+`nmcli general status`
 
-$ nmcli device status
+`nmcli device status`
 
-$ nmcli radio wifi off
+`nmcli radio wifi off`
+
+`nmcli radio wwan off`
 
 to look for open ports:
 
 $ nmap -sT -O localhost
 
-—————————————————————————————————
 
-F-7) Get familiar with the firewall and change default access port number of the SSH server (22) to a different number (for example 19899) )** ([link1](https://fedoraproject.org/wiki/Firewalld?rd=FirewallD), [link2](http://linux.rofer.me/2016/12/changing-ssh-port-on-fedora-25.html))
+***
+
+F-7) Get familiar with the firewall, open ports for Tezos and change default access port number of the SSH service** ([link1](https://fedoraproject.org/wiki/Firewalld?rd=FirewallD), [link2](http://linux.rofer.me/2016/12/changing-ssh-port-on-fedora-25.html))
 
 For an overview:
 
-$ firewall-cmd --list-all-zones
+`firewall-cmd --list-all-zones`
 
 or type this to list the ports that are open in the zone called public:
 
-$ firewall-cmd --zone=public --list-ports
+`firewall-cmd --zone=public --list-ports`
 
-To add a port to a specific zone (in this case port 19899 to the zone named public):
+Opening ports for Tezos:\
+assuming that the default ports for the network, RPC and peers search (9732, 8732, 7732) respectively will be changed to 9733(tcp), 8733(tcp and udc), 7733(udc), to add a port to a specific zone permanently, type the following:
 
-$ firewall-cmd --permanent --zone=public --add-port=19899/tcp
+`firewall-cmd --permanent --zone=public --add-port=9733/tcp`
 
-If needed, type the following to remove a port:
+`firewall-cmd --permanent --zone=public --add-port=8733/tcp`
 
-$ firewall-cmd --permanent --zone=public --remove-port=19899/tcp
+`firewall-cmd --permanent --zone=public --add-port=8733/udp`
 
-Copy the file ssh.xml in the folder /etc/firewalld/services by typing:
+`firewall-cmd --permanent --zone=public --add-port=7733/udp`
 
-$ cp /usr/lib/firewalld/services/ssh.xml  /etc/firewalld/services
+then restart the firewall service\
+`systemctl restart firewalld`
+
+Ports in the modem and router need also to be opened following a procedure that will be outline later. 
+If another machine running a tezos node is connected to the same internet line, a new set of ports should be opened on the new machine.
+
+If the ssh service is used, it should be set with an unconventional port, for example 19899:
+
+`firewall-cmd --permanent --zone=public --add-port=19899/tcp`
+
+then copy the file _ssh.xml_ in the folder /etc/firewalld/services by typing:
+
+`cp /usr/lib/firewalld/services/ssh.xml  /etc/firewalld/services`
 
 change directory:
 
-$ cd /etc/firewalld/services
+`cd /etc/firewalld/services`
 
-open the file ssh.xml with the editor and replace in <[]()port protocol="tcp" port="22"/[]()> the port number 22 with 19899, then restart the service:
+open the file _ssh.xml_ with the editor and replace in <[]()port protocol="tcp" port="22"/[]()> the port number 22 with 19899, then restart the service:
 
-$ systemctl restart firewalld
+`systemctl restart firewalld`
 
-—————————————————————————————————
+If the port needs to be removed, type:
+
+`firewall-cmd --permanent --zone=public --remove-port=19899/tcp`
+
+
+***
+to be continued....revision in progress
+***
+
 
 F-8) [Add the new port for ssh to SELinux](https://fedoraproject.org/wiki/SELinux/semanage)
 
+Please note, use of Selinux creates sometimes problems with tezos.
 
 To add the new port:
 
@@ -204,9 +226,11 @@ or:
 
 sestatus
 
-If SElinux is causing troubles, edit the file selinux locate in /etc/sysconfig and replace _enabled_ with _disabled_. Restart the machine after the change.
+If SElinux is causing troubles, edit the file _selinux_ located in /etc/sysconfig and replace _enabled_ with _disabled_ or _permissive_. Restart the machine after the change. In alternative type:
 
-—————————————————————————————————
+`setenforce 0` (temporary permissive status, after reboot will return to the state defined in the _selinux_ file)  
+
+***
 
 F-9) [Changes in the configuration file of the service enabling the SSH server](https://www.server-world.info/en/note?os=Fedora_25&p=ssh)
 
@@ -400,21 +424,7 @@ where <[]()user[]()> is the name of the user that has access to the Raspberry PI
 
 —————————————————————————————————
 
-F-18) Open ports for Tezos
 
-Assuming that the default ports for the network, RPC and peers search (9732, 8732, 7732) respectively will be changed to 9733(tcp), 8733(tcp and udc), 7733(udc), first open the ports in the modem and router following the procedure outlined earlier for the ssh service (in the previous example port 19899 was opened for ssh). Then type as a superuser:
-
-firewall-cmd --permanent --zone=public --add-port=9733/tcp
-
-firewall-cmd --permanent --zone=public --add-port=8733/tcp
-
-firewall-cmd --permanent --zone=public --add-port=8733/udp
-
-firewall-cmd --permanent --zone=public --add-port=7733/udp
-
-systemctl restart firewalld
-
-This may come handy if more than one machine is running Tezos using the same internet line.
 
 —————————————————————————————————
 
