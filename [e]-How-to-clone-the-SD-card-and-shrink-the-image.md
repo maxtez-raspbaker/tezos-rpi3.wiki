@@ -53,27 +53,28 @@ now partition 4 (and 5) needs to be removed with:\
 `parted /dev/loop0 rm 4` (remove partition 4)\
 (parted /dev/loop0 rm 5 is not needed because removing partition 4 automatically removes 5 as well)\
 A new partition with smaller size can now be created with:\
-`parted /dev/loop0 mkpart extended 3487744s 22580928s`\
+`parted /dev/loop0 mkpart extended 3487744s 22580928s`
 
 where `3487744s` is the starting sector of partition 4 (as seen using the command _fdisk -l_) and `22580928s` is simply:\
 _3487744  + 2386648 * 8 = 22580928_\
 and _2386648_ is the size of the filesystem after being reduced using the command _resize2fs -M_.
 
 A similar command should be applied for partition 5:\
-`parted /dev/loop0 mkpart primary ext4 3489792s 22582976s`
+`parted /dev/loop0 mkpart primary ext4 3489792s 22582976s`\
 note the starting sector is slightly different than for partion 4 (_3487744s_ versus _3489792s_) therefore the end sector is slightly shifted (_22582976 = 3489792 + 2386648 * 8_).\
-The command to create partition 5 sometimes does not work, with a warning about an "invalid token", then an iterative input is automatically triggered. The following info should be provided:\
+The command to create partition 5 sometimes does not work, with a warning about an "invalid token", then an iterative input is automatically triggered. The following info should be provided:
+
 _partition: logical_\
-_type: ext4_\ 
+_type: ext4_\
 _start: 3489792s_\
-_end: 22582976s_\
+_end: 22582976s_
 
 Now type again:\
 `resize2fs /dev/loop0p5`\
 `e2fsck -f /dev/loop0p5`'\
 and find out that the new partition is correct with:\
 `fdisk -l /dev/loop0`\
-the output is something like this:\
+the output is something like this:
 
  _Disk /dev/loop0: 29.8 GiB, 32026639872 bytes, 62552031 sectors_\
  _Units: sectors of 1 * 512 = 512 bytes_\
@@ -105,7 +106,7 @@ The last two commands are:\
 `partprobe /dev/loop0`\
 `losetup -d /dev/loop0`
 
-this is all, the content of the image is perfectly preserved (filesystems, partitions etc) and the file is considerably reduced.
+this is it, the content of the image is perfectly preserved (filesystems, partitions etc) and the file is considerably reduced.
 Now the shrunk image can be written on a new SD card with [Etcher](https://etcher.io/) or any other program.
 Once the new image is booted up on a RPI3, as a root/superuser the mandatory commands to expand the partitions are:\
 `growpart /dev/mmcblk0 4`\
