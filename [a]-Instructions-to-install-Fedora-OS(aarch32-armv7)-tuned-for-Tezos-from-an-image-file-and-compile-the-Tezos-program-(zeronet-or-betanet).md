@@ -94,7 +94,7 @@ and to shutdown the RPI3:
 `./tz-sleep.sh`
 
 Additional commands, for example to create an identity or to transfer tezzies from an account
-should follow the syntax described in the Tezos documentation (http://doc.tzalpha.net). Some info to store your xtz safely can be found in this wiki on page [0a].
+should follow the syntax described in the Tezos documentation (http://doc.tzalpha.net). Some info to store your xtz safely, use the program tezos-signer and additional security measures can be found in this wiki on page [s-1](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline), [s-2](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket), [s-3](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano).
 
 ***
 
