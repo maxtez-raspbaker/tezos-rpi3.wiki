@@ -11,7 +11,7 @@ and\
 ***
 
 With Fedora OS(aarch64/armv8) + Tezos unfortunately PiShrink doesn't work because the partitioning of the OS is slightly different. Other script or programs don't work either. The only working method that I am aware of is the following.
-First create the image file on an external hard drive using [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/). Then on a linux machine the following procedure should be applied.\
+First create the image file on an external hard drive using [Win32 Disk Imager](https://sourceforge.net/projects/win32diskimager/). Then on a linux machine the following procedure should be applied as a root/administrator.\
 First type:\
 `fdisk -l`\
 to find the assigned location for the hard drive (in the following example it is /dev/sda1). Then mount the hard drive with:\
