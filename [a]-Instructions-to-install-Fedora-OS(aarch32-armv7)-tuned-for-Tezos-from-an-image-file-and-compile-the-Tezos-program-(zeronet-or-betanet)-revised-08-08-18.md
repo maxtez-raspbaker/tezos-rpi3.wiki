@@ -39,7 +39,7 @@ this is absolutely mandatory. It will inflate the OS to take the entire space on
 
 ***
 Compilation of Tezos (betanet or zeronet) is very simple, although it takes some time (~2hr or so).\
-Please follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(new-05-22-18-with-small-updates-06-28-18)).
+Please follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
 
 ***
 After Tezos has been compiled, type the following command if this is the first time a tezos node runs on the RPI3:
@@ -110,7 +110,7 @@ and\
 as well as the identity of the node with:\
 `rm /home/tzuser/.tezos-node/identity.json`
 
-Then follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(new-05-22-18-with-small-updates-06-28-18)).
+Then follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
 ***
 
 I encourage to explore the system by opening additional text shells, in particular have a look at the
