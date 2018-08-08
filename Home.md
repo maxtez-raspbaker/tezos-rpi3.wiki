@@ -4,16 +4,21 @@
 ### _Tezos will be the first blockchain technology spreading everywhere through a swarm of tiny machines_
 
 ***
-
 Looking for info or willing to share your experience about Tezos self-delegation and baking on RPI3? this is your place! 
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Tezos + RPI3 is possible, it is real and it is simple!
 
 ***
+**still under renovation**
+***
 To run a Tezos node with RPI3 two options are described in this wiki:
 * Download the image file of Fedora 28 tuned for Tezos and follow simple instructions to compile Tezos (betanet/zeronet) on page [a]\
+_please note: the image file contains Fedora aarch32/armv7, on the zeronet baking/endorsing is confirmed to work fine, on the betanet endorsing is working, baking has been reported having some problems (see [issue #271 on gitlab](https://gitlab.com/tezos/tezos/issues/271)), I cannot confirm the baking problem on the betanet._
+ 
 **or**
-* Install the linux OS of your choice (some notes on page [b]) and use the instructions on page [c] to compile and install Opam, OCaml and Tezos (betanet/zeronet)
+
+* Install Fedora OS (aarch64/armv8) (notes on page [b] follow closely the installation of my Tezos nodes) and use the instructions on page [c] to compile and install Opam, OCaml and Tezos (betanet/zeronet).\
+_baking/endorsing confirmed to work on the betanet and zeronet_
 
 #### betanet -> Tezos blockchain with real tezzies (xtz).
 #### zeronet -> Tezos blockchain with virtual xtz, useful for experimenting and running tests.
@@ -24,8 +29,8 @@ For info/requests/questions: maxtez.raspbaker@gmail.com
 
 #### tezos-RPI3 notes (the list of pages is available clicking the button "*Pages*" on the upper right side)
 
-* [[a] Instructions to install Fedora(OS) tuned for Tezos from an image file and compile the Tezos program (zeronet or betanet)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora(OS)-tuned-for-Tezos-from-an-image-file-and-compile-the-Tezos-program-(zeronet-or-betanet))
-* [[b] Revised (07 02 18) notes to setup a linux machine (Fedora OS) to run Tezos starting from the plain OS](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Revised-(07-02-18)-notes-to-setup-a-linux-machine-(Fedora-OS)-to-run-Tezos-starting-from-the-plain-OS)
+* [[a] Instructions to install Fedora OS(aarch32/armv7) tuned for Tezos from an image file and compile the Tezos program (zeronet or betanet)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora(OS)-tuned-for-Tezos-from-an-image-file-and-compile-the-Tezos-program-(zeronet-or-betanet))
+* [[b] Revised (07 02 18) notes to setup a RPI3 with Fedora OS (aarch64/armv89) to run Tezos starting from the plain OS](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Revised-(07-02-18)-notes-to-setup-a-linux-machine-(Fedora-OS)-to-run-Tezos-starting-from-the-plain-OS)
 * [[c] Some unpolished instructions on installing OCaml and compiling Tezos for the betanet and zeronet (new 05 22 18 with small updates 06 28 18)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(new-05-22-18-with-small-updates-06-28-18))
 * [[d] How to move data in out the node with ssh disabled using an external drive (HD or USB flash drive)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bd%5D-How-to-move-data-in-out-the-node-with-ssh-disabled-using-an-external-drive-(HD-or-USB-flash-drive))
 * [[e] How to clone the SD card and shrink the image](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Be%5D-How-to-clone-the-SD-card-and-shrink-the-image)
