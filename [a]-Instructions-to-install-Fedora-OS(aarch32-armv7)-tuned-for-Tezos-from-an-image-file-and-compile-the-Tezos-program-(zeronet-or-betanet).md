@@ -64,7 +64,7 @@ Before starting the node, the following files need to replace the existing ones:
 `wget -NO /home/tzuser/.tezos-node/config.json https://www.dropbox.com/s/zc49v1w94cfx2k7/config-beta.json`
 
 ***
-The scripts _tz-start.sh_ was used to start and stop Tezos. It is no longer advised to do so, it is better to type the commands manually. However the script contains the necessary commands to manually start the programs and much more. To start running the node simply type in one ext shell:\
+The scripts _tz-start.sh_ was used to start Tezos. It is no longer advised to do so, it is better to type the commands manually. However the script contains the necessary commands to manually start the programs and much more. To start running the node simply type in one ext shell:\
 `/home/tzuser/tezos/tezos-node run`
 
 On another text shell type:\
