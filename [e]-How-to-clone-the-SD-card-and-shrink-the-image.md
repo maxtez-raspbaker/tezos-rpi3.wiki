@@ -71,8 +71,8 @@ _end: 22582976s_\
 Now type again:\
 `resize2fs /dev/loop0p5`\
 `e2fsck -f /dev/loop0p5`'\
-and find out that the new partition is correct with:
-`fdisk -l /dev/loop0`
+and find out that the new partition is correct with:\
+`fdisk -l /dev/loop0`\
 the output is something like this:\
 
  _Disk /dev/loop0: 29.8 GiB, 32026639872 bytes, 62552031 sectors_\
