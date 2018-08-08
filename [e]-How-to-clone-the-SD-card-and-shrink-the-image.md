@@ -69,7 +69,7 @@ _type: ext4_\
 _start: 3489792s_\
 _end: 22582976s_
 
-Now type again:\
+(at the request if it is acceptable, the answer is yes). Now type again:\
 `resize2fs /dev/loop0p5`\
 `e2fsck -f /dev/loop0p5`'\
 and find out that the new partition is correct with:\
