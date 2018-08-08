@@ -1,6 +1,6 @@
 Here is a very easy option to run your own Tezos node on the betanet (or zeronet) almost effortlessly.
 
-I made an image file containing a linux OS (Fedora 28) which is setup for running Tezos.
+I made an image file containing a linux OS (Fedora 28, arrch32/armv7) which is setup for running Tezos.
 The main features are:
 
 * minimal amount of services running or installed. 
@@ -38,30 +38,15 @@ In the text shell type the first command (mandatory):
 this is absolutely mandatory. It will inflate the OS to take the entire space on the SD card
 
 ***
-Compilation of Tezos (betanet or zeronet) is very simple, although it takes some time (~1hr or so).
-First get the latest copy of Tezos. As a user (not root/superuser) open a text shell and move to this folder _/home/tzuser_. Then for the betanet version type:
-
-`git clone -b betanet https://gitlab.com/tezos/tezos.git`\
-or the zeronet\
-`git clone -b zeronet https://gitlab.com/tezos/tezos.git`
-
-then move to the tezos folder with the command `mv tezos` and type:
-
-`make build-deps`
-
-this may take a while and at some point will ask for the tzuser password. Once completed the next two commands are:
-
-`eval $(opam env)`\
-followed by:\
-`make`
+Compilation of Tezos (betanet or zeronet) is very simple, although it takes some time (~2hr or so).
+Please follow the instructions on page [c].
 
 ***
-Tezos is now compiled and ready to start.
-If this is the first time a tezos node runs on the RPI3, the following command:
+After Tezos has been compiled, type the following command if this is the first time a tezos node runs on the RPI3:
 
 `./tz-init.sh`
 
-will initialize the new node and will give it a unique identification fingerprint on the network (it takes several minutes).
+this will initialize the new node and will give it a unique identification fingerprint on the network (it takes several minutes).
 
 Before starting the node, the following files need to replace the existing ones:   
 **zeronet**\
@@ -79,17 +64,28 @@ Before starting the node, the following files need to replace the existing ones:
 `wget -NO /home/tzuser/.tezos-node/config.json https://www.dropbox.com/s/zc49v1w94cfx2k7/config-beta.json`
 
 ***
-To start running the node simply type:
+The scripts _tz-start.sh_ was used to start and stop Tezos. It is no longer advised to do so, it is better to type the commands manually. However the script contains the necessary commands to manually start the programs and much more. To start running the node simply type in one ext shell:\
+`/home/tzuser/tezos/tezos-node run`
 
-`./tz-start.sh`
+On another text shell type:\
+`/home/tzuser/tezos/tezos-client bootstrapped`
 
-This will open 4 text shells, one for the screen output of the _tezos-node_ program, the second one for the output of the _tezos-client_, the third and fourth shells are for _tezos-alpha-endorser_ and _tezos-alpha-baker_.
+and on two more text shells:\
+_for the zeronet_\
+`/home/tzuser/tezos/tezos-endorser-alpha run`\
+`/home/tzuser/tezos/tezos-baker-alpha run with local node /home/tzuser/.tezos-node`
 
-That's it. You have a functioning Tezos node. Note that there is a crontab script that will automatically restart the 4 programs every 3 days at 1am (not sure which time zone).
+_for the betanet_\
+`/home/tzuser/tezos/tezos-endorser-002-PsYLVpVv run`\
+`/home/tzuser/tezos/tezos-baker-002-PsYLVpVv run with local node /home/tzuser/.tezos-node`
 
+That's it. You have a functioning Tezos node. 
 After few mins you'll see on one screen the node will start syncing and on the other screen a script like this: "Current Head: BLxxx" and then the script "bootstrapped".
 
-To stop the Tezos node just type:
+Note that there is a crontab script that will automatically stop Tezos every 3 days and try to restart it using the script _tz-start.sh_ It is advised to disable crontab, just type `crontab -e` which will reveal two lines of instructions, simply add _#_ at the beginning of the two lines.
+
+
+To stop the Tezos node and all the related program just type:
 
 `./tz-stop.sh`
 
@@ -113,7 +109,7 @@ and\
 as well as the identity of the node with:\
 `rm /home/tzuser/.tezos-node/identity.json`
 
-Then use the `git` command given above here to download the new version. The compilation should follow the previous procedure. If this a switch to a different version the command `./tz-init.sh` should be used again to initialize the new node. The usual commands apply to start/stop the node, `tz-start.sh` and `tz-stop.sh`.
+Then follow the instructions on page [c].
 ***
 
 I encourage to explore the system by opening additional text shells, in particular have a look at the
