@@ -1,4 +1,5 @@
 ### NEWS
+- ****08/08/18**** A little digression, new page [tz] Probability, baked blocks and frozen deposit 
 - ****08/08/18**** New page [e] How to clone the SD card and shrink the image. Also revised pages [a] and [c]
 - ****07/24/18**** New page [s-3] describing few steps to increase security of a baker account
 - ****07/23/18**** New page [s-2] on using the tezos-signer program with a tcp port or a unix socket
