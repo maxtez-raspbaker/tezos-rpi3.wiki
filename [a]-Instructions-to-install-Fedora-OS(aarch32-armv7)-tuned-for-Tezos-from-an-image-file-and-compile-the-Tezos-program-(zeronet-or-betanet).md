@@ -1,6 +1,6 @@
 Here is a very easy option to run your own Tezos node on the betanet (or zeronet) almost effortlessly.
 
-I made an image file containing a linux OS (Fedora 28, arrch32/armv7) which is setup for running Tezos.
+I made an image file containing a linux OS (Fedora 28, aarch32/armv7) which is setup for running Tezos.
 The main features are:
 
 * minimal amount of services running or installed. 
@@ -94,7 +94,7 @@ and to shutdown the RPI3:
 `./tz-sleep.sh`
 
 Additional commands, for example to create an identity or to transfer tezzies from an account
-should follow the syntax described in the Tezos documentation (http://doc.tzalpha.net). Some info to store your xtz safely, use the program tezos-signer and additional security measures can be found in this wiki on page [s-1](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline), [s-2](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket), [s-3](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano).
+should follow the syntax described in the Tezos documentation (http://doc.tzalpha.net). Some info to store your xtz safely, use the program tezos-signer and additional security measures can be found in this wiki on page [[s-1]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline), [[s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket), [[s-3]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano).
 
 ***
 
@@ -116,7 +116,7 @@ I encourage to explore the system by opening additional text shells, in particul
 files that I modified, _config.json_ located in /home/tzuser/.tezos-node and the kernel configuration file _sysctl.config_ located in the folder /etc.
 It is probably wise to update the OS from time to time, type:
 
-sudo dnf upgrade (followed by the root password)
+`sudo dnf upgrade` (followed by the root password)
 
 Password for user tzuser is: tzuser\
 Password for root/superuser is: tothemoon
