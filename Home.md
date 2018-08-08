@@ -28,7 +28,7 @@ For info/requests/questions: maxtez.raspbaker@gmail.com
 * [[b] Revised (07 02 18) notes to setup a linux machine (Fedora OS) to run Tezos starting from the plain OS](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Revised-(07-02-18)-notes-to-setup-a-linux-machine-(Fedora-OS)-to-run-Tezos-starting-from-the-plain-OS)
 * [[c] Some unpolished instructions on installing OCaml and compiling Tezos for the betanet and zeronet (new 05 22 18 with small updates 06 28 18)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(new-05-22-18-with-small-updates-06-28-18))
 * [[d] How to move data in out the node with ssh disabled using an external drive (HD or USB flash drive)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bd%5D-How-to-move-data-in-out-the-node-with-ssh-disabled-using-an-external-drive-(HD-or-USB-flash-drive))
-* [[e] Open discussion about RAM usage](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Be%5D-Open-discussion-about-RAM-usage)
+* [[e] How to clone the SD card and shrink the image](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Be%5D-How-to-clone-the-SD-card-and-shrink-the-image)
 * [[f] Updates](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Bf%5D-Updates)
 * [[s-1] Simple instructions to bake and keep (most of) your tezzies offline](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline)
 * [[s-2] Learn how to use the tezos signer program with a tcp port or a unix socket](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket)
