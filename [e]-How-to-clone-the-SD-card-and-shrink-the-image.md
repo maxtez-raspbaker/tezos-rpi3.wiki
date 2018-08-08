@@ -50,7 +50,7 @@ gives an overview of the partitioning of the OS inside the image file, the outpu
  _/dev/loop0p5      3489792 62552030 59062239 28.2G 83 Linux_
 
 now partition 4 (and 5) needs to be removed with:\
-`parted /dev/loop0 rm 4 (remove partition 4)`\
+`parted /dev/loop0 rm 4` (remove partition 4)\
 (parted /dev/loop0 rm 5 is not needed because removing partition 4 automatically removes 5 as well)\
 A new partition with smaller size can now be created with:\
 `parted /dev/loop0 mkpart extended 3487744s 22580928s`\
