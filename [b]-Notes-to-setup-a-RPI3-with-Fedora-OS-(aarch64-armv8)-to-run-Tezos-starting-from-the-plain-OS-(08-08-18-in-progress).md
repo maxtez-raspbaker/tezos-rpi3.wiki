@@ -424,6 +424,6 @@ And to reboot the Raspberry PI:
 
 
 ***
-The instructions to install Opam, OCaml and Tezos are on [page [c]]().\
+The instructions to install Opam, OCaml and Tezos are on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
 ***
 
