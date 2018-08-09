@@ -8,11 +8,14 @@ The ancient original instructions are still available [here](https://stackedit.i
 
 The following instructions will prepare a Raspberry PI 3 Model B to run a Tezos node. The main features are:
 
-- no desktop environment like Gnome or KDE, just basic X windows (X11) to allow for opening multiple terminals on the screen.
-- only ssh server will be available to access the machine remotely through a non-standard port, firewall enabled.
+- minimal amount of services running or installed. 
+- no desktop environment like Gnome or KDE, just basic X windows (X11, Motif) to allow for opening multiple terminals on the screen.
+- if necessary only ssh server will be available to access the machine remotely through a non-standard port, firewall enabled.
 - setup of the DNS service and a domain for the Raspberry PI when the ISP assigns only a dynamic IP address for internet access.
+- kernel setup and tezos configuration (_config.json_) tuned for minimal RAM usage (zram enabled)
+- crontab scripts can be used to automatically restart tezos (not recommended at this stage)
 
-(use of ssh is not recommended for security reasons. In that case the steps involving the setup of the ssh service can be skipped).
+(use of ssh is not recommended for security reasons. When the service is disabled the steps involving the setup of the ssh service can be skipped).
 
 I try to provide detailed instructions (mainly on "how" rather than "why" of the various commands) assuming minimal knowledge of the subjects. Time to complete the project may vary depending on experience. Links to additional info are posted along the way. For further details and/or for better understanding of the various commands, web-browsing of the internet is the best option.
 There is only one specific requirement before starting, that is to have some familiarity with a command-line based text editor for linux (some editors [here](https://www.tecmint.com/best-open-source-linux-text-editors/)). My editor of choice is Vi mainly because it is preinstalled in all linux distributions ([quick tutorial](https://www.tutorialspoint.com/unix/unix-vi-editor.htm)). 
@@ -415,7 +418,7 @@ where <[]()user[]()> is the name of the user that has access to the RPI3 (<[]()u
 F-18) Enable zram
 
 zram is a very useful application that essentially double the ram of the RPI3 by compressing data stored in the physical ram when the amount of data exceeds the limit of the RPI3 (1GB). It is extremely efficient and fast compared to swap memory.
-To enable the service, edit the file _zram.service_ located in /user/lib/systemd/system and add the following lines:
+To enable the service, as root/superuser, edit the file _zram.service_ located in /user/lib/systemd/system and add the following lines:
 
 _   [Install]_\
 _    WantedBy=multi-user.target_
@@ -438,7 +441,7 @@ The original swap memory was ~500MB, now an additional ~1GB is added to the tota
 ***
 F-18) Increase the limit of the number of open files
 
-Tezos may need to open a large number of files, the default limit for a single application and in general for a user is rather small (I think 999), to increase this number edit the file _limits.conf_ in /etc/security and add the following lines at the end of the file (before the line "# End of file"):
+Tezos may need to open a large number of files, the default limit for a single application and in general for a user is rather small (I think 999), to increase this number, as root/superuser edit the file _limits.conf_ in /etc/security and add the following lines at the end of the file (before the line "# End of file"):
 
 _<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;soft&nbsp;&nbsp;&nbsp;&nbsp;nofile&nbsp;&nbsp;&nbsp;&nbsp;9999_\
 _<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hard&nbsp;&nbsp;&nbsp;&nbsp;nofile&nbsp;&nbsp;&nbsp;&nbsp;10000_
@@ -447,7 +450,7 @@ where as usual _<[]()user[]()>_ is the name of the user of the account.
 ***
 F-20 Modify kernel parameters.
 
-To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet. Opne the file _sysctl.conf_ in the folder /etc and add the following lines:
+To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet. AS root/superuser open the file _sysctl.conf_ in the folder /etc and add the following lines:
 
 _# these are the original values (for reference)_\
 _#_\
@@ -481,7 +484,7 @@ To activate the changes, type:
 ***
 F-22 Modify the tezos _config.json_ located in ./.tezos-node
 
-These are some of configuration parameters that I found help to run better tezos on the RPI3, just create a _config.json_ file and add the following:
+These are some of configuration parameters that I found help to run better tezos on the RPI3, as a user, just create a _config.json_ file and add the following:
 
 _{_\
 _&nbsp;&nbsp;&nbsp;"rpc": {_\
@@ -517,6 +520,10 @@ _&nbsp;&nbsp;&nbsp;"chain_validator":{"bootstrap_threshold":10}}_
 
 Note that the non-default ports (7733, 8733, 9733) should be revised according to the port numbers defined by the owner of the RPI3.\
 "boot.tzbeta.net" should be used on the betanet, on the zeronet instead the line should be replaced by this: "bootzero.tzalpha.net" 
+
+***
+F24 crontab scripts
+
 
 ***
 
