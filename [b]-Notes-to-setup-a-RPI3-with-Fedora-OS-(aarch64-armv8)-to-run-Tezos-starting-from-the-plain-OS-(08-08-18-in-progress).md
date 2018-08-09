@@ -33,7 +33,7 @@ Similar steps can be applied using a different OS (e.g. Raspbian, Ubuntu, etc), 
 
 ***
 
-F-1) Download fedora ARM minimal (aarch64/armv8) [here](https://alt.fedoraproject.org/alt/)
+F-1) Download fedora ARM minimal (aarch64/armv8) [here](https://alt.fedoraproject.org/alt/).
 Write an image on the SD card using Etcher instructions [here](https://etcher.io/)
 
 Install the SD card in the Raspberry Pi and power on. During the first boot the following steps should be executed:
@@ -85,7 +85,7 @@ F-4) Define the local name of the machine
 
 Type:
 
-`hostnamectl set-hostname <[]()name-of-the-machine[]()>`
+`hostnamectl set-hostname <name-of-the-machine>`
 
 `hostnamectl status`
 
@@ -96,7 +96,7 @@ where <[]()name-of-the-machine[]()> is the name you have chosen for the Raspberr
 
 F-5) Installation and minimal setup of X11 (X windows) ([link1](https://ask.fedoraproject.org/en/question/92176/how-to-install-and-start-x-on-a-fedora-minimal-installation/), [link2](http://blog.mclaughlinsoftware.com/2015/06/09/fedora-x11-install/), [link3](https://itservices.usc.edu/unix/xwin/xwincustom/))
 
-This will provide the environment to open multiple terminal shells with a beautiful GUI ([Motif](https://en.wikipedia.org/wiki/Motif_(software))). First download and install some packages:
+This will provide the environment to open multiple terminal shells with a beautiful GUI (the old school [Motif](https://en.wikipedia.org/wiki/Motif_(software))). First download and install some packages:
 
 `dnf install xorg-x11-xinit motif xorg-x11-server-Xorg xterm libglvnd-egl xorg-x11-drv-libinput xorg-x11-drv-fbdev`
 
@@ -359,12 +359,12 @@ A RSA key pair should be created using Putty or Bitwise ssh client on your windo
 
 Use the sftp option of the ssh client program to transfer the file authorized_keys in the folder /home/<[]()user[]()>/.ssh.\
 (NOTE: <[]()user[]()> is the name of user that has access to the Raspberry PI)\
-(NOTE2: if the folder /home/<[]()user[]()>/.ssh does not exist it must be created by typing on the Raspberry PI machine as a user (not administrator/root): `mkdir /home/<[]()user[]()>/.ssh`)
+(NOTE2: if the folder /home/<[]()user[]()>/.ssh does not exist it must be created by typing on the Raspberry PI machine as a user (not administrator/root): `mkdir /home/<user>/.ssh`)
 
 Change some permission rules by typing:
 
-`chmod 0700 /home/<[]()user[]()>/.ssh`\
-`chmod 0600 /home/<[]()user[]()>/.ssh/authorized_keys`
+`chmod 0700 /home/<user>/.ssh`\
+`chmod 0600 /home/<user>/.ssh/authorized_keys`
 
 Finally modify the _sshd_config_ file in /etc/ssh by replacing:
 
@@ -372,7 +372,7 @@ _PasswordAuthentication yes_\
 with:\
 _PasswordAuthentication no_
 
-Now to access remotely the RPI3 no password will be required if the login is made from the same machine where the RSA key pair was generated.
+Now to access remotely the RPI3 the public key and the password are both required, that means that the public key has to be present on the machine that try to access the RPI3.
 
 ***
 
@@ -395,11 +395,11 @@ Finally enable the service on boot:\
 
 F-16) Additional Fedora packages that need to be installed:
 
-dnf install git wget patch m4 bzip2 unzip tar libsodium-devel gcc gcc-c++ leveldb-devel make snappy-devel ntfs-3g gpm
+`dnf install git wget patch m4 bzip2 unzip tar libsodium-devel gcc gcc-c++ leveldb-devel make snappy-devel ntfs-3g gpm`
 
 the package _gpm_ will enable the use of the mouse on a text-based screen (no GUI), it is very handy and very old school!
 
-'systemctl enable gpm'
+`systemctl enable gpm`
 
 ***
 
@@ -407,7 +407,7 @@ F-17) Enable sudo
 
 As a root (superuser) type:
 
-`usermod <[]()user[]()> -a -G wheel`
+`usermod <user> -a -G wheel`
 
 where <[]()user[]()> is the name of the user that has access to the RPI3 (<[]()user[]()> is the name assigned during the initial Fedora installation. It will be invoked frequently further below). To activate the change, log out and log in again with the <[]()user[]()> name.
 
@@ -419,8 +419,8 @@ F-18) Enable zram
 zram is a very useful application that essentially double the ram of the RPI3 by compressing data stored in the physical ram when the amount of data exceeds the limit of the RPI3 (1GB). It is extremely efficient and fast compared to swap memory.
 To enable the service, as root/superuser, edit the file _zram.service_ located in /user/lib/systemd/system and add the following lines:
 
-_   [Install]_\
-_    WantedBy=multi-user.target_
+   _[Install]_\
+   _WantedBy=multi-user.target_
 
 To enable and start the service:\
 `systemctl enable zram`\
@@ -445,12 +445,12 @@ Tezos may need to open a large number of files, the default limit for a single a
 _<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;soft&nbsp;&nbsp;&nbsp;&nbsp;nofile&nbsp;&nbsp;&nbsp;&nbsp;9999_\
 _<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hard&nbsp;&nbsp;&nbsp;&nbsp;nofile&nbsp;&nbsp;&nbsp;&nbsp;10000_
 
-where as usual _<[]()user[]()>_ is the name of the user of the account. To find out the max number of allowed open files:
+where as usual _<[]()user[]()>_ is the name of the user of the account. To find out the max number of allowed open files:\
 `ulimit -Hn`\
 `ulimit -Sn`
 
 and to see the current number of open files:\
-`lsof -u <[]()user[]()> |wc -l`
+`lsof -u <user> |wc -l`
 
 ***
 
@@ -528,7 +528,7 @@ _&nbsp;&nbsp;&nbsp;"shell":{_\
 _&nbsp;&nbsp;&nbsp;"chain_validator":{"bootstrap_threshold":10}}_
 
 Note that the non-default ports (7733, 8733, 9733) should be revised according to the port numbers defined by the owner of the RPI3.\
-"boot.tzbeta.net" should be used on the betanet, on the zeronet instead the line should be replaced by this: "bootzero.tzalpha.net" 
+_"boot.tzbeta.net"_ should be used on the betanet, on the zeronet instead the line should be replaced by this: _"bootzero.tzalpha.net"_ 
 
 ***
 
@@ -581,6 +581,6 @@ And to reboot the Raspberry PI:
 
 
 ***
-The instructions to install Opam, OCaml and Tezos are on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
+The instructions to install Opam, OCaml and Tezos can be found on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
 ***
 
