@@ -2,12 +2,15 @@
 \
 Here some bare bones info to install OCaml and Opam and compile Tezos for the betanet or zeronet.
 
+Preliminary step: as a root/superuser install the following Fedora packages:\
+`dnf install libev-devel hidapi hidapi-devel bubblewrap gmp  gmp-devel`\
+
+
 ***
 
 **Part I** Install or update OCaml (version 4.06.1) and Opam (version 2.0.0).\
-If you have already installed Fedora 28 using the image file provided in this wiki pages (RPI3-TEZOS-050618.img), then
-the correct versions of OCaml and Opam are already installed.
-You can have a look with the following 2 commands then jump to **Part II** here below.\
+If you have already installed Fedora 28 using the image file provided in this wiki pages (RPI3-TEZOS-050618.img) the following steps should be applied.
+Have a look at the existing configuration with the following 2 commands.\
 `opam show`\
 `opam config list`
 \
@@ -92,7 +95,7 @@ Install manually the following library :
 
 `opam install conf-libev`
 
-(the linux OS should have already installed _libev-devel_, if not then as a root type `dnf install libev-devel`). The above operation will recompile some of the packages already installed (e.g. lwt)\
+The above operation will recompile some of the packages already installed (e.g. lwt)\
 then type: 
 
 `make build-deps` 
@@ -105,7 +108,7 @@ The last two steps should be completed without errors (verified on 05/18/18). Lo
 
 [**Edit 06/29/18**] for the zeronet version, three Fedora packages need to be installed before compiling tezos. As a super-user type:
 
-`dnf install hidapi`\
+`dnf install hidapi hidapi-devel bubblewrap gmp  gmp-devel`\
 \
 `dnf install hidapi-devel`\
 \
