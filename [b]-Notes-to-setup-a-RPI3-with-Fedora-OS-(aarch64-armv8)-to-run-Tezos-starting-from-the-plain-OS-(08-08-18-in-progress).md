@@ -5,7 +5,6 @@ The ancient original instructions are still available [here](https://stackedit.i
 
 ***
 
-### **Step by step setup of a Raspberry Pi 3 with Fedora OS (instructions to install Opam, OCaml and Tezos can be found on page [c])**
 
 The following instructions will prepare a Raspberry PI 3 Model B to run a Tezos node. The main features are:
 
@@ -13,7 +12,7 @@ The following instructions will prepare a Raspberry PI 3 Model B to run a Tezos 
 - only ssh server will be available to access the machine remotely through a non-standard port, firewall enabled.
 - setup of the DNS service and a domain for the Raspberry PI when the ISP assigns only a dynamic IP address for internet access.
 
-(use of ssh is not recommended for security reasons. In case the steps involving the setup of the ssh service can be skipped).
+(use of ssh is not recommended for security reasons. In that case the steps involving the setup of the ssh service can be skipped).
 
 I try to provide detailed instructions (mainly on "how" rather than "why" of the various commands) assuming minimal knowledge of the subjects. Time to complete the project may vary depending on experience. Links to additional info are posted along the way. For further details and/or for better understanding of the various commands, web-browsing of the internet is the best option.
 There is only one specific requirement before starting, that is to have some familiarity with a command-line based text editor for linux (some editors [here](https://www.tecmint.com/best-open-source-linux-text-editors/)). My editor of choice is Vi mainly because it is preinstalled in all linux distributions ([quick tutorial](https://www.tutorialspoint.com/unix/unix-vi-editor.htm)). 
@@ -112,8 +111,9 @@ _xterm*Background: black_\
 _xterm*Foreground: white_\
 _xterm*Savelines: 2000_
 
-then in /etc/X11/xinit edit the file _xinitrc_ and after the following line _. /etc/X11/xinit/xinitrc-common_ 
-add this instruction:\
+then in /etc/X11/xinit edit the file _xinitrc_ and after the following line _". /etc/X11/xinit/xinitrc-common"_ 
+add this instruction:
+
 _exec /usr/bin/mwm_
 
 To start X windows type as a user (not root):
@@ -130,16 +130,14 @@ F-6) Install few more packages ([link1](https://fedoraproject.org/wiki/Networkin
 
 Type:
 
-`dnf install nmap policycoreutils-python-utils`
+`dnf install nmap policycoreutils-python-utils crontabs`
 
 check the status of the network and disable the wifi connection (for security reason):
 
-`nmcli general status`
-
+`nmcli general status`\
 `nmcli device status`
 
-`nmcli radio wifi off`
-
+`nmcli radio wifi off`\
 `nmcli radio wwan off`
 
 to look for open ports:
@@ -162,21 +160,18 @@ or type this to list the ports that are open in the zone called public:
 Opening ports for Tezos:\
 assuming that the default ports for the network, RPC and peers search (9732, 8732, 7732) respectively will be changed to 9733(tcp), 8733(tcp and udc), 7733(udc), to add a port to a specific zone permanently, type the following:
 
-`firewall-cmd --permanent --zone=public --add-port=9733/tcp`
-
-`firewall-cmd --permanent --zone=public --add-port=8733/tcp`
-
-`firewall-cmd --permanent --zone=public --add-port=8733/udp`
-
+`firewall-cmd --permanent --zone=public --add-port=9733/tcp`\
+`firewall-cmd --permanent --zone=public --add-port=8733/tcp`\
+`firewall-cmd --permanent --zone=public --add-port=8733/udp`\
 `firewall-cmd --permanent --zone=public --add-port=7733/udp`
 
 then restart the firewall service\
 `systemctl restart firewalld`
 
-Ports in the modem and router need also to be opened following a procedure that will be outline later. 
-If another machine running a tezos node is connected to the same internet line, a new set of ports should be opened on the new machine.
+Ports in the modem and router need also to be opened following a procedure that will be outlined later. 
+If another machine running a tezos node is connected to the same internet line, a new set of ports with different numbers should be opened on the new machine.
 
-If the ssh service is used, it should be set with an unconventional port, for example 19899:
+If the ssh service is needed, it should be set with an unconventional port, for example 19899:
 
 `firewall-cmd --permanent --zone=public --add-port=19899/tcp`
 
@@ -198,8 +193,6 @@ If the port needs to be removed, type:
 
 
 ***
-to be continued....revision in progress
-***
 
 
 F-8) [Add the new port for ssh to SELinux](https://fedoraproject.org/wiki/SELinux/semanage)
@@ -208,27 +201,25 @@ Please note, use of Selinux creates sometimes problems with tezos.
 
 To add the new port:
 
-$ semanage port -a -t ssh_port_t -p tcp 19899
+`semanage port -a -t ssh_port_t -p tcp 19899`
 
 If the port is already defined by default, replace -a with -m and type instead:
 
-$ semanage port -m -t ssh_port_t -p tcp 19899
+`semanage port -m -t ssh_port_t -p tcp 19899`
 
 If needed, to delete the port:
 
-semanage port -d -t ssh_port_t -p tcp 19899
+`semanage port -d -t ssh_port_t -p tcp 19899`
 
-and to check the status:
+and to check the status:\
+`semanage port -l |grep ssh_port_t`
 
-semanage port -l |grep ssh_port_t
-
-or:
-
-sestatus
+or:\
+`sestatus`
 
 If SElinux is causing troubles, edit the file _selinux_ located in /etc/sysconfig and replace _enabled_ with _disabled_ or _permissive_. Restart the machine after the change. In alternative type:
 
-`setenforce 0` (temporary permissive status, after reboot will return to the state defined in the _selinux_ file)  
+`setenforce 0` (set temporary permissive status, after reboot it will return to the state defined in the _selinux_ file)  
 
 ***
 
@@ -237,21 +228,33 @@ F-9) [Changes in the configuration file of the service enabling the SSH server](
 
 In /etc/ssh use the editor to open the file sshd_config. The following lines should be present in the file:
 
-port 19899\
-passwordAuthentication yes\ 
-(NOTE: set no for passwordAuthentication after authorized_keys is copied in /home/max/.ssh, see later)\
-permitrootlogin no\
-permitemptypassword no\
-AllowUsers <[]()name-user[]()>\
+_port 19899_\
+_passwordAuthentication yes_\
+(NOTE: set no for passwordAuthentication after authorized_keys is copied in /home/max/.ssh, see details here below)\
+_permitrootlogin no_\
+_permitemptypassword no_\
+_AllowUsers <[]()name-user[]()>_\
 (NOTE: <[]()name-user[]()> is the name of the user that was created during the first installation) \
-pubkeyauthentication yes\
-challengeresponseauthentication no
+_pubkeyauthentication yes_\
+_challengeresponseauthentication no_
 
-Restart the service:
+Restart the service:\
+`systemctl restart sshd`
 
-systemctl restart sshd
+To disable the ssh service:\
+`systemctl disable sshd`
 
-—————————————————————————————————
+If the ssh service is allowed only within a local network, the following lines should be present in the config file:
+
+_ListenAddress local_IP_of_the_node_\
+_AllowUsers <[]()name-user[]()>@local_IP_of_the_machine_connecting_to_the_node_
+
+where: 
+
+_local_IP_of_the_node_ is the IP address of the RPI3 running the node as defined by the router (in the example below here it is 10.0.0.5)
+
+local_IP_of_the_machine_connecting_to_the_node_ is the IP address of the computer that wants to connect to the RPI3 as defined by the router
+***
 
 F-10) Basic general instructions to open ports on the modem and router
 
@@ -265,80 +268,85 @@ On the web-browser type the IP address to access the web interface of the device
 
 In the router a static internal IP address should be set for the Raspberry PI, for example something like 10.0.0.5.  If no router is present the same should be done instead in the modem. Find the port forwarding option and for the machine with IP 10.0.0.5 open the public/private port 19899.
 
-—————————————————————————————————
+***
 
-F-11) Setup a static hostname when the Raspberry PI is connected to the internet via a dynamic IP address
+F-11) Setup a static hostname when the RPI3 is connected to the internet via a dynamic IP address
+
+This is only necessary when the RPI3 should be accessed using an ssh client from anywhere (with some precautions).
 
 Various DNS name services are [available](https://help.ubuntu.com/community/DynamicDNS) (usually for free). I have registered a domain with https://www.dynu.com/,
-something like <[]()mydomain>.dynu.net, where <[]()mydomain[]()> is the chosen name for the domain. In this way the Raspberry Pi can be accessed using an ssh client from anywhere. To make it working download and install the service ddclient:
+something like <[]()mydomain>.dynu.net, where <[]()mydomain[]()> is the chosen name for the domain. To make it working download and install the service ddclient:
 
-dnf install ddclient 
+`dnf install ddclient `
 
-then change directory:
-
-cd /etc
+then change directory:\
+`cd /etc`
 
 and edit the file ddclient.conf to include the following instructions (more info [here](https://www.dynu.com/DynamicDNS/IPUpdateClient/DDClient)):
 
-daemon=3600                                                                                        # Check every hour\
-syslog=yes                                                                                        # Log update msgs to syslog\
-mail=root                                                                                              # Mail all msgs to root\
-mail-failure=root                                                              # Mail failed update msgs to root\
-pid=/var/run/ddclient.pid                                                              # Record PID in file\
-use=web, web=checkip.dynu.com/, web-skip='IP Address' # Get ip from server\
-server=api.dynu.com                                                                          # IP update server\
-protocol=dyndns2\
-login=myusername            # the username to access your account at DYNU.NET\
-password=YOUR-PASSWORD                                   # Password to access DYNU.NET\
-<[]()MYDOMAIN[]()>.DYNU.NET
+_daemon=3600                                                                                        # Check every hour_\
+_syslog=yes                                                                                        # Log update msgs to syslog_\
+_mail=root                                                                                              # Mail all msgs to root_\
+_mail-failure=root                                                              # Mail failed update msgs to root_\
+_pid=/var/run/ddclient.pid                                                              # Record PID in file_\
+_use=web, web=checkip.dynu.com/, web-skip='IP Address' # Get ip from server_\
+_server=api.dynu.com                                                                          # IP update server_\
+_protocol=dyndns2_\
+_login=myusername            # the username to access your account at DYNU.NET_\
+_password=YOUR-PASSWORD                                   # Password to access DYNU.NET_\
+_<[]()MYDOMAIN[]()>.DYNU.NET_
 
 (NOTE: different DNS services may require some tuning of the instructions above here)\
 To make sure that ddclient will be updated regularly, type:
 
-crontab -e 
+`crontab -e`
 
 then add the line:\
-45 04 * * * /usr/sbin/ddclient  --force
+_45 04 * * * /usr/sbin/ddclient  --force_
 
 with this instruction an update will be performed daily at 04:45. \
 Start and enable the service on boot by typing:
 
-systemctl start ddclient
-
-systemctl enable ddclient
+`systemctl start ddclient`\
+`systemctl enable ddclient`
 
 to check how it is working:
 
-ddclient -daemon -debug -verbose -noquiet
+`ddclient -daemon -debug -verbose -noquiet`
 
-—————————————————————————————————
+
+***
 
 F-12) Configure the hosts file
 
 The hosts file that is stored in the folder /etc should have at least the following lines:
-127.0.0.1                    <[]()localhost[]()>.<[]()localdomain[]()> localhost\
-<[]()IP[]()>                                      <[]()local-name[]()>.<[]()hostname[]()> <[]()local-name[]()>
+_127.0.0.1                    <[]()localhost[]()>.<[]()localdomain[]()> localhost_\
+_<[]()IP[]()>                                      <[]()local-name[]()>.<[]()hostname[]()> <[]()local-name[]()>_
 
 where:
-<[]()IP[]()> -> is the ip address assigned or defined by the router.\
-<[]()localname[]()> -> is the name given to the Raspberry PI with the command hostnamectl at the beginning of the installation.\
-<[]()hostname[]()> -> is the name registered with the DNS service (e.g. if the domain is <[]()mydomain[]()>.dynu.net  then <[]()hostname[]()> is equal to <[]()mydomain[]()>).
 
-—————————————————————————————————
+_<[]()IP[]()>_ -> is the ip address assigned or defined by the router.
+
+_<[]()localname[]()>_ -> is the name given to the Raspberry PI with the command hostnamectl at the beginning of the installation.
+
+_<[]()hostname[]()>_ -> is the name registered with the DNS service (e.g. if the domain is _<[]()mydomain[]()>.dynu.net_  then _<[]()hostname[]()>_ is equal to _<[]()mydomain[]()>_).
+
+
+***
 
 F-13) Access remotely the Raspberry PI using a ssh client
 
 For windows OS computers, for example use the program [*Putty*](https://www.chiark.greenend.org.uk/~sgtatham/putty/) or [*Bitwise ssh client*](https://www.bitvise.com/ssh-client) (some info [here](https://www.server-world.info/en/note?os=Fedora_25&p=ssh)).
 
-Using the SSH client program, the input for the server host should be:
-<[]()mydomain[]()>.dynu.net\
-and for the port:\
-19899
+Using the SSH client program, the input for the server host should be: <[]()mydomain[]()>.dynu.net\
+and for the port: 19899
 
-At the input request for the username provides the name of the user that was defined during the initial installation of Fedora on the Raspberry PI and then input the relative password.
-(NOTE: the computer used to access the Raspberry PI server should not be on the same internet line of the server, basically it should have access internet from a different IP address)
+At the input request for the "username", the name of the <[]()user[]()> that was defined during the initial installation of Fedora on the RP3 should be provided, then input the relative password.
+(NOTE: the computer used to access the RPI3 should not be on the same internet line of the server, unless the access is defined through the local network, see discussion few steps above here)
 
-—————————————————————————————————
+
+***
+
 
 F-14) [Access the Raspberry PI using Key-Based authentication instead of password-based login](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s2-ssh-configuration-keypairs)
 
@@ -347,103 +355,75 @@ A RSA key pair should be created using Putty or Bitwise ssh client on your windo
 
 Use the sftp option of the ssh client program to transfer the file authorized_keys in the folder /home/<[]()user[]()>/.ssh.\
 (NOTE: <[]()user[]()> is the name of user that has access to the Raspberry PI)\
-(NOTE2: if the folder /home/<[]()user[]()>/.ssh does not exist it must be created by typing on the Raspberry PI machine as a user (not administrator/root): mkdir /home/<[]()user[]()>/.ssh)
+(NOTE2: if the folder /home/<[]()user[]()>/.ssh does not exist it must be created by typing on the Raspberry PI machine as a user (not administrator/root): `mkdir /home/<[]()user[]()>/.ssh)`
 
 Change some permission rules by typing:
 
-chmod 0700 /home/<[]()user[]()>/.ssh
+`chmod 0700 /home/<[]()user[]()>/.ssh`\
+`chmod 0600 /home/<[]()user[]()>/.ssh/authorized_keys`
 
-chmod 0600 /home/<[]()user[]()>/.ssh/authorized_keys
+Finally modify the _sshd_config_ file in /etc/ssh by replacing:
 
-Finally modify the sshd_config file in /etc/ssh by replacing:
-
-PasswordAuthentication yes\
+_PasswordAuthentication yes_\
 with:\
-PasswordAuthentication no
+_PasswordAuthentication no_
 
-Now to access remotely the Raspberry PI no password will be require if the login is made from the same machine where the RSA key pair was generated.
+Now to access remotely the RPI3 no password will be required if the login is made from the same machine where the RSA key pair was generated.
 
-—————————————————————————————————
+***
+
 
 F-15) Little extra protection against possible intrusions
 
 Download and install [fail2ban](https://fedoraproject.org/wiki/Fail2ban_with_FirewallD):
 
-dnf install fail2ban
+`dnf install fail2ban`
 
-copy the file jail.conf in jail.local:
+copy the file _jail.conf_ in _jail.local_:
 
-cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+`cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local`
 
-If needed, the configuration file jail.local can be modified. With new updates of fail2ban, the local file won't be deleted. The default configuration seems ok to me and so far I made no changes.\
-Finally enable the service on boot:
+If needed, the configuration file _jail.local_ can be modified. With new updates of fail2ban, the local file won't be deleted. The default configuration seems ok to me and so far I made no changes.\
+Finally enable the service on boot:\
+`systemctl enable fail2ban`
 
-systemctl enable fail2ban
 
-—————————————————————————————————
+***
 
 F-16) Additional Fedora packages that need to be installed:
 
-dnf install git
+dnf install git wget patch m4 bzip2 unzip tar libsodium-devel gcc gcc-c++ leveldb-devel make snappy-devel
 
-dnf install wget
-
-dnf install patch
-
-dnf install m4
-
-dnf install bzip2
-
-dnf install unzip
-
-dnf install tar
-
-dnf install libsodium-devel
-
-dnf install gcc
-
-dnf install gcc-c++
-
-dnf install leveldb-devel
-
-dnf install make
-
-dnf install snappy-devel
-
-dnf install pkgconf-pkg-config
-
-—————————————————————————————————
+***
 
 F-17) Enable sudo 
 
 As a root (superuser) type:
 
-usermod <[]()user[]()> -a -G wheel
+`usermod <[]()user[]()> -a -G wheel`
 
-where <[]()user[]()> is the name of the user that has access to the Raspberry PI (<[]()user[]()> is the name assigned during the initial Fedora installation. It will be invoked frequently further below). To activate the change, log out and log in again with the <[]()user[]()> name.
-
-—————————————————————————————————
+where <[]()user[]()> is the name of the user that has access to the RPI3 (<[]()user[]()> is the name assigned during the initial Fedora installation. It will be invoked frequently further below). To activate the change, log out and log in again with the <[]()user[]()> name.
 
 
+***
 
-—————————————————————————————————
 
 F-19) Final remarks
 
 Keep the Fedora packages updated regularly:
 
-dnf upgrade
+`dnf upgrade`
 
 To turn off the Raspberry PI, type as a superuser:
 
-halt
+`halt`
 
 And to reboot the Raspberry PI:
 
-shutdown -r now
+`shutdown -r now`
 
 
 ***
-Installation of Opam, OCaml and Tezos on page [c].\
+The instructions to install Opam, OCaml and Tezos are on [page [c]]().\
 ***
 
