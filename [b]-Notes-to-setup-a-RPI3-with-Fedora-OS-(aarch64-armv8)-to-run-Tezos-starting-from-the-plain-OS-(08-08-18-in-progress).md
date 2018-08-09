@@ -74,6 +74,10 @@ To get an overview of what is running on Fedora, type:
 
 `systemctl list-units --type=service`
 
+to disable the ssh service:
+
+`systemctl disable sshd`
+
 
 ***
 
@@ -524,6 +528,16 @@ Note that the non-default ports (7733, 8733, 9733) should be revised according t
 ***
 F24 crontab scripts
 
+At some point it may come handy to run some scripts to manage the tezos programs. In the following example the scripts tz-stop.sh and tz-start.sh are called every 3 days at 1am to stop and start again some tezos daemons. As a user type:
+
+`crontab -e`
+
+and add the following lines:
+
+_0 1 */3 * * /home/<[]()user[]()>/tz-stop.sh_\
+_0 1 */3 * * /home/<[]()user[]()>/tz-start.sh_
+
+where  _/home/<[]()user[]()>_ is the location of the scripts.
 
 ***
 
