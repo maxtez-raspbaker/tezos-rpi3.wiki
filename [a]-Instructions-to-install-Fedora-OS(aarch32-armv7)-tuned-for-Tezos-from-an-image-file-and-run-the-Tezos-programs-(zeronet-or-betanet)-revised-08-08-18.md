@@ -42,13 +42,15 @@ Compilation of Tezos (betanet or zeronet) is very simple, although it takes some
 Please follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
 
 ***
+**Running Tezos programs**
+
 After Tezos has been compiled, type the following command if this is the first time a tezos node runs on the RPI3:
 
 `./tz-init.sh`
 
 this will initialize the new node and will give it a unique identification fingerprint on the network (it takes several minutes). It is the equivalent of the command `./tezos-node identity generate 26.`
 
-Before starting the node, the following files need to replace the existing ones:   
+(OPTIONAL) Before starting the node, the following files need to replace the existing ones:   
 **zeronet**\
 `wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/eienap1sw6conzw/tz-start-zero.sh`  
 
