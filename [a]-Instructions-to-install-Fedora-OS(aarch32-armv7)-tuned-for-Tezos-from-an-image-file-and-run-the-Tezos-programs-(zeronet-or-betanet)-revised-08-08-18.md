@@ -35,7 +35,7 @@ In the text shell type the first command (mandatory):
 
 `./resize.sh`
 
-this is absolutely mandatory. It will inflate the OS to take the entire space on the SD card
+this is absolutely mandatory. It will inflate the OS to take the entire space on the SD card. It is the equivalent of the following commands: `growpart /dev/mmcblk0 4` and `resize2fs /dev/mmcblk0p4`.
 
 ***
 Compilation of Tezos (betanet or zeronet) is very simple, although it takes some time (~2hr or so).\
@@ -46,7 +46,7 @@ After Tezos has been compiled, type the following command if this is the first t
 
 `./tz-init.sh`
 
-this will initialize the new node and will give it a unique identification fingerprint on the network (it takes several minutes).
+this will initialize the new node and will give it a unique identification fingerprint on the network (it takes several minutes). It is the equivalent of the command `./tezos-node identity generate 26.`
 
 Before starting the node, the following files need to replace the existing ones:   
 **zeronet**\
