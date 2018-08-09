@@ -141,6 +141,6 @@ Final note: since the baking account is password encrypted, the programs _tezos-
 The baking and endorsing managers are called differently on the zeronet and betanet. On the zeronet: _tezos-baking-alpha_ and _tezos-endorsing-alpha_, on the betanet: _tezos-baking-002-PsYLVpVv_ and _tezos-endorsing-002-PsYLVpVv_ 
 
 Further steps:
-- On page [0b] Learn how to use the _tezos-signer_ daemon which supervise the baking and endorsing managers.
-- On page [0c] Add a bit more security to protect the secret key of the baking account.
+- On [page [s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket) Learn how to use the _tezos-signer_ daemon which supervise the baking and endorsing managers.
+- On [page [s-3]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano) Add a bit more security to protect the secret key of the baking account.
 
