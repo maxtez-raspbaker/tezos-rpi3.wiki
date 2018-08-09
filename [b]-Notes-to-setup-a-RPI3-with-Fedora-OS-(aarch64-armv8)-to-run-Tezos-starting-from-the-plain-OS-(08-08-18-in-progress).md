@@ -420,7 +420,7 @@ To enable the service, edit the file _zram.service_ located in /user/lib/systemd
 _   [Install]_\
 _    WantedBy=multi-user.target_
 
-to enable and start the service:\
+To enable and start the service:\
 `systemctl enable zram`\
 `systemctl start zram`
 
@@ -428,14 +428,95 @@ To see the change type:\
 `free -m`
 
 the output is something like this:\
-_              total        used        free      shared  buff/cache   available_\
-_Mem:            960         372          12           0         574         572_\
-_Swap:          1472          40        1431_
+_&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;total&nbsp;&nbsp;&nbsp;&nbsp;used&nbsp;&nbsp;&nbsp;&nbsp;free&nbsp;&nbsp;&nbsp;&nbsp;shared&nbsp;&nbsp;&nbsp;&nbsp;buff/cache&nbsp;&nbsp;&nbsp;&nbsp;available_\
+_Mem:&nbsp;&nbsp;&nbsp;&nbsp;960&nbsp;&nbsp;&nbsp;&nbsp;372&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;574&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;572_\
+_Swap:&nbsp;&nbsp;&nbsp;&nbsp;1472&nbsp;&nbsp;&nbsp;&nbsp;40&nbsp;&nbsp;&nbsp;&nbsp;1431_
 
-The original swap memory was ~500MB, now an additional ~1GB is added to the toal as zram
+The original swap memory was ~500MB, now an additional ~1GB is added to the total as zram (1472)
 
 
 ***
+F-18) Increase the limit of the number of open files
+
+Tezos may need to open a large number of files, the default limit for a single application and in general for a user is rather small (I think 999), to increase this number edit the file _limits.conf_ in /etc/security and add the following lines at the end of the file (before the line "# End of file"):
+
+_<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;soft&nbsp;&nbsp;&nbsp;&nbsp;nofile&nbsp;&nbsp;&nbsp;&nbsp;9999_\
+_<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hard&nbsp;&nbsp;&nbsp;&nbsp;nofile&nbsp;&nbsp;&nbsp;&nbsp;10000_
+
+where as usual _<[]()user[]()>_ is the name of the user of the account.
+***
+F-20 Modify kernel parameters.
+
+To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet. Opne the file _sysctl.conf_ in the folder /etc and add the following lines:
+
+_# these are the original values (for reference)_\
+_#_\
+_# net.ipv4.tcp_tw_reuse = 0_\
+_# kernel.keys.persistent_keyring_expiry = 259200_\
+_# net.ipv4.ip_local_port_range = 32768    60999_\
+_# net.ipv4.tcp_fin_timeout = 60_\
+_# net.ipv4.tcp_keepalive_intvl = 75_\
+_# net.ipv4.tcp_keepalive_probes = 9_\
+_# net.ipv4.tcp_keepalive_time = 7200_\
+_# net.netfilter.nf_conntrack_tcp_timeout_established = 432000_\
+_# net.netfilter.nf_conntrack_generic_timeout = 600_\
+_# net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 120_
+_#_
+
+_net.ipv4.tcp_tw_reuse = 1_\
+_kernel.keys.persistent_keyring_expiry = 459200_\
+_net.ipv4.ip_local_port_range = 18000    60999_\
+_net.ipv4.tcp_fin_timeout = 15_\
+_net.ipv4.tcp_keepalive_intvl = 604800_\
+_net.ipv4.tcp_keepalive_probes = 20_\
+_net.ipv4.tcp_keepalive_time = 604800_\
+_net.netfilter.nf_conntrack_tcp_timeout_established = 1814400_\
+_net.netfilter.nf_conntrack_generic_timeout = 600_\
+_net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 15_\
+
+To activate the changes, type:
+
+`sysctl -p`
+
+***
+F-22 Modify the tezos _config.json_ located in ./.tezos-node
+
+These are some of configuration parameters that I found help to run better tezos on the RPI3, just create a _config.json_ file and add the following:
+
+_{_\
+_&nbsp;&nbsp;&nbsp;"rpc": {_\
+_&nbsp;&nbsp;&nbsp;"listen-addr": "localhost:8733",_\
+_&nbsp;&nbsp;&nbsp;"cors-headers": [_\
+_&nbsp;&nbsp;&nbsp;"content-type"_\
+_&nbsp;&nbsp;&nbsp;],_\
+_&nbsp;&nbsp;&nbsp;"cors-origin": [_\
+_&nbsp;&nbsp;&nbsp;"*"_\
+_&nbsp;&nbsp;&nbsp;]_\
+_&nbsp;&nbsp;},_\
+_&nbsp;&nbsp;"p2p": {_\
+_&nbsp;&nbsp;&nbsp;"bootstrap-peers": [_\
+_&nbsp;&nbsp;&nbsp;"boot.tzbeta.net",_\
+_&nbsp;&nbsp;&nbsp;"localhost:7733"_\
+_&nbsp;&nbsp;&nbsp;],_\
+_&nbsp;&nbsp;&nbsp;"listen-addr": "localhost:9733",_\
+_&nbsp;&nbsp;&nbsp;"limits":{_\
+_&nbsp;&nbsp;&nbsp;"connection-timeout":10,_\
+_&nbsp;&nbsp;&nbsp;"max-connections":20,_\
+_&nbsp;&nbsp;&nbsp;"expected-connections": 20,_\
+_&nbsp;&nbsp;&nbsp;"max-incoming-connections": 0,_\
+_&nbsp;&nbsp;&nbsp;"backlog": 10,_\
+_&nbsp;&nbsp;&nbsp;"read-buffer-size":16384,_\
+_&nbsp;&nbsp;&nbsp;"read-queue-size":1024,_\
+_&nbsp;&nbsp;&nbsp;"write-queue-size":1024,_\
+_&nbsp;&nbsp;&nbsp;"swap-linger":1,_\
+_&nbsp;&nbsp;&nbsp;"max_known_points":[400,300],_\
+_&nbsp;&nbsp;&nbsp;"max_known_peer_ids":[400,300]}_\
+_&nbsp;&nbsp;},_\
+_&nbsp;&nbsp;&nbsp;"shell":{_\
+_&nbsp;&nbsp;&nbsp;"chain_validator":{"bootstrap_threshold":10}}_
+
+Note that the non-default ports (7733, 8733, 9733) should be revised according to the port numbers defined by the owner of the RPI3.\
+"boot.tzbeta.net" should be used on the betanet, on the zeronet instead the line should be replaced by this: "bootzero.tzalpha.net" 
 
 ***
 
