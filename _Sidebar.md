@@ -1,4 +1,5 @@
 ### NEWS
+- ****08/09/18**** On page [a] completely revised notes to build a Tezos node with Fedora 28 (aarch64/armv7)
 - ****08/08/18**** A little digression, new page [tz] on Probability, baked blocks and frozen deposit 
 - ****08/08/18**** New page [e] How to clone the SD card and shrink the image. Also revised pages [a] and [c]
 - ****07/24/18**** New page [s-3] describing few steps to increase security of a baker account
