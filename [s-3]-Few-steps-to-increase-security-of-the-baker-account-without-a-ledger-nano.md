@@ -116,7 +116,7 @@ Now all the files in the temporary location can be put back. As root type:\
 The files in the folder can be edited, read, etc. like any other file. Make sure the group/ownership is preserved and the _secret\_keys_ file has root privilege and limited read/write access.
 When the node is stopped or before the machine is turned off, the folder should be unmounted with:\
 `sudo umount /home/tzuser/.tezos-signer`\
-It is possible to oOpen the files in the unmounted folder but the content will include "strange things", everything is now encrypted. Even when the machine is turned off abruptly (e.g. power surge or theft) while the node is still running, the folder is forced into the unmounted state (encrypted).
+It is possible to open the files in the unmounted folder but the content will include "strange things", everything is now encrypted. Even when the machine is turned off abruptly (e.g. power surge or theft) while the node is still running, the folder is forced into the unmounted state (encrypted).
 
 ***
 PART III: change the solo-baker account and delegate the contracts to a new baker account
@@ -135,10 +135,10 @@ then remove the delegate from the old baking account with:\
 and delegate to the new baking account:\
 `./tezos-client set delegate for <pkh_contract> to <alias_new_bake_account>`\
 
-Some funds should be left in the old baking account to cover the deposit during the cycles in which baking/endorsing have been already assigned to the old baking account). It will take 7 cycles for the new baking account to begin to endorse/bake blocks, however during the first 5 cycles the old baking account will continue to endorse/bake even after the contract has been delegated to the new baker account.
+Some funds should be left in the old baking account to cover the deposit during the cycles in which baking/endorsing have been already assigned to the old baking account). It will take 7 cycles for the new baking account to begin to endorse/bake blocks, however during this the old baking account will continue to endorse/bake even after the contract has been delegated to the new baker account (I tried on the betanet and it works).
 
 ***
-FINAL REMARK: because the cost of setting up a RPI3 node is very small, running more than one node should not be a problem. The advantages are: 1) spread the rolls over different accounts, each one located on a separate node 2) if something goes wrong on one node (e.g. hardware failure, blockchain problems, or security breach), the account on that node can be moved to an another node and continue the operations smoothly (careful with double baking!). In addition having an additional node on the zeronet allows for experimenting new features.
+FINAL REMARK: because the cost of setting up a RPI3 node is very small, running more than one node should not be a problem. The advantages are: 1) spread the rolls over different accounts, each one located on a separate node 2) if something goes wrong on one node (e.g. hardware failure, blockchain problems, or security breach), the account on the troubled node can be moved to an another node and continue the operations smoothly (careful with double baking!). In addition having an additional node on the zeronet allows for experimenting new features.
 
 ***
 Next in my to do list:
