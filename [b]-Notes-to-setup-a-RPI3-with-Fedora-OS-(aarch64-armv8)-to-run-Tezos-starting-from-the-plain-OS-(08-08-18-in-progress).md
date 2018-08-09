@@ -301,7 +301,7 @@ To make sure that ddclient will be updated regularly, type:
 
 `crontab -e`
 
-then add the line:\
+then add the following line:\
 _45 04 * * * /usr/sbin/ddclient  --force_
 
 with this instruction an update will be performed daily at 04:45. \
@@ -310,7 +310,7 @@ Start and enable the service on boot by typing:
 `systemctl start ddclient`\
 `systemctl enable ddclient`
 
-to check how it is working:
+to get info about the status of the service:
 
 `ddclient -daemon -debug -verbose -noquiet`
 
@@ -320,12 +320,14 @@ to check how it is working:
 F-12) Configure the hosts file
 
 The hosts file that is stored in the folder /etc should have at least the following lines:
+
 _127.0.0.1                    <[]()localhost[]()>.<[]()localdomain[]()> localhost_\
+_::1             localhost6.localdomain6 localhost6_\
 _<[]()IP[]()>                                      <[]()local-name[]()>.<[]()hostname[]()> <[]()local-name[]()>_
 
 where:
 
-_<[]()IP[]()>_ -> is the ip address assigned or defined by the router.
+_<[]()IP[]()>_ -> is the ip address assigned or defined by the router for the RPI3 within the local network.
 
 _<[]()localname[]()>_ -> is the name given to the Raspberry PI with the command hostnamectl at the beginning of the installation.
 
@@ -355,7 +357,7 @@ A RSA key pair should be created using Putty or Bitwise ssh client on your windo
 
 Use the sftp option of the ssh client program to transfer the file authorized_keys in the folder /home/<[]()user[]()>/.ssh.\
 (NOTE: <[]()user[]()> is the name of user that has access to the Raspberry PI)\
-(NOTE2: if the folder /home/<[]()user[]()>/.ssh does not exist it must be created by typing on the Raspberry PI machine as a user (not administrator/root): `mkdir /home/<[]()user[]()>/.ssh)`
+(NOTE2: if the folder /home/<[]()user[]()>/.ssh does not exist it must be created by typing on the Raspberry PI machine as a user (not administrator/root): `mkdir /home/<[]()user[]()>/.ssh`)
 
 Change some permission rules by typing:
 
@@ -392,7 +394,11 @@ Finally enable the service on boot:\
 
 F-16) Additional Fedora packages that need to be installed:
 
-dnf install git wget patch m4 bzip2 unzip tar libsodium-devel gcc gcc-c++ leveldb-devel make snappy-devel
+dnf install git wget patch m4 bzip2 unzip tar libsodium-devel gcc gcc-c++ leveldb-devel make snappy-devel ntfs-3g gpm
+
+the package _gpm_ will enable the use of the mouse on a text-based screen (no GUI), it is very handy and very old school!
+
+'systemctl enable gpm'
 
 ***
 
@@ -406,7 +412,32 @@ where <[]()user[]()> is the name of the user that has access to the RPI3 (<[]()u
 
 
 ***
+F-18) Enable zram
 
+zram is a very useful application that essentially double the ram of the RPI3 by compressing data stored in the physical ram when the amount of data exceeds the limit of the RPI3 (1GB). It is extremely efficient and fast compared to swap memory.
+To enable the service, edit the file _zram.service_ located in /user/lib/systemd/system and add the following lines:
+
+_   [Install]_\
+_    WantedBy=multi-user.target_
+
+to enable and start the service:\
+`systemctl enable zram`\
+`systemctl start zram`
+
+To see the change type:\
+`free -m`
+
+the output is something like this:\
+_              total        used        free      shared  buff/cache   available_\
+_Mem:            960         372          12           0         574         572_\
+_Swap:          1472          40        1431_
+
+The original swap memory was ~500MB, now an additional ~1GB is added to the toal as zram
+
+
+***
+
+***
 
 F-19) Final remarks
 
