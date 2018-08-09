@@ -3,64 +3,42 @@
 Here some bare bones info to install OCaml and Opam and compile Tezos for the betanet or zeronet.
 
 Preliminary step: as a root/superuser install the following Fedora packages:\
-`dnf install libev-devel hidapi hidapi-devel bubblewrap gmp  gmp-devel`\
+`dnf install libev-devel rsync mercurial darcs hidapi hidapi-devel bubblewrap gmp gmp-devel`
 
 
 ***
 
 **Part I** Install or update OCaml (version 4.06.1) and Opam (version 2.0.0).\
 If you have already installed Fedora 28 using the image file provided in this wiki pages (RPI3-TEZOS-050618.img) the following steps should be applied.
-Have a look at the existing configuration with the following 2 commands.\
-`opam show`\
-`opam config list`
-\
-\
-If OCaml was never installed before, as a _root/superuser_ type:
+
+Install the necessary opam program, as a _root/superuser_ type:
 
 <!-- `wget https://raw.github.com/ocaml/opam/master/shell/opam_installer.sh -O - | sh -s /usr/local/bin`-->
-`wget https://github.com/ocaml/opam/releases/download/2.0.0-rc4/opam-2.0.0-rc4-armhf-linux`\
+`wget https://github.com/ocaml/opam/releases/download/2.0.0-rc4/opam-2.0.0-rc4-armhf-linux`
+
 then type\
-`cp opam-2.0.0-rc4-armhf-linux /usr/local/bin/opam`\
+`cp opam-2.0.0-rc4-armhf-linux /usr/local/bin/opam`
+
 and\
 `chmod 755 /usr/local/bin/opam`
 
-also install the following packages:
-
-`dnf install rsync`\
-`dnf install mercurial`\
-`dnf install darcs`
-
-then as a _user_ move to the folder _/home/<[]()user>_ and type:
+then as a <[]()user[]()> move to the folder _/home/<[]()user[]()>_ and type:
 
 `opam init --bare`
 
-this will initialize Opam and compile OCaml 4.06.1 (the current version of OCaml needed by Tezos).                                                                                                                                                             The process may take a while (warning about *aspcud* could be ignored).
-Use the commands given above to make sure that Opam 2.0.0 and OCaml 4.06.1 are installed correctly.
+this will initialize Opam and prepare the installation of OCaml (the current version of OCaml needed by Tezos is 4.06.1).                                                                                                                                                             To have a look at the existing configuration the following 2 commands can be used:\
+`opam show`\
+`opam config list`
 
-The following package should be installed:\
-`opam install opam-depext`
-\
-\
-\
-In case Opam 2.0.0 is not installed (find out with `opam config list`), then as a _root/superuser_ type:
-
-`wget https://github.com/ocaml/opam/releases/download/2.0.0-rc4/opam-2.0.0-rc4-armhf-linux`
-
-and\
-`cp opam-2.0.0-rc4-armhf-linux /usr/local/bin/opam`
-
-then as a _user_ type:
-
-`opam config list`\
+and to update the list of available OCaml packages type:\
 `opam update`
-\
-\
-\
-In case OCaml 4.06.1 is not the default version (find out with `opam switch list`), then as a _user_ type:
 
-`opam switch 4.06.1`
+then create a switch for tezos that will install OCaml 4.06.1:\
+`opam switch create tezos ocaml-base-compiler.4.06.1`
+ 
+The process may take a while.
 
-if a previous installation of OCaml compiler named _tezos_ is listed with the command `opam show`, just get rid of it:
+In case OCaml 4.06.1 is not the default installed version (find out with `opam switch list`), for example if tezos is not associated with the correct OCaml version, then as a <[]()user[]()> type:
 
 `opam switch remove "tezos"`
 
@@ -74,14 +52,11 @@ and update the shell environment variables with: \
 To save some space remove any OCaml version that is not 4.06.1, for example:
 
 `opam switch remove 4.04.2`
-\
-\
-\
 
 ***
 
 **Part II** Compile and install Tezos (betanet/zeronet) \
-The procedure to compile and install tezos is much smoother than before. To get Tezos for the betanet/zeronet, as a _user_ move to this location _/home/tzuser_ and remove any existing folder named _/home/tzuser/tezos_:\
+The procedure to compile and install tezos is much smoother than before. To get Tezos for the betanet/zeronet, as a <[]()user[]()> move to this location _/home/<[]()user[]()>_ and remove the existing folder named _/home/<[]()user[]()>/tezos_:\
 `rm -rf tezos`
 
 then get the latest copy of tezos for the betanet or zeronet:
@@ -90,34 +65,16 @@ then get the latest copy of tezos for the betanet or zeronet:
 or\
 `git clone -b zeronet https://gitlab.com/tezos/tezos.git`
 
-(note in the image file "RPI3-TEZOS-050618.img" for F28, the default user name is _tzuser_)\
-Install manually the following library :
-
-`opam install conf-libev`
-
-The above operation will recompile some of the packages already installed (e.g. lwt)\
 then type: 
 
-`make build-deps` 
+`make build-deps`\
+The process may take a while. 
 
-and then
+Then type:
 
 `make`
 
-The last two steps should be completed without errors (verified on 05/18/18). Look in the folder _/home/tzuser/tezos_ for the green light! e.g. _tezos-node_, _tezos-client_ and few others.
-
-[**Edit 06/29/18**] for the zeronet version, three Fedora packages need to be installed before compiling tezos. As a super-user type:
-
-`dnf install hidapi hidapi-devel bubblewrap gmp  gmp-devel`\
-\
-`dnf install hidapi-devel`\
-\
-`dnf install bubblewrap`\
-\
-`dnf install gmp`\
-\
-`dnf install gmp-devel`
-
+The last two steps should be completed without errors. Look in the folder _/home/tzuser/tezos_ for the green light! e.g. _tezos-node_, _tezos-client_ and few others.
 
 
 
