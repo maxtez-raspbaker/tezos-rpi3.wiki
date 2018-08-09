@@ -81,7 +81,6 @@ to disable the ssh service:
 
 ***
 
-
 F-4) Define the local name of the machine
 
 Type:
@@ -94,7 +93,6 @@ where <[]()name-of-the-machine[]()> is the name you have chosen for the Raspberr
 
 
 ***
-
 
 F-5) Installation and minimal setup of X11 (X windows) ([link1](https://ask.fedoraproject.org/en/question/92176/how-to-install-and-start-x-on-a-fedora-minimal-installation/), [link2](http://blog.mclaughlinsoftware.com/2015/06/09/fedora-x11-install/), [link3](https://itservices.usc.edu/unix/xwin/xwincustom/))
 
@@ -131,7 +129,6 @@ To start X windows type as a user (not root):
 
 
 ***
-
 
 F-6) Install few more packages ([link1](https://fedoraproject.org/wiki/Networking/CLI), [link2](https://docs-old.fedoraproject.org/en-US/Fedora/11/html/Security_Guide/sect-Security_Guide-Server_Security-Verifying_Which_Ports_Are_Listening.html), [link3](https://hackertarget.com/nmap-cheatsheet-a-quick-reference-guide/))
 
@@ -200,7 +197,6 @@ If the port needs to be removed, type:
 
 
 ***
-
 
 F-8) [Add the new port for ssh to SELinux](https://fedoraproject.org/wiki/SELinux/semanage)
 
@@ -356,7 +352,6 @@ At the input request for the "username", the name of the <[]()user[]()> that was
 
 ***
 
-
 F-14) [Access the Raspberry PI using Key-Based authentication instead of password-based login](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s2-ssh-configuration-keypairs)
 
 
@@ -380,7 +375,6 @@ _PasswordAuthentication no_
 Now to access remotely the RPI3 no password will be required if the login is made from the same machine where the RSA key pair was generated.
 
 ***
-
 
 F-15) Little extra protection against possible intrusions
 
@@ -419,6 +413,7 @@ where <[]()user[]()> is the name of the user that has access to the RPI3 (<[]()u
 
 
 ***
+
 F-18) Enable zram
 
 zram is a very useful application that essentially double the ram of the RPI3 by compressing data stored in the physical ram when the amount of data exceeds the limit of the RPI3 (1GB). It is extremely efficient and fast compared to swap memory.
@@ -441,9 +436,9 @@ _Swap:&nbsp;&nbsp;&nbsp;&nbsp;1472&nbsp;&nbsp;&nbsp;&nbsp;40&nbsp;&nbsp;&nbsp;&n
 
 The original swap memory was ~500MB, now an additional ~1GB is added to the total as zram (1472)
 
-
 ***
-F-18) Increase the limit of the number of open files
+
+F-19) Increase the limit of the number of open files
 
 Tezos may need to open a large number of files, the default limit for a single application and in general for a user is rather small (I think 999), to increase this number, as root/superuser edit the file _limits.conf_ in /etc/security and add the following lines at the end of the file (before the line "# End of file"):
 
@@ -458,7 +453,8 @@ and to see the current number of open files:\
 `lsof -u <[]()user[]()> |wc -l`
 
 ***
-F-20 Modify kernel parameters.
+
+F-20) Modify kernel parameters.
 
 To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet. AS root/superuser open the file _sysctl.conf_ in the folder /etc and add the following lines:
 
@@ -494,7 +490,8 @@ the current kernel configuration can be explored with this command:\
 `sysctl -a|more`
 
 ***
-F-22 Modify the tezos _config.json_ located in ./.tezos-node
+
+F-21) Modify the tezos file _config.json_ located in ./.tezos-node
 
 These are some of configuration parameters that I found help to run better tezos on the RPI3, as a user, just create a _config.json_ file and add the following:
 
@@ -534,7 +531,8 @@ Note that the non-default ports (7733, 8733, 9733) should be revised according t
 "boot.tzbeta.net" should be used on the betanet, on the zeronet instead the line should be replaced by this: "bootzero.tzalpha.net" 
 
 ***
-F24 crontab scripts
+
+F-22) Crontab scripts
 
 At some point it may come handy to run some scripts to manage the tezos programs. In the following example the scripts _tz-stop.sh_ and _tz-start.sh_ are called every 3 days at 1am to stop and start again some tezos daemons. As a user type:
 
@@ -562,11 +560,12 @@ _DISPLAY=$D xterm -geometry 120x40+900+450 -hold -e bash -c "/home/tzuser/tezos/
 
 similar instructions are used to run tezos-client and the various daemons, tezos-signer, tezos-baker and tezos-endorser.
 The _sleep_ statements allows the RPI3 to complete the various tasks before starting a new one.
-In the above script file more elaborate commands are also included as commented lines (starting with "#").
+In the above script file more elaborate commands are also included as commented lines (starting with "#")
+which can be used to implement some security measures discussed on the wiki pages [[s-1]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline), [[s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket), [[s-3]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano).\
 In the script _tz-stop.sh_ script the various programs are ended automatically.
 ***
 
-F-19) Final remarks
+F-23) Final remarks
 
 Keep the Fedora packages updated regularly:
 
