@@ -78,7 +78,7 @@ The last two steps should be completed without errors. Look in the folder _/home
 
 
 ***
-To start the Tezos node and the various Tezos programs, see wiki [page [a] (section: Running Tezos programs)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora-OS%28aarch32-armv7%29-tuned-for-Tezos-from-an-image-file-and-run-the-Tezos-programs-%28zeronet-or-betanet%29-revised-08-08-18/_edit)
+To start the Tezos node and the various Tezos programs, see wiki [page [a] (section: Running Tezos programs)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora-OS(aarch32-armv7)-tuned-for-Tezos-from-an-image-file-and-run-the-Tezos-programs-(zeronet-or-betanet)-revised-08-08-18)
 
 
 
