@@ -7,7 +7,7 @@ The main features are:
 * simple graphic interface (X11)
 * only one account available (tzuser)
 * unnecessary ports are closed, firewall up and ssh is disabled
-* opam and OCaml already installed.
+* opam and OCaml already installed, however they need to be updated following the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
 * kernel setup and tezos configuration (config.json) already tuned for minimal RAM usage
 * restart of the node every 3 days is automatically enforced with crontab (automatic restart not recommended anymore, but it is still possible)
 
