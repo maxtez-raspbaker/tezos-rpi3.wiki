@@ -450,7 +450,13 @@ Tezos may need to open a large number of files, the default limit for a single a
 _<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;soft&nbsp;&nbsp;&nbsp;&nbsp;nofile&nbsp;&nbsp;&nbsp;&nbsp;9999_\
 _<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hard&nbsp;&nbsp;&nbsp;&nbsp;nofile&nbsp;&nbsp;&nbsp;&nbsp;10000_
 
-where as usual _<[]()user[]()>_ is the name of the user of the account.
+where as usual _<[]()user[]()>_ is the name of the user of the account. To find out the max number of allowed open files:
+`ulimit -Hn`\
+`ulimit -Sn`
+
+and to see the current number of open files:\
+`lsof -u <[]()user[]()> |wc -l`
+
 ***
 F-20 Modify kernel parameters.
 
@@ -481,9 +487,11 @@ _net.netfilter.nf_conntrack_tcp_timeout_established = 1814400_\
 _net.netfilter.nf_conntrack_generic_timeout = 600_\
 _net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 15_\
 
-To activate the changes, type:
-
+To activate the changes, type:\
 `sysctl -p`
+
+the current kernel configuration can be explored with this command:\
+`sysctl -a|more`
 
 ***
 F-22 Modify the tezos _config.json_ located in ./.tezos-node
@@ -528,7 +536,7 @@ Note that the non-default ports (7733, 8733, 9733) should be revised according t
 ***
 F24 crontab scripts
 
-At some point it may come handy to run some scripts to manage the tezos programs. In the following example the scripts tz-stop.sh and tz-start.sh are called every 3 days at 1am to stop and start again some tezos daemons. As a user type:
+At some point it may come handy to run some scripts to manage the tezos programs. In the following example the scripts _tz-stop.sh_ and _tz-start.sh_ are called every 3 days at 1am to stop and start again some tezos daemons. As a user type:
 
 `crontab -e`
 
@@ -537,8 +545,25 @@ and add the following lines:
 _0 1 */3 * * /home/<[]()user[]()>/tz-stop.sh_\
 _0 1 */3 * * /home/<[]()user[]()>/tz-start.sh_
 
-where  _/home/<[]()user[]()>_ is the location of the scripts.
+where  _/home/<[]()user[]()>_ is the location of the scripts. These particular scripts can be retrieved here:\
+ZERONET\
+`wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/eienap1sw6conzw/tz-start-zero.sh`\
+`wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/tjsx29xpb3qdd95/tz-stop-zero.sh`
 
+BETANET\
+`wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/ozaqr0qdr3zuufl/tz-start-beta.sh`\
+`wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/lyotqxdqqe9rejn/tz-stop-beta.sh`
+
+For this particular example the <[]()user[]()> name is _tzuser_.
+In the script _tz-start.sh_ the line "D=$(ls /tmp/.X11-unix |tr 'X' ':')" define the display number that is used
+in the next line to open a text shell and run the tezos node program:
+
+_DISPLAY=$D xterm -geometry 120x40+900+450 -hold -e bash -c "/home/tzuser/tezos/tezos-node run"&_
+
+similar instructions are used to run tezos-client and the various daemons, tezos-signer, tezos-baker and tezos-endorser.
+The _sleep_ statements allows the RPI3 to complete the various tasks before starting a new one.
+In the above script file more elaborate commands are also included as commented lines (starting with "#").
+In the script _tz-stop.sh_ script the various programs are ended automatically.
 ***
 
 F-19) Final remarks
