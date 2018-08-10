@@ -146,7 +146,7 @@ check the status of the network and disable the wifi connection (for security re
 
 to look for open ports:
 
-$ nmap -sT -O localhost
+`nmap -sT -O localhost`
 
 
 ***
