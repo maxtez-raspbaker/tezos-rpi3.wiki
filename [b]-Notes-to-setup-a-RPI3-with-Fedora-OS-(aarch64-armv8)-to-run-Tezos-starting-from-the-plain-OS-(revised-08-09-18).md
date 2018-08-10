@@ -229,7 +229,7 @@ If SElinux is causing troubles, edit the file _selinux_ located in /etc/sysconfi
 F-9) [Changes in the configuration file of the service enabling the SSH server](https://www.server-world.info/en/note?os=Fedora_25&p=ssh)
 
 
-In /etc/ssh use the editor to open the file sshd_config. The following lines should be present in the file:
+In /etc/ssh use the editor to open the file _sshd_config_. The following lines should be present in the file:
 
 _port 19899_\
 _passwordAuthentication yes_\
@@ -269,7 +269,7 @@ Access the DSL modem (usually with a web browser typing 192.168.1.1 or something
 When there is also a router
 On the web-browser type the IP address to access the web interface of the device. This is not the private IP assigned by the modem (in the above case, 192.168.1.2). See the manual of the router. In my case the router internal IP address is 10.0.0.1
 
-In the router a static internal IP address should be set for the Raspberry PI, for example something like 10.0.0.5.  If no router is present the same should be done instead in the modem. Find the port forwarding option and for the machine with IP 10.0.0.5 open the public/private port 19899.
+In the router a static internal IP address should be set for the Raspberry PI, for example something like 10.0.0.5. In this way the RPI3 will have always the same local IP address. If no router is present, the same should be done instead in the modem. Find the port forwarding option and for the machine with IP 10.0.0.5 open the public/private port 19899.
 
 ***
 
@@ -330,7 +330,7 @@ _<[]()IP[]()>                                      <[]()local-name[]()>.<[]()hos
 
 where:
 
-_<[]()IP[]()>_ -> is the ip address assigned or defined by the router for the RPI3 within the local network.
+_<[]()IP[]()>_ -> is the ip address assigned or defined by the router for the RPI3 within the local network (in the example above here it is 10.0.0.5).
 
 _<[]()localname[]()>_ -> is the name given to the Raspberry PI with the command hostnamectl at the beginning of the installation.
 
@@ -355,7 +355,7 @@ At the input request for the "username", the name of the <[]()user[]()> that was
 F-14) [Access the Raspberry PI using Key-Based authentication instead of password-based login](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/6/html/deployment_guide/s2-ssh-configuration-keypairs)
 
 
-A RSA key pair should be created using Putty or Bitwise ssh client on your windows machine (not the Raspberry PI server). For example with Bitwise ssh client click on client key manager then generate new. Once it is created click on export to export the public key that will be named authorized_keys.
+A RSA key pair should be created using Putty or Bitwise ssh client on your windows machine (not the Raspberry PI server). For example with Bitwise ssh client click on _client key manager_ then choose _generate new_. Once the key is created click on _export_ to export the public key that will be named: _authorized_keys_.
 
 Use the sftp option of the ssh client program to transfer the file authorized_keys in the folder /home/<[]()user[]()>/.ssh.\
 (NOTE: <[]()user[]()> is the name of user that has access to the Raspberry PI)\
@@ -372,7 +372,7 @@ _PasswordAuthentication yes_\
 with:\
 _PasswordAuthentication no_
 
-Now to access remotely the RPI3 the public key and the password are both required, that means that the public key has to be present on the machine that try to access the RPI3.
+Now to access remotely the RPI3 the public key and the password are both required, that means that the public key has to be present on the machine that is trying to access the RPI3.
 
 ***
 
@@ -409,7 +409,7 @@ As a root (superuser) type:
 
 `usermod <user> -a -G wheel`
 
-where <[]()user[]()> is the name of the user that has access to the RPI3 (<[]()user[]()> is the name assigned during the initial Fedora installation. It will be invoked frequently further below). To activate the change, log out and log in again with the <[]()user[]()> name.
+where <[]()user[]()> is the name of the user that has access to the RPI3 (<[]()user[]()> is the name assigned during the initial Fedora installation). To activate the change, log out and log in again with the <[]()user[]()> name.
 
 
 ***
@@ -434,7 +434,7 @@ _&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;total&n
 _Mem:&nbsp;&nbsp;&nbsp;&nbsp;960&nbsp;&nbsp;&nbsp;&nbsp;372&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;574&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;572_\
 _Swap:&nbsp;&nbsp;&nbsp;&nbsp;1472&nbsp;&nbsp;&nbsp;&nbsp;40&nbsp;&nbsp;&nbsp;&nbsp;1431_
 
-The original swap memory was ~500MB, now an additional ~1GB is added to the total as zram (1472)
+The original swap memory was ~500MB, now an additional ~1GB is added to the total as zram (total: 1472)
 
 ***
 
@@ -456,7 +456,7 @@ and to see the current number of open files:\
 
 F-20) Modify kernel parameters.
 
-To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet. AS root/superuser open the file _sysctl.conf_ in the folder /etc and add the following lines:
+To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet. As root/superuser open the file _sysctl.conf_ in the folder /etc and add the following lines:
 
 _# these are the original values (for reference)_\
 _#_\
@@ -493,7 +493,7 @@ the current kernel configuration can be explored with this command:\
 
 F-21) Modify the tezos file _config.json_ located in ./.tezos-node
 
-These are some of configuration parameters that I found help to run better tezos on the RPI3, as a user, just create a _config.json_ file and add the following:
+These are some of configuration parameters that I found helping to run Tezos better on the RPI3, as a user, just create a _config.json_ file and add the following:
 
 _{_\
 _&nbsp;&nbsp;&nbsp;"rpc": {_\
@@ -552,17 +552,17 @@ BETANET\
 `wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/ozaqr0qdr3zuufl/tz-start-beta.sh`\
 `wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/lyotqxdqqe9rejn/tz-stop-beta.sh`
 
-For this particular example the <[]()user[]()> name is _tzuser_.
+For this particular example the <[]()user[]()> name is _tzuser_.\
 In the script _tz-start.sh_ the line "D=$(ls /tmp/.X11-unix |tr 'X' ':')" define the display number that is used
 in the next line to open a text shell and run the tezos node program:
 
 _DISPLAY=$D xterm -geometry 120x40+900+450 -hold -e bash -c "/home/tzuser/tezos/tezos-node run"&_
 
 similar instructions are used to run tezos-client and the various daemons, tezos-signer, tezos-baker and tezos-endorser.
-The _sleep_ statements allows the RPI3 to complete the various tasks before starting a new one.
+The _sleep_ statements gives the RPI3 some time to complete the various tasks before starting a new one.
 In the above script file more elaborate commands are also included as commented lines (starting with "#")
 which can be used to implement some security measures discussed on the wiki pages [[s-1]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline), [[s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket), [[s-3]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano).\
-In the script _tz-stop.sh_ script the various programs are ended automatically.
+With the script _tz-stop.sh_ the various programs are ended automatically.
 ***
 
 F-23) Final remarks
