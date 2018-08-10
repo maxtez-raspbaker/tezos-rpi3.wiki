@@ -66,7 +66,7 @@ this will initialize the new node and will give it a unique identification finge
 `wget -NO /home/tzuser/.tezos-node/config.json https://www.dropbox.com/s/zc49v1w94cfx2k7/config-beta.json`
 
 ***
-The scripts _tz-start.sh_ was used to start Tezos. It is no longer advised to do so, it is better to type the commands manually. However the script contains the necessary commands to manually start the programs and much more. To start running the node simply type in one ext shell:\
+The scripts _tz-start.sh_ was used to start Tezos. It is no longer advised to do so, it is better to type the commands manually. However the script contains the necessary commands to manually start the programs and much more. To start running the node simply type in one text shell:\
 `/home/tzuser/tezos/tezos-node run`
 
 On another text shell type:\
@@ -82,7 +82,7 @@ _for the betanet_\
 `/home/tzuser/tezos/tezos-baker-002-PsYLVpVv run with local node /home/tzuser/.tezos-node`
 
 That's it. You have a functioning Tezos node. 
-After few mins you'll see on one screen the node will start syncing and on the other screen a script like this: "Current Head: BLxxx" and then the script "bootstrapped".
+After few mins you'll see on one screen the node will start syncing and on the other screen a script like this: "Current Head: BLxxx" and then the message "bootstrapped".
 
 Note that there is a crontab script that will automatically stop Tezos every 3 days and try to restart it using the script _tz-start.sh_ It is advised to disable crontab, just type `crontab -e` which will reveal two lines of instructions, simply add _#_ at the beginning of the two lines.
 
@@ -96,8 +96,8 @@ and to shutdown the RPI3:
 `./tz-sleep.sh`
 
 Additional commands, for example to create an identity or to transfer tezzies from an account
-should follow the syntax described in the Tezos documentation (http://doc.tzalpha.net). Typing `./tezos-client man` (and similar for tezos-baker and tezos-endorser) will show a list of the available commands with a brief description
-Some info to store your xtz safely, use the program tezos-signer and additional security measures can be found in this wiki on pages [[s-1]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline), [[s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket), [[s-3]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano).
+should follow the syntax described in the Tezos documentation (http://doc.tzalpha.net). Typing `./tezos-client man` (and similar for tezos-baker and tezos-endorser) will show a list of the available commands with a brief description.
+Some info to store your xtz safely, use the program tezos-signer and additional security measures can be found in these wiki pages [[s-1]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline), [[s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket), [[s-3]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano).
 
 ***
 
