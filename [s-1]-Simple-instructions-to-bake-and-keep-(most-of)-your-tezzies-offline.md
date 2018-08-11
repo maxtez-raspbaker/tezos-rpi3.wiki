@@ -22,7 +22,7 @@ the first step is to activate one or more [primary accounts]:
 
 where _[dir]_ is the location of the json file. 
 
-For the betanet use the following command:\
+For the betanet use the following commands:\
 `./tezos-client import fundraiser secret key <primary_account>`
 
 `./tezos-client activate fundraiser account <primary_account> with <activation key from verification>`
