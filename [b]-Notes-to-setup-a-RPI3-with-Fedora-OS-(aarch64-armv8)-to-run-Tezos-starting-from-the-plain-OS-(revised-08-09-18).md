@@ -460,6 +460,11 @@ To optimize the RPI3 when running tezos certain parameters in the kernel configu
 
 _# these are the original values (for reference)_\
 _#_\
+_# vm.swappiness = 60_\
+_# vm.vfs_cache_pressure = 100_\
+_# vm.dirty_background_bytes = 0_\
+_# vm.dirty_ratio = 20_\
+_# vm.dirty_writeback_centisecs = 500_\
 _# net.ipv4.tcp_tw_reuse = 0_\
 _# kernel.keys.persistent_keyring_expiry = 259200_\
 _# net.ipv4.ip_local_port_range = 32768    60999_\
@@ -472,6 +477,11 @@ _# net.netfilter.nf_conntrack_generic_timeout = 600_\
 _# net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 120_
 _#_
 
+_vm.swappiness = 1_\
+_vm.vfs_cache_pressure = 50_\
+_vm.dirty_background_bytes = 10485760_\
+_vm.dirty_ratio = 40_\
+_vm.dirty_writeback_centisecs = 1000_\
 _net.ipv4.tcp_tw_reuse = 1_\
 _kernel.keys.persistent_keyring_expiry = 459200_\
 _net.ipv4.ip_local_port_range = 18000    60999_\
@@ -517,7 +527,7 @@ _&nbsp;&nbsp;&nbsp;"max-connections":20,_\
 _&nbsp;&nbsp;&nbsp;"expected-connections": 20,_\
 _&nbsp;&nbsp;&nbsp;"max-incoming-connections": 0,_\
 _&nbsp;&nbsp;&nbsp;"backlog": 10,_\
-_&nbsp;&nbsp;&nbsp;"read-buffer-size":16384,_\
+_&nbsp;&nbsp;&nbsp;"read-buffer-size":65536,_\
 _&nbsp;&nbsp;&nbsp;"read-queue-size":1024,_\
 _&nbsp;&nbsp;&nbsp;"write-queue-size":1024,_\
 _&nbsp;&nbsp;&nbsp;"swap-linger":1,_\
