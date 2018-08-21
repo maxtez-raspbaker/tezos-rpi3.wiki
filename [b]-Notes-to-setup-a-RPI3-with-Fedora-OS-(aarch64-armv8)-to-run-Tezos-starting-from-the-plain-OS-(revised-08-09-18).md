@@ -462,7 +462,7 @@ _# these are the original values (for reference)_\
 _#_\
 _# vm.swappiness = 60_\
 _# vm.vfs_cache_pressure = 100_\
-_# vm.dirty_background_ratio = 0_\
+_# vm.dirty_background_ratio = 10_\
 _# vm.dirty_writeback_centisecs = 500_\
 _# net.ipv4.tcp_tw_reuse = 0_\
 _# kernel.keys.persistent_keyring_expiry = 259200_\
