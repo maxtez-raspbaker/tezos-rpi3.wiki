@@ -462,8 +462,7 @@ _# these are the original values (for reference)_\
 _#_\
 _# vm.swappiness = 60_\
 _# vm.vfs_cache_pressure = 100_\
-_# vm.dirty_background_bytes = 0_\
-_# vm.dirty_ratio = 20_\
+_# vm.dirty_background_ratio = 0_\
 _# vm.dirty_writeback_centisecs = 500_\
 _# net.ipv4.tcp_tw_reuse = 0_\
 _# kernel.keys.persistent_keyring_expiry = 259200_\
@@ -479,8 +478,7 @@ _#_
 
 _vm.swappiness = 1_\
 _vm.vfs_cache_pressure = 50_\
-_vm.dirty_background_bytes = 10485760_\
-_vm.dirty_ratio = 40_\
+_vm.dirty_background_ratio = 15_\
 _vm.dirty_writeback_centisecs = 1000_\
 _net.ipv4.tcp_tw_reuse = 1_\
 _kernel.keys.persistent_keyring_expiry = 459200_\
