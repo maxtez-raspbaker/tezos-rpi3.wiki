@@ -111,7 +111,7 @@ or alternatively: \
 
 With the editor of choice open the file _Xresources_ and at the end of the file add the following text to configure a bit the terminal shells in X windows (NOTE: to use the vi editor just type vi Xresources):
 
-_xterm*vt100*Geometry: 120x40+0+0_\
+_xterm\*vt100\*Geometry: 120x40+0+0_\
 _xterm*Background: black_\
 _xterm*Foreground: white_\
 _xterm*Savelines: 2000_
