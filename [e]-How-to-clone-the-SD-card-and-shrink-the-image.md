@@ -106,7 +106,8 @@ The last two commands are:\
 `partprobe /dev/loop0`\
 `losetup -d /dev/loop0`
 
-this is it, the content of the image is perfectly preserved (filesystems, partitions etc) and the file is considerably reduced.
+this is it, the external drive now can be removed with `umount /media/hd`.
+The content of the image is perfectly preserved (filesystems, partitions etc) and the file is considerably reduced. 
 Now the shrunk image can be written on a new SD card with [Etcher](https://etcher.io/) or any other program.
 Once the new image is booted up on a RPI3, as a root/superuser the mandatory commands to expand the partitions are:\
 `growpart /dev/mmcblk0 4`\
