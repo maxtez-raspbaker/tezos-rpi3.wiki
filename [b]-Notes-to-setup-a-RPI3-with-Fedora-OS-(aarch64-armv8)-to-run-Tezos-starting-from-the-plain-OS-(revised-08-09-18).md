@@ -434,11 +434,49 @@ _&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;total&n
 _Mem:&nbsp;&nbsp;&nbsp;&nbsp;960&nbsp;&nbsp;&nbsp;&nbsp;372&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;574&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;572_\
 _Swap:&nbsp;&nbsp;&nbsp;&nbsp;1472&nbsp;&nbsp;&nbsp;&nbsp;40&nbsp;&nbsp;&nbsp;&nbsp;1431_
 
-The original swap memory was ~500MB, now an additional ~1GB is added to the total as zram (total: 1472)
+The original swap memory was ~500MB, now an additional ~1GB is added to the total as zram (total: 1472). To monitor the zram usage while a program that requires a lot of memory is running, as a root/administrator type `cat /proc/swaps`
 
 ***
 
-F-19) Increase the limit of the number of open files
+F-19) Enable zswap
+
+zswap compresses the data in the cache and performs other operations when a large amount of data needs to be accessed by a program. Some info and comparison between zram and zswap [here](https://askubuntu.com/questions/471912/zram-vs-zswap-vs-zcache-ultimate-guide-when-to-use-which-one) and [here](https://unix.stackexchange.com/questions/406925/prevent-zram-lru-inversion-with-zswap-and-max-pool-percent-100).
+
+It appears that with RPI3 on the betanet zswap is quite necessary. It is unclear at the moment whether zram and zswap should be both activated or it is better to use just zswap. 
+
+With Fedora zswap is already available and it needs to be enabled permanently on boot. As a root/superuser edit the file _/etc/default/grub_ and make sure the following line is included:
+
+_GRUB_CMDLINE_LINUX="zswap.enabled=1 zswap.max_pool_percent=20 zswap.compressor=lz4"_
+
+then type the following command:\
+`grub2-mkconfig -o /boot/efi/EFI/fedora/grub.cfg`
+
+The best use of zswap is in combination with the compression algorithm lz4, which needs to be made available to the kernel. Create a new file _/etc/dracut.conf.d/lz4.conf_ with the following line:
+
+_add_drivers+="lz4 lz4_compress"_
+
+then type the command:\
+`dracut --regenerate-all --force`
+
+It takes few minutes to be completed. After rebooting the machine zswap is ready. The parameter used by zswap are stored in _/sys/module/zswap/parameters_. \
+To find out if zswap is enabled type:\
+`cat /sys/module/zswap/parameters/enabled`\
+the output should be: _Y_.
+
+And to make sure that lz4 is the compressor, type:\
+`dmesg | grep -i zswap`\
+the last line of the output should be: _[    4.303601] zswap: loaded using pool lz4/zbud_
+
+To monitor the usage of zswap while a program with large cache requirement is runnnig, type:\
+`grep -R . /sys/kernel/debug/zswap/`
+
+
+
+
+
+***
+
+F-20) Increase the limit of the number of open files
 
 Tezos may need to open a large number of files, the default limit for a single application and in general for a user is rather small (I think 999), to increase this number, as root/superuser edit the file _limits.conf_ in /etc/security and add the following lines at the end of the file (before the line "# End of file"):
 
@@ -454,7 +492,7 @@ and to see the current number of open files:\
 
 ***
 
-F-20) Modify kernel parameters.
+F-21) Modify kernel parameters.
 
 To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet (still under revision on the betanet Aug/25). As root/superuser open the file _sysctl.conf_ in the folder /etc and add the following lines:
 
@@ -481,7 +519,7 @@ _net.ipv4.tcp_keepalive_probes = 20_\
 _net.ipv4.tcp_keepalive_time = 604800_\
 _net.netfilter.nf_conntrack_tcp_timeout_established = 1814400_\
 _net.netfilter.nf_conntrack_generic_timeout = 600_\
-_net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 15_\
+_net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 15_
 
 To activate the changes, type:\
 `sysctl -p`
@@ -491,7 +529,7 @@ the current kernel configuration can be explored with this command:\
 
 ***
 
-F-21) Modify the tezos file _config.json_ located in ./.tezos-node
+F-22) Modify the tezos file _config.json_ located in ./.tezos-node
 
 These are some of configuration parameters that I found helping to run Tezos better on the RPI3 (still under revision Aug/25). As a user, just create a _config.json_ file and add the following:
 
@@ -532,7 +570,7 @@ _"boot.tzbeta.net"_ should be used on the betanet, on the zeronet instead the li
 
 ***
 
-F-22) Crontab scripts
+F-23) Crontab scripts
 
 At some point it may come handy to run some scripts to manage the tezos programs. In the following example the scripts _tz-stop.sh_ and _tz-start.sh_ are called every 3 days at 1am to stop and start again some tezos daemons. As a user type:
 
@@ -565,7 +603,7 @@ which can be used to implement some security measures discussed on the wiki page
 With the script _tz-stop.sh_ the various programs are ended automatically.
 ***
 
-F-23) Final remarks
+F-24) Final remarks
 
 Keep the Fedora packages updated regularly:
 
