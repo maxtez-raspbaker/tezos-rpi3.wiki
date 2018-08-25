@@ -96,6 +96,8 @@ Now the bake and endorser managers can be launched using the unix socket:\
 and in another text shell:  \
 `./tezos-endorser-xxx -R unix:/home/tzuser/.tezos-signer/socket?pkh=tz1-----pkh---- run tzuser1`
 
+If the endorsement program fails with _Error: wrong predecessor_, it helps to add the flag `--endorsement-delay 5` at the end of the tezos endorser command, e.g. `./tezos-endorser-xxx -R unix:/home/tzuser/.tezos-signer/socket?pkh=tz1-----pkh---- run tzuser1 --endorsement-delay 5`. The number can be further reduced (I think the default is 10 seconds)
+
 Final remark, every time the _tezos-signer_ program is launched with the unix socket, a socket file is created in the folder ./.tezos-signer. If the program is stopped, the socket file remains and it needs to be deleted before restarting the program.
 
 ***
