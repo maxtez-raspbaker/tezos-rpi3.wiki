@@ -42,13 +42,13 @@ Compilation of Tezos (betanet or zeronet) is very simple, although it takes some
 Please follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
 
 ***
-**Running Tezos programs**
+**Running Tezos programs (with or without the use of the image file**
 
-After Tezos has been compiled, type the following command if this is the first time a tezos node runs on the RPI3:
+After Tezos has been compiled, if this is the first time a tezos node runs on the RPI3, the following command, included in the image file will initialize the new node and will give it a unique identification fingerprint on the network (it takes several minutes):
 
 `./tz-init.sh`
 
-this will initialize the new node and will give it a unique identification fingerprint on the network (it takes several minutes). It is the equivalent of the command `./tezos-node identity generate 26.`
+It is the equivalent of the command `./tezos-node identity generate 26.`
 
 (OPTIONAL) Before starting the node, the following files need to replace the existing ones:   
 **zeronet**\
@@ -66,7 +66,7 @@ this will initialize the new node and will give it a unique identification finge
 `wget -NO /home/tzuser/.tezos-node/config.json https://www.dropbox.com/s/zc49v1w94cfx2k7/config-beta.json`
 
 ***
-The scripts _tz-start.sh_ was used to start Tezos. It is no longer advised to do so, it is better to type the commands manually. However the script contains the necessary commands to manually start the programs and much more. To start running the node simply type in one text shell:\
+The scripts _tz-start.sh_ included in the image file was originally used to start Tezos. It is no longer advised to do so. It is better to type the commands manually. However the script contains the necessary commands to manually start the programs and much more. To start running the node simply type in one text shell:\
 `/home/tzuser/tezos/tezos-node run`
 
 On another text shell type:\
@@ -97,7 +97,7 @@ and to shutdown the RPI3:
 
 `./tz-sleep.sh`
 
-Additional commands, for example to create an identity or to transfer tezzies from an account
+These last two scripts are included in the image file RPI3-TEZOS-070218.img. Additional commands, for example to create an identity or to transfer tezzies from an account
 should follow the syntax described in the Tezos documentation (http://doc.tzalpha.net). Typing `./tezos-client man` (and similar for tezos-baker and tezos-endorser) will show a list of the available commands with a brief description.
 Some info to store your xtz safely, use the program tezos-signer and additional security measures can be found in these wiki pages [[s-1]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline), [[s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket), [[s-3]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano).
 
