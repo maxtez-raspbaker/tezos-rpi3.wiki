@@ -84,10 +84,12 @@ _for the betanet_\
 That's it. You have a functioning Tezos node. 
 After few mins you'll see on one screen the node will start syncing and on the other screen a script like this: "Current Head: BLxxx" and then the message "bootstrapped".
 
+If the endorsement program fails with _Error: wrong predecessor_, it helps to add the flag `--endorsement-delay 5` at the end of the tezos endorser command, e.g. `/home/tzuser/tezos/tezos-endorser-002-PsYLVpVv run --endorsement-delay 5`. The number can be further reduced (I think the default is 10 seconds)
+
 Note that there is a crontab script that will automatically stop Tezos every 3 days and try to restart it using the script _tz-start.sh_ It is advised to disable crontab, just type `crontab -e` which will reveal two lines of instructions, simply add _#_ at the beginning of the two lines.
 
 
-To stop the Tezos node and all the related program just type:
+To stop the Tezos node and all the related programs just type:
 
 `./tz-stop.sh`
 
@@ -98,6 +100,8 @@ and to shutdown the RPI3:
 Additional commands, for example to create an identity or to transfer tezzies from an account
 should follow the syntax described in the Tezos documentation (http://doc.tzalpha.net). Typing `./tezos-client man` (and similar for tezos-baker and tezos-endorser) will show a list of the available commands with a brief description.
 Some info to store your xtz safely, use the program tezos-signer and additional security measures can be found in these wiki pages [[s-1]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline), [[s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket), [[s-3]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano).
+
+**NOTE**: On the betanet it may be more effective to simply run the various tezos program on different console/terminals skipping the X-windows/GUI altogether. Just use Ctrl-Alt-F1, Ctrl-Alt-F2, Ctrl-Alt-F3, etc... to interact with different terminals.
 
 ***
 
@@ -120,6 +124,9 @@ files that I modified, _config.json_ located in /home/tzuser/.tezos-node and the
 It is probably wise to update the OS from time to time, type:
 
 `sudo dnf upgrade` (followed by the root password)
+
+and update the firmware with:\
+`rpi-firmware-update`
 
 Password for user tzuser is: tzuser\
 Password for root/superuser is: tothemoon
