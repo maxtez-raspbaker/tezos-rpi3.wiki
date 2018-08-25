@@ -86,7 +86,7 @@ After few mins you'll see on one screen the node will start syncing and on the o
 
 If the endorsement program fails with _Error: wrong predecessor_, it helps to add the flag `--endorsement-delay 5` at the end of the tezos endorser command, e.g. `/home/tzuser/tezos/tezos-endorser-002-PsYLVpVv run --endorsement-delay 5`. The number can be further reduced (I think the default is 10 seconds)
 
-Note that there is a crontab script that will automatically stop Tezos every 3 days and try to restart it using the script _tz-start.sh_ It is advised to disable crontab, just type `crontab -e` which will reveal two lines of instructions, simply add _#_ at the beginning of the two lines.
+Note that in the image file RPI3-TEZOS-070218.img there is a crontab script that will automatically stop Tezos every 3 days and try to restart it using the script _tz-start.sh_ It is advised to disable crontab, just type `crontab -e` which will reveal two lines of instructions, simply add _#_ at the beginning of the two lines.
 
 
 To stop the Tezos node and all the related programs just type:
