@@ -127,7 +127,7 @@ To start X windows type as a user (not root):
 
 (to copy and paste text in X windows: copy-> highlight the text holding the left button of the mouse, paste-> press the central button of the mouse, text will be passed at the location of the cursor).
 
-**NOTE**: On the betanet it may be more effective to simply run the various tezos program on different console/terminals skipping the X-windows/GUI altogether. Just use Ctrl-Alt-F1, Ctrl-Alt-F2, Ctrl-Alt-F3, etc... to interact with different terminals.
+**NOTE**: On the betanet it may be more effective to simply run the various tezos programs on different console/terminals skipping the X-windows/GUI altogether. Just use Ctrl-Alt-F1, Ctrl-Alt-F2, Ctrl-Alt-F3, etc... to interact with different terminals.
 ***
 
 F-6) Install few more packages ([link1](https://fedoraproject.org/wiki/Networking/CLI), [link2](https://docs-old.fedoraproject.org/en-US/Fedora/11/html/Security_Guide/sect-Security_Guide-Server_Security-Verifying_Which_Ports_Are_Listening.html), [link3](https://hackertarget.com/nmap-cheatsheet-a-quick-reference-guide/))
