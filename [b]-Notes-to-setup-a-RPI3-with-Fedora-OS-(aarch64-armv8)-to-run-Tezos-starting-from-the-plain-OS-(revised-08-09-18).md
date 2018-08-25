@@ -125,9 +125,9 @@ To start X windows type as a user (not root):
 
 `startx`
 
-(NOTE: to copy and paste text in X windows: copy-> highlight the text holding the left button of the mouse, paste-> press the central button of the mouse, text will be passed at the location of the cursor).
+(to copy and paste text in X windows: copy-> highlight the text holding the left button of the mouse, paste-> press the central button of the mouse, text will be passed at the location of the cursor).
 
-
+**NOTE**: On the betanet it may be more effective to simply run the various tezos program on different console/terminals skipping the X-windows/GUI altogether. Just use Ctrl-Alt-F1, Ctrl-Alt-F2, Ctrl-Alt-F3, etc... to interact with different terminals.
 ***
 
 F-6) Install few more packages ([link1](https://fedoraproject.org/wiki/Networking/CLI), [link2](https://docs-old.fedoraproject.org/en-US/Fedora/11/html/Security_Guide/sect-Security_Guide-Server_Security-Verifying_Which_Ports_Are_Listening.html), [link3](https://hackertarget.com/nmap-cheatsheet-a-quick-reference-guide/))
@@ -456,14 +456,10 @@ and to see the current number of open files:\
 
 F-20) Modify kernel parameters.
 
-To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet. As root/superuser open the file _sysctl.conf_ in the folder /etc and add the following lines:
+To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet (still under revision on the betanet Aug/25). As root/superuser open the file _sysctl.conf_ in the folder /etc and add the following lines:
 
 _# these are the original values (for reference)_\
 _#_\
-_# vm.swappiness = 60_\
-_# vm.vfs_cache_pressure = 100_\
-_# vm.dirty_background_ratio = 10_\
-_# vm.dirty_writeback_centisecs = 500_\
 _# net.ipv4.tcp_tw_reuse = 0_\
 _# kernel.keys.persistent_keyring_expiry = 259200_\
 _# net.ipv4.ip_local_port_range = 32768    60999_\
@@ -476,10 +472,6 @@ _# net.netfilter.nf_conntrack_generic_timeout = 600_\
 _# net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 120_
 _#_
 
-_vm.swappiness = 1_\
-_vm.vfs_cache_pressure = 50_\
-_vm.dirty_background_ratio = 15_\
-_vm.dirty_writeback_centisecs = 1000_\
 _net.ipv4.tcp_tw_reuse = 1_\
 _kernel.keys.persistent_keyring_expiry = 459200_\
 _net.ipv4.ip_local_port_range = 18000    60999_\
@@ -501,7 +493,7 @@ the current kernel configuration can be explored with this command:\
 
 F-21) Modify the tezos file _config.json_ located in ./.tezos-node
 
-These are some of configuration parameters that I found helping to run Tezos better on the RPI3, as a user, just create a _config.json_ file and add the following:
+These are some of configuration parameters that I found helping to run Tezos better on the RPI3 (still under revision Aug/25). As a user, just create a _config.json_ file and add the following:
 
 _{_\
 _&nbsp;&nbsp;&nbsp;"rpc": {_\
@@ -526,7 +518,7 @@ _&nbsp;&nbsp;&nbsp;"expected-connections": 20,_\
 _&nbsp;&nbsp;&nbsp;"max-incoming-connections": 0,_\
 _&nbsp;&nbsp;&nbsp;"backlog": 10,_\
 _&nbsp;&nbsp;&nbsp;"read-buffer-size":65536,_\
-_&nbsp;&nbsp;&nbsp;"read-queue-size":1024,_\
+_&nbsp;&nbsp;&nbsp;"read-queue-size":16384,_\
 _&nbsp;&nbsp;&nbsp;"write-queue-size":1024,_\
 _&nbsp;&nbsp;&nbsp;"swap-linger":1,_\
 _&nbsp;&nbsp;&nbsp;"max_known_points":[400,300],_\
@@ -578,6 +570,10 @@ F-23) Final remarks
 Keep the Fedora packages updated regularly:
 
 `dnf upgrade`
+
+and update the firware with:
+
+`rpi-firmware-update`
 
 To turn off the Raspberry PI, type as a superuser:
 
