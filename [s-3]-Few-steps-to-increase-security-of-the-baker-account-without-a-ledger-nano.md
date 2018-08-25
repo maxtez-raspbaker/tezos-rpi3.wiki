@@ -29,7 +29,7 @@ and\
 `sudo ./tezos-baker-xxx -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=tz1-----pkh----- run with local node /home/tzuser/.tezos-node tzuser1`\
 The programs assumes different names with the zeronet or betanet network. For the zeronet: tezos-baker-alpha and tezos-endorser-alpha, for the betanet: tezos-baker-002-PsYLVpVv and tezos-endorser-002-PsYLVpVv.
 
-If the endorsement program fails with _Error: wrong predecessor_, it helps to add the flag `--endorsement-delay 5` at the end of the tezos endorser command, e.g. `sudo ./tezos-endorser-xxx -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=tz1-----pkh----- run tzuser1`. The number can be further reduced (I think the default is 10 seconds)
+If the endorsement program fails with _Error: wrong predecessor_, it helps to add the flag `--endorsement-delay 5` at the end of the tezos endorser command, e.g. `sudo ./tezos-endorser-xxx -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=tz1-----pkh----- run tzuser1 --endorsement-delay 5`. The number can be further reduced (I think the default is 10 seconds)
 
 As a general precaution the "sudo" command should be disabled because it allows for anyone with access to a user account to take full control of the machine. However certain "sudo" commands should be enabled for the method described here to work smoothly. As a root/administrator type `visudo` and at the end of the file that will pop up, add the following lines:\
 
