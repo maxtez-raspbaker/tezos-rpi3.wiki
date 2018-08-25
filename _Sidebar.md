@@ -1,4 +1,5 @@
 ### NEWS
+- ****08/25/18**** new info: add zswap to improve cache performance (page [b]), how to use external storage (page [f]), use of the flag --endorsement-delay x (page x], and more
 - ****08/09/18**** On page [b] completely revised notes to build a Tezos node with Fedora 28 (aarch64/armv7)
 - ****08/08/18**** A little digression, new page [tz] on Probability, baked blocks and frozen deposit 
 - ****08/08/18**** New page [e] How to clone the SD card and shrink the image. Also revised pages [a] and [c]
