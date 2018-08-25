@@ -42,7 +42,7 @@ Compilation of Tezos (betanet or zeronet) is very simple, although it takes some
 Please follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
 
 ***
-**Running Tezos programs (with or without the use of the image file**
+**Running Tezos programs (with or without the use of the image file RPI3-TEZOS-070218.img)**
 
 After Tezos has been compiled, if this is the first time a tezos node runs on the RPI3, the following command, included in the image file will initialize the new node and will give it a unique identification fingerprint on the network (it takes several minutes):
 
