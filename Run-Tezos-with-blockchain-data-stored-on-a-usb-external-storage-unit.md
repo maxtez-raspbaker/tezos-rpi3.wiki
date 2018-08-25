@@ -21,6 +21,7 @@ The existing blockchain data in the default location should be copied in the new
 and the default data folders _./.tezos-node/store_ and _./.tezos-node/context_ should be deleted, e.g. `rm -rf /home/<user>/.tezos-node/store`.
 
 It is easier to keep the _config.json_ file in the original location _./tezos-node_ (otherwise the new location has to be provided running the program _tezos-node_ using the flag `--config-file=<new location>`). The following line should be added to the file _config.json_ after the first curly bracket to define the new path of the folders storing the blockchain data:
+
 _{_\
 _"data-dir": "/media/hd/.tezos-node",_\
 _......_
