@@ -555,8 +555,8 @@ _&nbsp;&nbsp;&nbsp;"max-connections":20,_\
 _&nbsp;&nbsp;&nbsp;"expected-connections": 20,_\
 _&nbsp;&nbsp;&nbsp;"max-incoming-connections": 0,_\
 _&nbsp;&nbsp;&nbsp;"backlog": 10,_\
-_&nbsp;&nbsp;&nbsp;"read-buffer-size":65536,_\
-_&nbsp;&nbsp;&nbsp;"read-queue-size":16384,_\
+_&nbsp;&nbsp;&nbsp;"read-buffer-size":16384,_\
+_&nbsp;&nbsp;&nbsp;"read-queue-size":1024,_\
 _&nbsp;&nbsp;&nbsp;"write-queue-size":1024,_\
 _&nbsp;&nbsp;&nbsp;"swap-linger":1,_\
 _&nbsp;&nbsp;&nbsp;"max_known_points":[400,300],_\
