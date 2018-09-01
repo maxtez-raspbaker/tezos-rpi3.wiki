@@ -1,5 +1,19 @@
 
-New updates will be posted here.
+***
+
+RPI3 B+ seems to be supported by the latest Fedora OS and other major linux distros, as well the latest kernel and firmware. Although it has been reported by some users a problem during the first boot which may be related to the video connection. Best solution so far is to try booting few times, wait for a minute or two before trying again. Once the boot is completed, expand the image file to take the full SD card space, and upgrade the OS immediately with `dnf upgrade` and the firmware with `rpi-firmware-update`
+
+***
+At the moment (Sep/01), RPI3 is not doing well on the betanet. Here is a summary report for RPI3 B on the betanet and zeronet networks with aarch64/armv8 and aarch32/armv7 Fedora OS.
+
+**aarch64**\
+_Betanet:_ The tezos node runs without too many errors but the performance is extremely sluggish, the chain moves inconsistently over time, for example, nothing happens for 2-4 minutes then it advances all at once, which means that baking/endorsing is not possible because the operations run of time (not in sync with the top head). It is a problem that started about a couple of weeks ago, before then, the baking and endorsing operations were quite successful.\
+_Zeronet:_ Tezos is working well, including baking/endorsing. Why such difference with the betanet? possibly because at the present time the chains is ~1/2 smaller, or maybe some new tezos software improvements not yet pushed on the betanet.
+
+**aarch32:**\
+_Betanet:_ it seems to work better, more responsive but for some reasons the node cannot be synced. It is not related to the  internet speed. I think it means that the RPI3 simply cannot perform fast enough. As far as I can tell the problem is not the cpu or the write/read speed on the SD card, but the load/unload of the cache/buffer memory.\
+_Zeronet:_ same as for aarch64, almost all good, fast and responsive, baking/endorsing both work well, but there is one issue, for some reason the tezos-baker crashes with different kind of errors at random times, sometimes after 1 hr, sometimes after longer time but never while baking a block. It could be a problem related to the SD card that is wearing out (read/write failure).
+
 
 ***
 <!---
