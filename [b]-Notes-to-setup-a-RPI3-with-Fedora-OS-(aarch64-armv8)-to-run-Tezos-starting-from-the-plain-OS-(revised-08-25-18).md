@@ -417,7 +417,7 @@ where <[]()user[]()> is the name of the user that has access to the RPI3 (<[]()u
 F-18) Enable zram
 
 zram is a very useful application that essentially double the ram of the RPI3 by compressing data stored in the physical ram when the amount of data exceeds the limit of the RPI3 (1GB). It is extremely efficient and fast compared to swap memory.
-To enable the service, as root/superuser, edit the file _zram.service_ located in /user/lib/systemd/system and add the following lines:
+To enable the service, as root/superuser, edit the file _zram.service_ located in /usr/lib/systemd/system and add the following lines:
 
    _[Install]_\
    _WantedBy=multi-user.target_
@@ -434,7 +434,14 @@ _&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;total&n
 _Mem:&nbsp;&nbsp;&nbsp;&nbsp;960&nbsp;&nbsp;&nbsp;&nbsp;372&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;574&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;572_\
 _Swap:&nbsp;&nbsp;&nbsp;&nbsp;1472&nbsp;&nbsp;&nbsp;&nbsp;40&nbsp;&nbsp;&nbsp;&nbsp;1431_
 
-The original swap memory was ~500MB, now an additional ~1GB is added to the total as zram (total: 1472). To monitor the zram usage while a program that requires a lot of memory is running, as a root/administrator type `cat /proc/swaps`
+The original swap memory was ~500MB, now an additional ~1GB is added to the total as zram (total: 1472). To monitor the zram usage while a program that requires a lot of memory is running, as a root/administrator type `cat /proc/swaps`.\
+To enable a better compression algorithm (lz4), add the following lines to the file zram.service (before the line starting with _ExecStart=..._):
+
+_ExecStartPre=/usr/bin/bash -c "modprobe zram"_\
+_ExecStartPre=/usr/bin/bash -c "echo lz4 > /sys/block/zram0/comp_algorithm"_
+
+Then enable the service with `systemctl enable zram`, or if the service was already activated use the command `systemctl daemon-reload`. The new compression algorithm lz4 should be added to the kernel following the instructions in the next step. To verify that the new algorithm is in place, type `cat /sys/block/zram0/comp_algorithm`.
+
 
 ***
 
@@ -442,13 +449,14 @@ F-19) Enable zswap
 
 zswap compresses the data in the cache and performs other operations when a large amount of data needs to be accessed by a program. Some info and comparison between zram and zswap [here](https://askubuntu.com/questions/471912/zram-vs-zswap-vs-zcache-ultimate-guide-when-to-use-which-one) and [here](https://unix.stackexchange.com/questions/406925/prevent-zram-lru-inversion-with-zswap-and-max-pool-percent-100).
 
-It appears that with RPI3 on the betanet zswap is quite necessary. It is unclear at the moment whether zram and zswap should be both activated or it is better to use just zswap. 
+It is unclear at the moment whether zram is better than zswap or both should be both activated before running Tezos. 
 
 With Fedora zswap is already available and it needs to be enabled permanently on boot. As a root/superuser edit the file _/etc/default/grub_ and make sure the following line is included:
 
 _GRUB_CMDLINE_LINUX="zswap.enabled=1 zswap.max_pool_percent=20 zswap.compressor=lz4"_
 
-then type the following command:\
+The default compression ratio defined by the label _zbud_ is 2:1. To increase the compression to 3:1 the label _z3fold_ should be used by simply adding to _GRUB\_CMDLINE\_LINUX_ the following instruction: _zswap.zpool=z3fold_ within the " " space.\
+To activate the new configuration type the following command:\
 `grub2-mkconfig -o /boot/efi/EFI/fedora/grub.cfg`
 
 The best use of zswap is in combination with the compression algorithm lz4, which needs to be made available to the kernel. Create a new file _/etc/dracut.conf.d/lz4.conf_ with the following line:
@@ -458,7 +466,7 @@ _add_drivers+="lz4 lz4_compress"_
 then type the command:\
 `dracut --regenerate-all --force`
 
-It takes few minutes to be completed. After rebooting the machine zswap is ready. The parameter used by zswap are stored in _/sys/module/zswap/parameters_. \
+It takes few minutes to be completed. After rebooting the machine, zswap is ready. The parameter used by zswap are stored in _/sys/module/zswap/parameters_. \
 To find out if zswap is enabled type:\
 `cat /sys/module/zswap/parameters/enabled`\
 the output should be: _Y_.
