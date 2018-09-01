@@ -1,4 +1,5 @@
 ### NEWS
+- ****09/01/18**** Current status of the project on page [g] Updates
 - ****08/25/18**** new info: Add zswap to improve cache performance (page [b]). How to store the chain data on an external drive (page [f]). Use of the flag _--endorsement-delay x_ (pages [a], [s-2], [s-3]]
 - ****08/09/18**** On page [b] completely revised notes to build a Tezos node with Fedora 28 (aarch64/armv7)
 - ****08/08/18**** A little digression, new page [tz] on Probability, baked blocks and frozen deposit 
