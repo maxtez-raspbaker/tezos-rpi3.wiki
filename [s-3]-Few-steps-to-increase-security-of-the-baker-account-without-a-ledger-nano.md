@@ -135,7 +135,7 @@ transfer some xtz (needed for the deposit) to the new baking account and registe
 then remove the delegate from the old baking account with:\
 `./tezos-client withdraw delegate from <pkh_contract>`\
 and delegate to the new baking account:\
-`./tezos-client set delegate for <pkh_contract> to <alias_new_bake_account>`\
+`./tezos-client set delegate for <pkh_contract> to <alias_new_bake_account>`
 
 Some funds should be left in the old baking account to cover the deposit during the cycles in which baking/endorsing have been already assigned to the old baking account). It will take 7 cycles for the new baking account to begin to endorse/bake blocks, however during this the old baking account will continue to endorse/bake even after the contract has been delegated to the new baker account (I tried on the betanet and it works).
 
