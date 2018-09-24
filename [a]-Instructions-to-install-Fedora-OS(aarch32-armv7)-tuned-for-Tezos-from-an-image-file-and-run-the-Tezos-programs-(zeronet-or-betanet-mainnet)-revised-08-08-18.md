@@ -16,13 +16,14 @@ https://drive.google.com/file/d/1mxXyGeDHn5zitr7WLRjnBrPaB65nKZwd
 
 Requirement:
 
-    Raspberry Pi 3 Model B
-    Micro SD card (at least 16GB)
-    USB keyboard & mouse
-    monitor with HDMI port
-    LAN internet (no wireless), static or dynamic IP address
-    optional but recommended (cooling fan and heatsinks)
-    optional small UPS (<700 VA) for the router and RPI3. The tiny machine doesn't consume more that 5 W
+    - Raspberry Pi 3 Model B (or B+)
+    - Micro SD card (at least 16GB)
+    - a second Micro SD card + USB card reader (at least 32GB) to store the blockchain data (alternatively a USB hard drive with external power supply). To run Tezos with RPI3 on the mainnet network this is absolutely necessary.
+    - USB keyboard & mouse
+    - monitor with HDMI port
+    - LAN internet (no wireless), static or dynamic IP address
+    - optional but recommended (cooling fan and heatsinks)
+    - optional small UPS (<700 VA) for the router and RPI3. The tiny machine doesn't consume more that 5 W
     (there are also nice DIY projects to build your own UPS with Li-ion batteries)
     wish list a cool case with the Tezos logo
 
@@ -117,6 +118,10 @@ as well as the identity of the node with:\
 `rm /home/tzuser/.tezos-node/identity.json`
 
 Then follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-08-07-18)).
+***
+**WARNING**
+To run Tezos on the mainnet with RPI3 the blockchain data in _./.tezos-node/store_ and _./.tezos-node/context_ MUST be stored on an external USB storage device (SD card or HD). See [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit) to easily setup the external storage unit.
+
 ***
 
 I encourage to explore the system by opening additional text shells, in particular have a look at the
