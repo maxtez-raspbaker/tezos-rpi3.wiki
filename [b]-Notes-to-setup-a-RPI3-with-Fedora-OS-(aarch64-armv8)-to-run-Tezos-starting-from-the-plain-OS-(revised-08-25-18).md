@@ -635,6 +635,6 @@ And to reboot the Raspberry PI:
 ***
 The instructions to install Opam, OCaml and Tezos can be found on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-08-07-18)).
 
-To run TEzos on the mainnet the blockchain data MUST be store on an external USB storage unit. See the update page [f] and the setup info on page [f]
+To run Tezos on the mainnet the blockchain data MUST be store on an external USB storage unit. See the [update page [g]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-Updates) for some info and [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit) to setup the external storage unit. 
 ***
 
