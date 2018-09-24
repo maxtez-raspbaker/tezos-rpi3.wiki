@@ -1,4 +1,10 @@
 
+***
+
+This is a mandatory setup to run Tezos on the Mainnnet network with RPI3.
+
+***
+
 The default locations of the blockchain data are _./.tezos-node/store_ and _./.tezos-node/context_. With RPI3 it may come handy to have the data stored in a different location, for example an external USB hard drive. Here is the info to make a smooth transition. Plug in the external drive and type `fdisk -l` to find out the location of the device. Assuming it is located in _/dev/sda_, the first step is to create a partition, as root/administrator, type:
 
 `fdisk /dev/sda` \
