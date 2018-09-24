@@ -1,14 +1,13 @@
-****09/24/2018****:
 ***
-The problems to keep the RPI3 synced on the mainnet network and fully functional are solved by simply store the blockchain data on an external USB storage device, either an HD or a SD card with a USB card reader. The setup is fairly simple, see [page [f]]()
+****09/24/2018****: The problems to keep the RPI3 synced and fully functional on the mainnet network are solved by simply store the blockchain data on an external USB storage device, either an HD or a SD card with a USB card reader. The performance improvement is outstanding. 
 
-****09/01/2018****:
-***
-
-RPI3 B+ seems to be supported by the latest Fedora OS and other major linux distros, as well the latest kernel and firmware. Although it has been reported by some users a problem during the first boot which may be related to the video connection. Best solution so far is to try booting few times, wait for a minute or two before trying again. Once the boot is completed, expand the image file to take the full SD card space, and upgrade the OS immediately with `dnf upgrade` and the firmware with `rpi-firmware-update`
+The setup is fairly simple, for info, see [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit)
 
 ***
-At the moment (Sep/01), RPI3 is not doing well on the betanet. Here is a summary report for RPI3 B on the betanet and zeronet networks with aarch64/armv8 and aarch32/armv7 Fedora OS.
+****09/01/2018****: RPI3 B+ seems to be supported by the latest Fedora OS and other major linux distros, as well the latest kernel and firmware. Although it has been reported by some users a problem during the first boot which may be related to the video connection. Best solution so far is to try booting few times, wait for a minute or two before trying again. Once the boot is completed, expand the image file to take the full SD card space, and upgrade the OS immediately with `dnf upgrade` and the firmware with `rpi-firmware-update`
+
+***
+****09/01/2018****: At the moment (Sep/01), RPI3 is not doing well on the betanet. Here is a summary report for RPI3 B on the betanet and zeronet networks with aarch64/armv8 and aarch32/armv7 Fedora OS.
 
 **aarch64**\
 _Betanet:_ The tezos node runs without too many errors but the performance is extremely sluggish, the chain moves inconsistently over time, for example, nothing happens for 2-4 minutes then it advances all at once, which means that baking/endorsing is not possible because the operations run of time (not in sync with the top head). It is a problem that started about a couple of weeks ago, before then, the baking and endorsing operations were quite successful.\
