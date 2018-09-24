@@ -1,5 +1,5 @@
 
-The steps in this section follow as close as possible the setup of my Tezos nodes running on the betanet (and zeronet), baking and endorsing are working on both chains!!
+The steps in this section follow as close as possible the setup of my Tezos nodes running on the betanet-mainnet (and zeronet), baking and endorsing are working on both chains!!
 
 The ancient original instructions are still available [here](https://stackedit.io/viewer#!provider=gist&gistId=de093464b378455ed9a32958f4c57364&filename=RaspberryPI-Tezos.md)
 
@@ -127,7 +127,7 @@ To start X windows type as a user (not root):
 
 (to copy and paste text in X windows: copy-> highlight the text holding the left button of the mouse, paste-> press the central button of the mouse, text will be passed at the location of the cursor).
 
-**NOTE**: On the betanet it may be more effective to simply run the various tezos programs on different console/terminals skipping the X-windows/GUI altogether. Just use Ctrl-Alt-F1, Ctrl-Alt-F2, Ctrl-Alt-F3, etc... to interact with different terminals.
+**NOTE**: On the betanet-mainnet it may be more effective to simply run the various tezos programs on different console/terminals skipping the X-windows/GUI altogether. Just use Ctrl-Alt-F1, Ctrl-Alt-F2, Ctrl-Alt-F3, etc... to interact with different terminals.
 ***
 
 F-6) Install few more packages ([link1](https://fedoraproject.org/wiki/Networking/CLI), [link2](https://docs-old.fedoraproject.org/en-US/Fedora/11/html/Security_Guide/sect-Security_Guide-Server_Security-Verifying_Which_Ports_Are_Listening.html), [link3](https://hackertarget.com/nmap-cheatsheet-a-quick-reference-guide/))
@@ -502,7 +502,7 @@ and to see the current number of open files:\
 
 F-21) Modify kernel parameters.
 
-To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet (still under revision on the betanet Aug/25). As root/superuser open the file _sysctl.conf_ in the folder /etc and add the following lines:
+To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet (still under revision on the betanet-mainnet Aug/25). As root/superuser open the file _sysctl.conf_ in the folder /etc and add the following lines:
 
 _# these are the original values (for reference)_\
 _#_\
@@ -575,7 +575,7 @@ _&nbsp;&nbsp;&nbsp;"shell":{_\
 _&nbsp;&nbsp;&nbsp;"chain_validator":{"bootstrap_threshold":10}}_
 
 Note that the non-default ports (7733, 8733, 9733) should be revised according to the port numbers defined by the owner of the RPI3.\
-_"boot.tzbeta.net"_ should be used on the betanet, on the zeronet instead the line should be replaced by this: _"bootzero.tzalpha.net"_ 
+_"boot.tzbeta.net"_ should be used on the betanet-mainnet, on the zeronet instead the line should be replaced by this: _"bootzero.tzalpha.net"_ 
 
 ***
 
@@ -595,7 +595,7 @@ ZERONET\
 `wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/eienap1sw6conzw/tz-start-zero.sh`\
 `wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/tjsx29xpb3qdd95/tz-stop-zero.sh`
 
-BETANET\
+BETANET-MAINNET\
 `wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/ozaqr0qdr3zuufl/tz-start-beta.sh`\
 `wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/lyotqxdqqe9rejn/tz-stop-beta.sh`
 
@@ -632,6 +632,6 @@ And to reboot the Raspberry PI:
 
 
 ***
-The instructions to install Opam, OCaml and Tezos can be found on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
+The instructions to install Opam, OCaml and Tezos can be found on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-08-07-18)).
 ***
 
