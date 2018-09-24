@@ -28,6 +28,7 @@ I assume all this is in hand:
     LAN internet connection to a internet modem/router
     Micro SD card (some options [here](http://www.pidramble.com/wiki/benchmarks/microsd-cards))
     The one I have is a Samsung MB-MC32GA/EU 32GB EVO Plus Micro SD UHS-I Card (speed up to 95MB/s).
+    An additional Micro SD card is needed to store the blockchain data using a USB card reader (alternatively an USB hard drive can be also used with an external power supply. This is a mandatory requirement to run Tezos on the mainnet network.
 
 Similar steps can be applied using a different OS (e.g. Raspbian, Ubuntu, etc), the commands and the name of the packages may be slightly different.
 
@@ -633,5 +634,7 @@ And to reboot the Raspberry PI:
 
 ***
 The instructions to install Opam, OCaml and Tezos can be found on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-08-07-18)).
+
+To run TEzos on the mainnet the blockchain data MUST be store on an external USB storage unit. See the update page [f] and the setup info on page [f]
 ***
 
