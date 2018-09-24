@@ -21,14 +21,14 @@ I try to provide detailed instructions (mainly on "how" rather than "why" of the
 There is only one specific requirement before starting, that is to have some familiarity with a command-line based text editor for linux (some editors [here](https://www.tecmint.com/best-open-source-linux-text-editors/)). My editor of choice is Vi mainly because it is preinstalled in all linux distributions ([quick tutorial](https://www.tutorialspoint.com/unix/unix-vi-editor.htm)). 
 I assume all this is in hand:
 
-    Raspberry Pi 3 Model B (model B+ should work as well, pending confirmation)
-    usb mouse and keyboard
-    monitor with HDMI port 
-    Raspberry Pi Power Supply 5V 3A (Micro USB) 
-    LAN internet connection to a internet modem/router
-    Micro SD card (some options [here](http://www.pidramble.com/wiki/benchmarks/microsd-cards))
+    - Raspberry Pi 3 Model B (model B+ should work as well, pending confirmation)
+    - usb mouse and keyboard
+    - monitor with HDMI port 
+    - Raspberry Pi Power Supply 5V 3A (Micro USB) 
+    - LAN internet connection to a internet modem/router
+    - Micro SD card (some options [here](http://www.pidramble.com/wiki/benchmarks/microsd-cards))
     The one I have is a Samsung MB-MC32GA/EU 32GB EVO Plus Micro SD UHS-I Card (speed up to 95MB/s).
-    An additional Micro SD card is needed to store the blockchain data using a USB card reader (alternatively an USB hard drive can be also used with an external power supply. This is a mandatory requirement to run Tezos on the mainnet network.
+    - An additional Micro SD card is needed to store the blockchain data using a USB card reader (alternatively an USB hard drive can be also used with an external power supply. This is a mandatory requirement to run Tezos on the mainnet network.
 
 Similar steps can be applied using a different OS (e.g. Raspbian, Ubuntu, etc), the commands and the name of the packages may be slightly different.
 
