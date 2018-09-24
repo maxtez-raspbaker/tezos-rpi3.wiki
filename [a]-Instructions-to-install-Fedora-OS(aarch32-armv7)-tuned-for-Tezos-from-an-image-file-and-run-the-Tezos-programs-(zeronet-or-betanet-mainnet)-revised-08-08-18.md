@@ -1,4 +1,4 @@
-Here is a very easy option to run your own Tezos node on the betanet (or zeronet) almost effortlessly.
+Here is a very easy option to run your own Tezos node on the betanet-mainnet (or zeronet) almost effortlessly.
 
 I made an image file containing a linux OS (Fedora 28, aarch32/armv7) which is setup for running Tezos.
 The main features are:
@@ -7,7 +7,7 @@ The main features are:
 * simple graphic interface (X11)
 * only one account available (tzuser)
 * unnecessary ports are closed, firewall up and ssh is disabled
-* opam and OCaml already installed, however they need to be updated following the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
+* opam and OCaml already installed, however they need to be updated following the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-08-07-18)).
 * kernel setup and tezos configuration (config.json) already tuned for minimal RAM usage
 * restart of the node every 3 days is automatically enforced with crontab (automatic restart not recommended anymore, but it is still possible)
 
@@ -38,8 +38,8 @@ In the text shell type the first command (mandatory):
 this is absolutely mandatory. It will inflate the OS to take the entire space on the SD card. It is the equivalent of the following commands: `growpart /dev/mmcblk0 4` and `resize2fs /dev/mmcblk0p4`.
 
 ***
-Compilation of Tezos (betanet or zeronet) is very simple, although it takes some time (~2hr or so).\
-Please follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
+Compilation of Tezos (betanet-mainnet or zeronet) is very simple, although it takes some time (~2hr or so).\
+Please follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-08-07-18)).
 
 ***
 **Running Tezos programs (with or without the use of the image file RPI3-TEZOS-070218.img)**
@@ -58,7 +58,7 @@ It is the equivalent of the command `./tezos-node identity generate 26.`
 
 `wget -NO /home/tzuser/.tezos-node/config.json https://www.dropbox.com/s/ntjzokkkzsn70lc/config-zero.json`
 
-**betanet**\
+**betanet-mainnet**\
 `wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/ozaqr0qdr3zuufl/tz-start-beta.sh`  
 
 `wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/lyotqxdqqe9rejn/tz-stop-beta.sh`  
@@ -77,7 +77,7 @@ _for the zeronet_\
 `/home/tzuser/tezos/tezos-endorser-alpha run`\
 `/home/tzuser/tezos/tezos-baker-alpha run with local node /home/tzuser/.tezos-node`
 
-_for the betanet_\
+_for the betanet-mainnet_\
 `/home/tzuser/tezos/tezos-endorser-002-PsYLVpVv run`\
 `/home/tzuser/tezos/tezos-baker-002-PsYLVpVv run with local node /home/tzuser/.tezos-node`
 
@@ -101,11 +101,11 @@ These last two scripts are included in the image file RPI3-TEZOS-070218.img. Add
 should follow the syntax described in the Tezos documentation (http://doc.tzalpha.net). Typing `./tezos-client man` (and similar for tezos-baker and tezos-endorser) will show a list of the available commands with a brief description.
 Some info to store your xtz safely, use the program tezos-signer and additional security measures can be found in these wiki pages [[s-1]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline), [[s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket), [[s-3]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano).
 
-**NOTE**: On the betanet it may be more effective to simply run the various tezos program on different console/terminals skipping the X-windows/GUI altogether. Just use Ctrl-Alt-F1, Ctrl-Alt-F2, Ctrl-Alt-F3, etc... to interact with different terminals.
+**NOTE**: On the betanet-mainnet it may be more effective to simply run the various tezos program on different console/terminals skipping the X-windows/GUI altogether. Just use Ctrl-Alt-F1, Ctrl-Alt-F2, Ctrl-Alt-F3, etc... to interact with different terminals.
 
 ***
 
-If the Tezos program needs to be reinstalled (for example when there is a new version available or to switch from the zeronet to the betanet version), first remove the tezos folder:
+If the Tezos program needs to be reinstalled (for example when there is a new version available or to switch from the zeronet to the betanet-mainnet version), first remove the tezos folder:
 
 `rm -rf /home/tzuser/tezos`
 
@@ -116,7 +116,7 @@ and\
 as well as the identity of the node with:\
 `rm /home/tzuser/.tezos-node/identity.json`
 
-Then follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-and-zeronet-(revised-08-07-18)).
+Then follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-08-07-18)).
 ***
 
 I encourage to explore the system by opening additional text shells, in particular have a look at the
