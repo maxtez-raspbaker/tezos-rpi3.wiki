@@ -1,6 +1,6 @@
 \
 \
-Here some bare bones info to install OCaml and Opam and compile Tezos for the betanet or zeronet.
+Here some bare bones info to install OCaml and Opam and compile Tezos for the betanet-mainnet or zeronet.
 
 Preliminary step: as a root/superuser install the following Fedora packages:\
 `dnf install libev-devel rsync mercurial darcs hidapi hidapi-devel bubblewrap gmp gmp-devel which`
@@ -62,13 +62,13 @@ To save some space remove any OCaml version that is not 4.06.1, for example:
 
 ***
 
-**Part II** Compile and install Tezos (betanet/zeronet) \
+**Part II** Compile and install Tezos (betanet-mainnet/zeronet) \
 The procedure to compile and install tezos is much smoother than before. To get Tezos for the betanet/zeronet, as a <[]()user[]()> move to this location _/home/<[]()user[]()>_ and remove the existing folder named _/home/<[]()user[]()>/tezos_:\
 `rm -rf tezos`
 
-then get the latest copy of tezos for the betanet or zeronet:
+then get the latest copy of tezos for the betanet-mainnet or zeronet:
 
-`git clone -b betanet https://gitlab.com/tezos/tezos.git`\
+`git clone -b mainnet https://gitlab.com/tezos/tezos.git`\
 or\
 `git clone -b zeronet https://gitlab.com/tezos/tezos.git`
 
@@ -85,7 +85,7 @@ The last two steps should be completed without errors. Look in the folder _/home
 
 
 ***
-To start the Tezos node and the various Tezos programs, see wiki [page [a] (section: Running Tezos programs)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora-OS(aarch32-armv7)-tuned-for-Tezos-from-an-image-file-and-run-the-Tezos-programs-(zeronet-or-betanet)-revised-08-08-18)
+To start the Tezos node and the various Tezos programs, see wiki [page [a] (section: Running Tezos programs)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora-OS(aarch32-armv7)-tuned-for-Tezos-from-an-image-file-and-run-the-Tezos-programs-(zeronet-or-betanet-mainnet)-revised-08-08-18)
 
 
 
