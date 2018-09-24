@@ -11,7 +11,7 @@ Looking for info or willing to share your experience about Tezos self-delegation
 &nbsp;&nbsp;&nbsp;A BIG thanks to the _Tezos core development team_ for supporting ARM-based tiny machines
 
 ***
-**PLEASE NOTE** To successfully run Tezos on the mainnet network the blockchain data MUST be stored on an external USB memory device (e.g. HD, SD card). See page [f] for info about the setup.
+**PLEASE NOTE** To successfully run Tezos on the mainnet network the blockchain data MUST be stored on an external USB memory device (e.g. HD, SD card). See [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit) for info about the setup.
 ***
 To run a Tezos node with RPI3 two options are described in this wiki:
 * Download the image file of Fedora 28 tuned for Tezos and follow simple instructions to run Tezos (betanet-mainnet/zeronet) on page [a]\
