@@ -1,4 +1,12 @@
 ***
+****11/04/2018****: As the blockchain keeps growing (~29GB currently), the use of an external SD card to store the data is not more economically viable. The following storage setup has been tested for about a couple of weeks:  
+- 3.5 hard disk, 500GB, Serial ATA III, data transfer 6Gb/s, 7200rpm, buffer 32 MB (~€35)
+- SATA/USB adapter with external power unit (needed only for 3.5 HD) (~€10)
+
+so far the system is extremely effective, the nodes are up to speed, no delays or any other trouble. 
+There is only one precaution to avoid compromising the stored data. When the node is stopped, type the command `sync` (twice) to make sure all the data in the cache/ram/buffer are transferred to the physical drive.
+
+***
 ****09/24/2018****: The problems to keep the RPI3 synced and fully functional on the mainnet network are solved by simply store the blockchain data on an external USB storage device, either an HD or a SD card with a USB card reader. The improvement of the Tezos performance on RPI3 is outstanding. It is still unclear whether it is because the blockchain date are stored on a different filesystem, or partition or entirely separate physical device (more tests are needed).
 
 The setup of the external storage unit is fairly simple, see [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit)
