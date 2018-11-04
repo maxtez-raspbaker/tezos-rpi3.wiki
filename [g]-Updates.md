@@ -1,7 +1,7 @@
 ***
 ****11/04/2018****: As the blockchain keeps growing (~29GB currently), the use of an external SD card to store the data is not more economically viable. The following storage setup has been tested for about a couple of weeks:  
 - 3.5 hard disk, 500GB, Serial ATA III, data transfer 6Gb/s, 7200rpm, buffer 32 MB (~€35)
-- SATA/USB adapter with external power unit (needed only for 3.5 HD) (~€10)
+- SATA/USB adapter with external power unit (external power needed only for 3.5 HD) (~€10)
 
 so far the system is extremely effective, the nodes are up to speed, no delays or any other trouble. 
 There is only one precaution to avoid compromising the stored data. When the node is stopped, type the command `sync` (twice) to make sure all the data in the cache/ram/buffer are transferred to the physical drive.
