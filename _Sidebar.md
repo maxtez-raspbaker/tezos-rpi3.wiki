@@ -1,5 +1,6 @@
 ### NEWS
-- ****09/24/18**** the problems to keep the RPI3 fully functional on the mainnet are solved by storing the blockchain data on an external storage unit (see page [g] Updates for some info and page [f] for the easy setup of the external storage device.
+- ****11/04/18**** Feedback on using an external HD for storage on page [g] Updates
+- ****09/24/18**** To keep the RPI3 fully functional on the mainnet, please store the blockchain data on an external storage unit (see page [g] Updates for some info and page [f] for the easy setup of the external storage device.
 - ****09/01/18**** Current status of the project on page [g] Updates
 - ****08/25/18**** new info: Add zswap to improve cache performance (page [b]). How to store the chain data on an external drive (page [f]). Use of the flag _--endorsement-delay x_ (pages [a], [s-2], [s-3]]
 - ****08/09/18**** On page [b] completely revised notes to build a Tezos node with Fedora 28 (aarch64/armv7)
