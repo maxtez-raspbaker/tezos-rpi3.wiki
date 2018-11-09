@@ -18,7 +18,7 @@ Requirement:
 
     - Raspberry Pi 3 Model B (or B+)
     - Micro SD card (at least 16GB)
-    - a second Micro SD card + USB card reader (at least 32GB) to store the blockchain data (alternatively a USB hard drive with external power supply). To run Tezos with RPI3 on the mainnet network this is absolutely necessary.
+    - a second Micro SD card + USB card reader (at least 64GB) to store the blockchain data (alternatively a USB hard drive with external power supply). To run Tezos with RPI3 on the mainnet network this is absolutely necessary.
     - USB keyboard & mouse
     - monitor with HDMI port
     - LAN internet (no wireless), static or dynamic IP address
