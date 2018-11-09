@@ -28,7 +28,7 @@ I assume all this is in hand:
     - LAN internet connection to a internet modem/router
     - Micro SD card (some options [here](http://www.pidramble.com/wiki/benchmarks/microsd-cards))
     The one I have is a Samsung MB-MC32GA/EU 32GB EVO Plus Micro SD UHS-I Card (speed up to 95MB/s).
-    - An additional Micro SD card is needed to store the blockchain data using a USB card reader (alternatively an USB hard drive can be also used with an external power supply. This is a mandatory requirement to run Tezos on the mainnet network.
+    - An additional Micro SD card (64GB or more) is needed to store the blockchain data using a USB card reader (alternatively an USB hard drive can be also used with an external power supply. This is a mandatory requirement to run Tezos on the mainnet network.
 
 Similar steps can be applied using a different OS (e.g. Raspbian, Ubuntu, etc), the commands and the name of the packages may be slightly different.
 
