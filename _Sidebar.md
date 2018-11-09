@@ -1,4 +1,5 @@
 ### NEWS
+- ****11/09/18**** Black screen during the booting process? some info in the Update page [g]
 - ****11/04/18**** Feedback on using an external HD for storage on page [g] Updates
 - ****09/24/18**** To keep the RPI3 fully functional on the mainnet, please store the blockchain data on an external storage unit (see page [g] Updates for some info and page [f] for the easy setup of the external storage device.
 - ****09/01/18**** Current status of the project on page [g] Updates
