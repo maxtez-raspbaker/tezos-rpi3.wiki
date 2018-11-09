@@ -1,4 +1,8 @@
 ***
+****11/09/2018****: There have been reports of problems during booting, the screen going black with no further video output. The problem seems to be not specific to any particular OS. The excellent post on Reddit by u/AtmosFear explains [how to fix this issue](https://old.reddit.com/r/tezos/comments/92ynl1/tezos_client_installation_issues_on_raspberry_pi/).      
+If this is not the first initiation of the OS, the booting process does get to the end, the problem is just the lost video signal. If the RPI3 was previously set to allow ssh access, the remedy posted by u/AtmosFear can be also applied from a remote machine without the need to use a second display.
+
+***
 ****11/04/2018****: As the blockchain keeps growing (~29GB currently), the use of an external SD card to store the data is not more economically viable. The following storage setup has been tested for about a couple of weeks:  
 - 3.5 hard disk, 500GB, Serial ATA III, data transfer 6Gb/s, 7200rpm, buffer 32 MB (~€35)
 - SATA/USB adapter with external power unit (external power needed only for 3.5 HD) (~€10)
