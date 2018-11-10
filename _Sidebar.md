@@ -1,4 +1,6 @@
 ### NEWS
+- ****11/10/18**** Useful and detailed article by Bake'n'rolls on how to forge an operation on the Tezos network. Link [here](https://medium.com/@bakenrolls/sending-multiple-transactions-in-one-batch-using-tezos-rpc-6cab3a21f254)
+- ****11/10/18**** TzDutch is kindly providing updated blockchain data for quick sync of the node. Link [here](https://www.tzdutch.com/quicksync/)
 - ****11/09/18**** Black screen during the booting process? some info in the Update page [g]
 - ****11/04/18**** Feedback on using an external HD for storage on page [g] Updates
 - ****09/24/18**** To keep the RPI3 fully functional on the mainnet, please store the blockchain data on an external storage unit (see page [g] Updates for some info and page [f] for the easy setup of the external storage device.
