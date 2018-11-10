@@ -45,6 +45,7 @@ For info/requests/questions: maxtez.raspbaker@gmail.com
 
 
 ***
+<!--- 
 ### Various links to Tezos stuff (partial list):
 * [Tezos (The Code)](https://gitlab.com/tezos/tezos)
 * [Tezos Home (more coming soon)](https://tezos.com)
@@ -75,7 +76,7 @@ For info/requests/questions: maxtez.raspbaker@gmail.com
 * [Tezos store](https://shop.spreadshirt.com/tezos-store/)
 
 ***
-<!---   --->
+  --->
 
 Contributions to these pages from anyone in the Tezos and github communities are welcome.
 
