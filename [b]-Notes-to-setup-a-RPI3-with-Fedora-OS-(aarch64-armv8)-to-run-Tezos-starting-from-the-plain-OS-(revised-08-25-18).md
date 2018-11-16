@@ -561,8 +561,8 @@ _&nbsp;&nbsp;&nbsp;"listen-addr": "localhost:9733",_\
 _&nbsp;&nbsp;&nbsp;"limits":{_\
 _&nbsp;&nbsp;&nbsp;"connection-timeout":15,_\
 _&nbsp;&nbsp;&nbsp;"authentication-timeout":10,_\
-_&nbsp;&nbsp;&nbsp;"max-connections":10,_\
-_&nbsp;&nbsp;&nbsp;"expected-connections": 10,_\
+_&nbsp;&nbsp;&nbsp;"max-connections":20,_\
+_&nbsp;&nbsp;&nbsp;"expected-connections": 20,_\
 _&nbsp;&nbsp;&nbsp;"max-incoming-connections": 0,_\
 _&nbsp;&nbsp;&nbsp;"backlog": 0,_\
 _&nbsp;&nbsp;&nbsp;"read-buffer-size":16384,_\
