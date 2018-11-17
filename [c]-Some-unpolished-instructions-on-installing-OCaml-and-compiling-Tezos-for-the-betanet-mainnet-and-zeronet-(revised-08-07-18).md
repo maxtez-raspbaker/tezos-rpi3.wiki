@@ -17,13 +17,13 @@ Install the necessary opam program, as a _root/superuser_ type:
 (aarch32/armv7)\
 `wget https://github.com/ocaml/opam/releases/download/2.0.1/opam-2.0.1-armhf-linux`\
 then type\
-`cp opam-2.0.0-rc4-armhf-linux /usr/local/bin/opam`
+`cp opam-2.0.1-armhf-linux /usr/local/bin/opam`
 
 or\
 (aarch64/armv8)\
 `wget https://github.com/ocaml/opam/releases/download/2.0.1/opam-2.0.1-arm64-linux`\
 then type\
-`cp opam-2.0.0-rc4-arm64-linux /usr/local/bin/opam`
+`cp opam-2.0.1-arm64-linux /usr/local/bin/opam`
 
 \
 and\
