@@ -50,9 +50,9 @@ assumptions:
 - no increase of the tot# rolls except from the cycle by cycle rewards
 - our baker's reward is not delegated elsewhere but it is kept until it forms a new roll
 - all rewards are available immediately at the next cycle
-- 3 end-member scenarios:
-a): rewards from all bakers contribute to increase the tot# rolls every cycle
-b): only rewards from our baker contribute to increase the tot# rolls every cycle
+- 3 end-member scenarios:     
+a): rewards from all bakers contribute to increase the tot# rolls every cycle      
+b): only rewards from our baker contribute to increase the tot# rolls every cycle      
 c): rewards from all bakers except our baker contribute to increase the tot# rolls every cycle
 
 A summary plot can be found [here](https://drive.google.com/file/d/1KeMD_mF9fW2o4_p2x3zuEzhKM6nY_iOy/view)     
