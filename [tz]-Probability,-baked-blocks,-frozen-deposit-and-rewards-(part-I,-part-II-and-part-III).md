@@ -33,7 +33,7 @@ Endorsement is not included.
 
 (part III)
 
-Question: would the reward in % of the # of a baker's rolls be the same for small and big xtz holders?
+_The question:_ would the reward in % of the # of a baker's rolls be the same for small and big xtz holders?
 
 The following is the setup and the assumptions of the model to find out the answer.
 
