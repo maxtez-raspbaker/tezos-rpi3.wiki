@@ -84,7 +84,7 @@ Then type:
 The last two steps should be completed without errors. Look in the folder _/home/tzuser/tezos_ for the green light! e.g. _tezos-node_, _tezos-client_ and few others.
 
 ++++++++++++++++++++++++++++++++++++++++++++++\
-If this is an update, to synchronize the local branch with the latest remote commits, first type from the tezos folder:
+If this is an update, to synchronize the local branch with the latest remote commits, from inside the tezos folder first type:
 
 `git fetch origin`\
 this will synchronize your local repository with the central repository's and display the branches that were downloaded but will not merge with the local branch (in our case mainnet or zeronet).
