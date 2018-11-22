@@ -1,5 +1,7 @@
 ***
-****11/22/2018****: Simple instructions to update the local tezos repository on the RPI3 (mainnet or zeronet branch) on page [c]
+****11/22/2018****: Simple instructions to update the local Tezos repository on the RPI3 (mainnet or zeronet branch), see [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-11-22-18)).
+
+***
 ****11/09/2018****: There have been reports of problems during booting, the screen going black with no further video output. The problem seems to be not specific to any particular OS. The excellent post on Reddit by u/AtmosFear explains [how to fix this issue](https://old.reddit.com/r/tezos/comments/92ynl1/tezos_client_installation_issues_on_raspberry_pi/).      
 If this is not the first initiation of the OS, the booting process does get to the end, the problem is just the lost video signal. If the RPI3 was previously set to allow ssh access, the remedy posted by u/AtmosFear can be also applied from a remote machine without the need to use a second display.    
 The solution seems to work well also for a different problem, the X11 windows (Motif) occasionally may freeze. The solution outlined here is also reported [on page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-11-18-18)).
