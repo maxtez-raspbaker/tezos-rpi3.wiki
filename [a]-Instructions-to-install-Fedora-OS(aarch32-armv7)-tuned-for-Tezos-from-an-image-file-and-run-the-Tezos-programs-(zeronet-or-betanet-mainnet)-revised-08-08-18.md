@@ -7,7 +7,7 @@ The main features are:
 * simple graphic interface (X11)
 * only one account available (tzuser)
 * unnecessary ports are closed, firewall up and ssh is disabled
-* opam and OCaml already installed, however they need to be updated following the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-11-17-18)).
+* opam and OCaml already installed, however they need to be updated following the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-11-22-18)).
 * kernel setup and tezos configuration (config.json) already tuned for minimal RAM usage
 * restart of the node every 3 days is automatically enforced with crontab (automatic restart not recommended anymore, but it is still possible)
 
@@ -40,7 +40,7 @@ this is absolutely mandatory. It will inflate the OS to take the entire space on
 
 ***
 Compilation of Tezos (betanet-mainnet or zeronet) is very simple, although it takes some time (~2hr or so).\
-Please follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-11-17-18)).
+Please follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-11-22-18)).
 
 ***
 **Running Tezos programs (with or without the use of the image file RPI3-TEZOS-070218.img)**
@@ -117,7 +117,7 @@ and\
 as well as the identity of the node with:\
 `rm /home/tzuser/.tezos-node/identity.json`
 
-Then follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-11-17-18)).
+Then follow the instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-11-22-18)).
 ***
 **WARNING**
 To run Tezos on the mainnet with RPI3 the blockchain data in _./.tezos-node/store_ and _./.tezos-node/context_ MUST be stored on an external USB storage device (SD card or HD). See [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit) to easily setup the external storage unit.
