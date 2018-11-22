@@ -63,7 +63,7 @@ To save some space remove any OCaml version that is not 4.06.1, for example:
 ***
 
 **Part II** Compile and install Tezos (betanet-mainnet/zeronet) \
-The procedure to compile and install tezos is much smoother than before. To get Tezos for the betanet/zeronet, as a <[]()user[]()> move to this location _/home/<[]()user[]()>_ and remove the existing folder named _/home/<[]()user[]()>/tezos_:\
+If this is not an update (to update see below) on the same branch (mainnet or zeronet), to get Tezos for the betanet/zeronet, as a <[]()user[]()> move to this location _/home/<[]()user[]()>_ and remove the existing folder named _/home/<[]()user[]()>/tezos_:\
 `rm -rf tezos`
 
 then get the latest copy of tezos for the betanet-mainnet or zeronet:
@@ -83,6 +83,29 @@ Then type:
 
 The last two steps should be completed without errors. Look in the folder _/home/tzuser/tezos_ for the green light! e.g. _tezos-node_, _tezos-client_ and few others.
 
+++++++++++++++++++++++++++++++++++++++++++++++\
+If this is an update, to synchronize the local branch with the latest remote commits, first type from the tezos folder:
+
+`git fetch origin`\
+this will synchronize your local repository with the central repository's and display the branches that were downloaded but will not merge with the local branch (in our case mainnet or zeronet).
+Then to see the new commits type:
+
+`git checkout mainnet`\
+(or replace _mainnet_ with _zeronet_) if new commits are numbered, then update the local branch with:
+
+`git pull`\
+Now the local branch is up to date, type again `git checkout mainnet` and the following message will show up:\
+_Already on 'mainnet'_\
+_Your branch is up to date with 'origin/mainnet'_
+
+If the command `make build-deps` was recently used, then there is a good chance that the dependencies 
+(OCaml additional packages) have been already put in place, hence there is no need to do it again. To save some time, the command can be skipped. First type:
+
+`make clean`\
+then
+
+`make`\
+in case there are some errors related to failed dependencies, then the command `make build-deps` cannot be avoided and it has to be invoked before `make`.
 
 ***
 To start the Tezos node and the various Tezos programs, see wiki [page [a] (section: Running Tezos programs)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora-OS(aarch32-armv7)-tuned-for-Tezos-from-an-image-file-and-run-the-Tezos-programs-(zeronet-or-betanet-mainnet)-revised-08-08-18)
