@@ -102,7 +102,7 @@ If the command `make build-deps` was recently used, then there is a good chance 
 (OCaml additional packages) have been already put in place, hence there is no need to do it again. To save some time, the command can be skipped. First type:
 
 `make clean`\
-then
+(NOTE: do not use `make clean` if the current block on the mainnet network is less than 204762, because it will delete the daemons using the current protocol, 002-PsYLVpVv, see Tezos official note [here](http://tezos.gitlab.io/mainnet/protocols/003_PsddFKi3.html#how-to-apply-the-patch)) then
 
 `make`\
 in case there are some errors related to failed dependencies, then the command `make build-deps` cannot be avoided and it has to be invoked before `make`.
