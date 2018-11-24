@@ -102,11 +102,12 @@ If the command `make build-deps` was recently used, then there is a good chance 
 (OCaml additional packages) have been already put in place, hence there is no need to do it again. To save some time, the command can be skipped. First type:
 
 `make clean`\
-(NOTE: do not use `make clean` if the current block on the mainnet network is less than 204762, because it will delete the daemons using the current protocol, 002-PsYLVpVv, see Tezos official note [here](http://tezos.gitlab.io/mainnet/protocols/003_PsddFKi3.html#how-to-apply-the-patch)) then
+then
 
 `make`\
 in case there are some errors related to failed dependencies, then the command `make build-deps` cannot be avoided and it has to be invoked before `make`.
 
+(NOTE: if the current block on the mainnet network is less than 204762, the daemons using the current protocol are tagged with 002-PsYLVpVv, after block 204762 the new protocol tag is 003-PsddFKi3. See Tezos official note [here](http://tezos.gitlab.io/mainnet/protocols/003_PsddFKi3.html#how-to-apply-the-patch))
 ***
 To start the Tezos node and the various Tezos programs, see wiki [page [a] (section: Running Tezos programs)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora-OS(aarch32-armv7)-tuned-for-Tezos-from-an-image-file-and-run-the-Tezos-programs-(zeronet-or-betanet-mainnet)-revised-08-08-18)
 
