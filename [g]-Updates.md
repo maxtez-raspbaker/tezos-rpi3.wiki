@@ -1,5 +1,5 @@
 ***
-****11/22/2018****: Mainnet new protocol (tag: 003_PsddFKi3) will replace the old one (002-PsYLVpVv) starting from block 204762. See Tezos official note [here](http://tezos.gitlab.io/mainnet/protocols/003_PsddFKi3.html#how-to-apply-the-patch), and updated instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-11-24-18))
+****11/25/2018****: Mainnet new protocol (tag: 003_PsddFKi3) will replace the old one (002-PsYLVpVv) starting from block 204762. See Tezos official note [here](http://tezos.gitlab.io/mainnet/protocols/003_PsddFKi3.html#how-to-apply-the-patch), and updated instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-11-24-18))
 ***
 
 ****11/22/2018****: Simple instructions to update (synchronize) the local Tezos repository on the RPI3 (mainnet or zeronet branch), see [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-11-24-18)).
