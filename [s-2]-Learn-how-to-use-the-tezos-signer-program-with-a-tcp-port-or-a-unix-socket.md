@@ -5,7 +5,7 @@ For example if the keys are stored on a different machine with no internet acces
 
 With the unix socket the keys are stored in a different folder on the machine running the node. This folder and the files can be protected in various ways, as it will be shown later.
 
-**It is strongly recommended to try experimenting first on the zeronet network (virtual xtz) before making real changes on the betanet-mainnet (real xtz)**
+**It is strongly recommended to try experimenting first on the zeronet network (virtual xtz) before making real changes on the mainnet (real xtz)**
 ***
 **_tezos-signer_ with a tcp port**
 
@@ -29,8 +29,8 @@ _[ { "name": "tzuser1",_
 Every time the public key is needed, it will be retrieved from the remote location using the tcp connection with IP 127.0.0.1 and port 22000.
 
 In the second example the secret key of "tzuser1" is imported from the same "remote machine" and the programs _tezos-baker-xxx_ and _tezos-endorser-xxx_ are launched accessing the keys through the tcp port connection.
-Note that in the new version of tezos the baker and endorser programs assume differet names on the zeronet and betanet-mainnet.
-On the zeronet they are called _tezos-baker-alpha_ and _tezos-endorser-alpha_, on the betanet-mainnet
+Note that in the new version of tezos the baker and endorser programs assume differet names on the zeronet and mainnet.
+On the zeronet they are called _tezos-baker-alpha_ and _tezos-endorser-alpha_, on the mainnet
 they are called _tezos-baker-002-PsYLVpVv_ and _tezos-endorser-002-PsYLVpVv_.\
 As it was done before with the _public\_keys_ file, now the _secret\_keys_ file is copied on the "remote machine" 
 in the folder ./.tezos-signer and it is removed from the local machine folder ./.tezos-client.
@@ -121,7 +121,7 @@ _DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/
 
 where _<baker_alias>_ and _<pkh_baker>_ are the alias name of the baker account and the pkh of the baker account.
 
-**betanet-mainnet**\
+**mainnet**\
 the following lines should be replaced:
 
 _DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-002-PsYLVpVv run with local node /home/tzuser/.tezos-node"&_
