@@ -1,6 +1,6 @@
 \
 \
-Here some bare bones info to install OCaml and Opam and compile Tezos for the betanet-mainnet or zeronet.
+Here some bare bones info to install OCaml and Opam and compile Tezos for the mainnet or zeronet.
 
 Preliminary step: as a root/superuser install the following Fedora packages:\
 `dnf install libev-devel rsync mercurial darcs hidapi hidapi-devel bubblewrap gmp gmp-devel which`
@@ -62,11 +62,11 @@ To save some space remove any OCaml version that is not 4.06.1, for example:
 
 ***
 
-**Part II** Compile and install Tezos (betanet-mainnet/zeronet) \
-If this is not an update (to update see below) on the same branch (mainnet or zeronet), to get Tezos for the betanet/zeronet, as a <[]()user[]()> move to this location _/home/<[]()user[]()>_ and remove the existing folder named _/home/<[]()user[]()>/tezos_:\
+**Part II** Compile and install Tezos (mainnet/zeronet) \
+If this is not an update (to update see below) on the same branch (mainnet or zeronet), as a <[]()user[]()> move to this location _/home/<[]()user[]()>_ and remove the existing folder named _/home/<[]()user[]()>/tezos_:\
 `rm -rf tezos`
 
-then get the latest copy of tezos for the betanet-mainnet or zeronet:
+then get the latest copy of tezos for the mainnet or zeronet:
 
 `git clone -b mainnet https://gitlab.com/tezos/tezos.git`\
 or\
@@ -109,7 +109,7 @@ in case there are some errors related to failed dependencies, then the command `
 
 (NOTE: if the current block on the mainnet network is less than 204762, the daemons using the current protocol are tagged with 002-PsYLVpVv, after block 204762 the new protocol tag is 003-PsddFKi3. See Tezos official note [here](http://tezos.gitlab.io/mainnet/protocols/003_PsddFKi3.html#how-to-apply-the-patch))
 ***
-To start the Tezos node and the various Tezos programs, see wiki [page [a] (section: Running Tezos programs)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora-OS(aarch32-armv7)-tuned-for-Tezos-from-an-image-file-and-run-the-Tezos-programs-(zeronet-or-betanet-mainnet)-revised-08-08-18)
+To start the Tezos node and the various Tezos programs, see wiki [page [a] (section: Running Tezos programs)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora-OS(aarch32-armv7)-tuned-for-Tezos-from-an-image-file-and-run-the-Tezos-programs-(zeronet-or-mainnet)-revised-08-08-18)
 
 
 
