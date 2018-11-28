@@ -139,7 +139,7 @@ _{ "balance": "1940000002", "frozen_balance": "64000000",_\
 where the _frozen balance_ taken from the [baking_account] is 64 xtz and the _reward_ for this particular block endorsement is 2 xtz.
 
 Final note: since the baking account is password encrypted, the programs _tezos-baking-xxx_ and _tezos-endorsing-xxx_, which manage the baking and endorsing operations, will require to input the password to access the funds when the programs are launched.\
-The baking and endorsing managers are called differently on the zeronet and mainnet. On the zeronet: _tezos-baking-alpha_ and _tezos-endorsing-alpha_, on the mainnet: _tezos-baking-002-PsYLVpVv_ and _tezos-endorsing-002-PsYLVpVv_ 
+The baking and endorsing managers are called differently on the zeronet and mainnet. On the zeronet: _tezos-baking-alpha_ and _tezos-endorsing-alpha_, on the mainnet: _tezos-baking-003-PsddFKi3_ and _tezos-endorsing-003-PsddFKi3_ 
 
 Further steps:
 - On [page [s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket) Learn how to use the _tezos-signer_ daemon which supervise the baking and endorsing managers.
