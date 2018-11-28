@@ -11,7 +11,7 @@ which is called [baking_account] (another implicit account).
 The rest of the tezzies are transferred from the [primary_account] to another account [secondary_account] (in the Tezos Dev Res it is of a type called "originated" also called "contract") which is managed by the [primary_account] but delegated to the [baking_account].
 Once the private key of the [primary_account] is removed from the tezos node, it is impossible to move or "steal" the tezzies stored in the [secondary_account] while they are still contributing to the rolls entitled for baking.
 
-**It is strongly recommended to try experimenting first on the zeronet network (virtual xtz) before making real changes on the betanet-mainnet (real xtz)**
+**It is strongly recommended to try experimenting first on the zeronet network (virtual xtz) before making real changes on the mainnet (real xtz)**
 
 Here is how it is done.\
 For the zeronet:\
@@ -22,12 +22,12 @@ the first step is to activate one or more [primary accounts]:
 
 where _[dir]_ is the location of the json file. 
 
-For the betanet-mainnet use the following commands:\
+For the mainnet use the following commands:\
 `./tezos-client import fundraiser secret key <primary_account>`
 
 `./tezos-client activate fundraiser account <primary_account> with <activation key from verification>`
 
-For both zeronet and betanet-mainnet the next step is to generate an empty [baking_account]:
+For both zeronet and mainnet the next step is to generate an empty [baking_account]:
 
 `./tezos-client gen keys [baking_account]`
 
@@ -120,7 +120,7 @@ _Grace period_ is the cycle at which the [baking_account] is no longer considere
 `./tezos-client register key [baking_account] as delegate`
 
 On the zeronet it takes at least 6hrs to have the delegate process activated (currently blocks are created every 20 seconds).
-On the betanet-mainnet it takes ~3 weeks. Until then the [baking_account] will have only the deposit funds
+On the mainnet it takes ~3 weeks. Until then the [baking_account] will have only the deposit funds
 (in the example above 2000 xtz) and the account won't be selected for baking or endorsing (no rolls, no baking).
 The Tezos block explorer _tzscan.io_ gives a nice overview of the [baking_account],
 the current web-link on the zeronet is something like this:\
@@ -139,7 +139,7 @@ _{ "balance": "1940000002", "frozen_balance": "64000000",_\
 where the _frozen balance_ taken from the [baking_account] is 64 xtz and the _reward_ for this particular block endorsement is 2 xtz.
 
 Final note: since the baking account is password encrypted, the programs _tezos-baking-xxx_ and _tezos-endorsing-xxx_, which manage the baking and endorsing operations, will require to input the password to access the funds when the programs are launched.\
-The baking and endorsing managers are called differently on the zeronet and betanet-mainnet. On the zeronet: _tezos-baking-alpha_ and _tezos-endorsing-alpha_, on the betanet-mainnet: _tezos-baking-002-PsYLVpVv_ and _tezos-endorsing-002-PsYLVpVv_ 
+The baking and endorsing managers are called differently on the zeronet and mainnet. On the zeronet: _tezos-baking-alpha_ and _tezos-endorsing-alpha_, on the mainnet: _tezos-baking-002-PsYLVpVv_ and _tezos-endorsing-002-PsYLVpVv_ 
 
 Further steps:
 - On [page [s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket) Learn how to use the _tezos-signer_ daemon which supervise the baking and endorsing managers.
