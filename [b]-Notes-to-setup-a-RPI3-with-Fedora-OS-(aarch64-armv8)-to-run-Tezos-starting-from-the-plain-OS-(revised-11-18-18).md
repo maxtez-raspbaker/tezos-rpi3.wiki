@@ -1,5 +1,5 @@
 
-The steps in this section follow as close as possible the setup of my Tezos nodes running on the betanet-mainnet (and zeronet), baking and endorsing are working on both chains!!
+The steps in this section follow as close as possible the setup of my Tezos nodes running on the mainnet (and zeronet), baking and endorsing are working on both chains!!
 
 The ancient original instructions are still available [here](https://stackedit.io/viewer#!provider=gist&gistId=de093464b378455ed9a32958f4c57364&filename=RaspberryPI-Tezos.md)
 
@@ -505,7 +505,7 @@ and to see the current number of open files:\
 
 F-21) Modify kernel parameters.
 
-To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet (still under revision on the betanet-mainnet Aug/25). As root/superuser open the file _sysctl.conf_ in the folder /etc and add the following lines:
+To optimize the RPI3 when running tezos certain parameters in the kernel configuration should be changed. The following values are based on several running tests on the zeronet (still under revision on the mainnet Aug/25). As root/superuser open the file _sysctl.conf_ in the folder /etc and add the following lines:
 
 _# these are the original values (for reference)_\
 _#_\
@@ -578,7 +578,7 @@ _&nbsp;&nbsp;&nbsp;"shell":{_\
 _&nbsp;&nbsp;&nbsp;"chain_validator":{"bootstrap_threshold":10}}_
 
 Note that the non-default ports (7733, 8733, 9733) should be revised according to the port numbers defined by the owner of the RPI3.\
-_"boot.tzbeta.net"_ should be used on the betanet-mainnet, on the zeronet instead the line should be replaced by this: _"bootzero.tzalpha.net"_ 
+_"boot.tzbeta.net"_ should be used on the mainnet, on the zeronet instead the line should be replaced by this: _"bootzero.tzalpha.net"_ 
 
 ***
 
@@ -598,7 +598,7 @@ ZERONET\
 `wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/eienap1sw6conzw/tz-start-zero.sh`\
 `wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/tjsx29xpb3qdd95/tz-stop-zero.sh`
 
-BETANET-MAINNET\
+MAINNET\
 `wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/ozaqr0qdr3zuufl/tz-start-beta.sh`\
 `wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/lyotqxdqqe9rejn/tz-stop-beta.sh`
 
@@ -635,7 +635,7 @@ And to reboot the Raspberry PI:
 
 
 ***
-The instructions to install Opam, OCaml and Tezos can be found on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-11-24-18)).
+The instructions to install Opam, OCaml and Tezos can be found on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-mainnet-and-zeronet-(revised-11-24-18)).
 
 To run Tezos on the mainnet the blockchain data MUST be store on an external USB storage unit. See the [update page [g]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-Updates) for some info and [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit) to setup the external storage unit. 
 ***
