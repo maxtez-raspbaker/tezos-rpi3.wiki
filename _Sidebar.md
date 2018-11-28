@@ -2,7 +2,7 @@
 - ****11/25/18**** Mainnet new protocol (003_PsddFKi3) will start from block 204762. 
 See Tezos official note [here](http://tezos.gitlab.io/mainnet/protocols/003_PsddFKi3.html#how-to-apply-the-patch),
 and revised compilation instructions on
-[page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-betanet-mainnet-and-zeronet-(revised-11-24-18))
+[page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-mainnet-and-zeronet-(revised-11-24-18))
 - ****11/21/18**** Useful and detailed info by Bake'n'rolls and Fabrice Le Fessant (OCamlPRO) on how to forge an operation on the Tezos network. Links [here](https://medium.com/@bakenrolls/sending-multiple-transactions-in-one-batch-using-tezos-rpc-6cab3a21f254) and [here](http://www.ocamlpro.com/2018/11/21/an-introduction-to-tezos-rpcs-signing-operations/)
 - ****11/10/18**** TzDutch is kindly providing updated blockchain data for quick sync of the node. Link [here](https://www.tzdutch.com/quicksync/)
 - ****11/09/18**** Black screen during the booting process? some info in the Update page [g]
@@ -16,9 +16,9 @@ and revised compilation instructions on
 - ****07/24/18**** New page [s-3] describing few steps to increase security of a baker account
 - ****07/23/18**** New page [s-2] on using the tezos-signer program with a tcp port or a unix socket
 - ****07/20/18**** New page [s-1] simple instructions to bake while keeping (most of) your xtz safe
-- ****07/19/18**** An image file of Fedora 28 tuned to run Tezos (betanet-mainnet/zeronet) is available on page [a] (not yet compatible with RPI3 B+)
+- ****07/19/18**** An image file of Fedora 28 tuned to run Tezos (mainnet/zeronet) is available on page [a] (not yet compatible with RPI3 B+)
 
 <!---
-- ****07/02/18**** This wiki is under renovation, a new image file of Fedora 28 tuned to run Tezos (betanet/zeronet) will be soon available
+- ****07/02/18**** This wiki is under renovation, a new image file of Fedora 28 tuned to run Tezos (mainnet/zeronet) will be soon available
 - ****07/19/18**** blockchain data from the zeronet network can be downloaded following the link in the Updates page
 -->
