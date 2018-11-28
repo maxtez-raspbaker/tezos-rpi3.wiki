@@ -31,7 +31,7 @@ Every time the public key is needed, it will be retrieved from the remote locati
 In the second example the secret key of "tzuser1" is imported from the same "remote machine" and the programs _tezos-baker-xxx_ and _tezos-endorser-xxx_ are launched accessing the keys through the tcp port connection.
 Note that in the new version of tezos the baker and endorser programs assume differet names on the zeronet and mainnet.
 On the zeronet they are called _tezos-baker-alpha_ and _tezos-endorser-alpha_, on the mainnet
-they are called _tezos-baker-002-PsYLVpVv_ and _tezos-endorser-002-PsYLVpVv_.\
+they are called _tezos-baker-003-PsddFKi3_ and _tezos-endorser-003-PsddFKi3_.\
 As it was done before with the _public\_keys_ file, now the _secret\_keys_ file is copied on the "remote machine" 
 in the folder ./.tezos-signer and it is removed from the local machine folder ./.tezos-client.
 The tezos-signer daemon is launched:\
@@ -124,15 +124,15 @@ where _<baker_alias>_ and _<pkh_baker>_ are the alias name of the baker account 
 **mainnet**\
 the following lines should be replaced:
 
-_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-002-PsYLVpVv run with local node /home/tzuser/.tezos-node"&_
+_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-003-PsddFKi3 run with local node /home/tzuser/.tezos-node"&_
 
-_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-002-PsYLVpVv run"&_
+_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-003-PsddFKi3 run"&_
 
 with these 2 lines:
 
-_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-002-PsYLVpVv -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run with local node /home/tzuser/.tezos-node <baker_alias>"&_
+_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-003-PsddFKi3 -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run with local node /home/tzuser/.tezos-node <baker_alias>"&_
 
-_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-002-PsYLVpVv -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run <baker_alias>"&_
+_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-003-PsddFKi3 -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run <baker_alias>"&_
 
 where _<baker_alias>_ and _<pkh_baker>_ are the alias name of the baker account and the pkh of the baker account.
 
