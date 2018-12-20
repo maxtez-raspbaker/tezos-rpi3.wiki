@@ -518,7 +518,10 @@ _# net.ipv4.tcp_keepalive_probes = 9_\
 _# net.ipv4.tcp_keepalive_time = 7200_\
 _# net.netfilter.nf_conntrack_tcp_timeout_established = 432000_\
 _# net.netfilter.nf_conntrack_generic_timeout = 600_\
-_# net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 120_
+_# net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 120_\
+_#_\
+_# vm.dirty_expire_centisecs = 3000_\
+_# vm.dirty_writeback_centisecs = 500_\
 _#_
 
 _net.ipv4.tcp_tw_reuse = 1_\
@@ -531,6 +534,9 @@ _net.ipv4.tcp_keepalive_time = 604800_\
 _net.netfilter.nf_conntrack_tcp_timeout_established = 1814400_\
 _net.netfilter.nf_conntrack_generic_timeout = 600_\
 _net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 15_
+
+_vm.dirty_expire_centisecs = 1000_\
+_vm.dirty_writeback_centisecs = 100_
 
 To activate the changes, type:\
 `sysctl -p`
@@ -567,12 +573,12 @@ _&nbsp;&nbsp;&nbsp;"max-connections":20,_\
 _&nbsp;&nbsp;&nbsp;"expected-connections": 20,_\
 _&nbsp;&nbsp;&nbsp;"max-incoming-connections": 0,_\
 _&nbsp;&nbsp;&nbsp;"backlog": 0,_\
-_&nbsp;&nbsp;&nbsp;"read-buffer-size":16384,_\
+_&nbsp;&nbsp;&nbsp;"read-buffer-size":4096,_\
 _&nbsp;&nbsp;&nbsp;"read-queue-size":1024,_\
 _&nbsp;&nbsp;&nbsp;"write-queue-size":1024,_\
 _&nbsp;&nbsp;&nbsp;"swap-linger":60,_\
-_&nbsp;&nbsp;&nbsp;"max_known_points":[400,300],_\
-_&nbsp;&nbsp;&nbsp;"max_known_peer_ids":[400,300]}_\
+_&nbsp;&nbsp;&nbsp;"max_known_points":[200,100],_\
+_&nbsp;&nbsp;&nbsp;"max_known_peer_ids":[200,100]}_\
 _&nbsp;&nbsp;},_\
 _&nbsp;&nbsp;&nbsp;"shell":{_\
 _&nbsp;&nbsp;&nbsp;"chain_validator":{"bootstrap_threshold":10}}_
