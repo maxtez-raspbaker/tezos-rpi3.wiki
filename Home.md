@@ -41,7 +41,7 @@ For info/requests/questions: maxtez.raspbaker@gmail.com
 * [[s-1] Simple instructions to bake and keep (most of) your tezzies offline](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline)
 * [[s-2] Learn how to use the tezos signer program with a tcp port or a unix socket](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket)
 * [[s-3] Few steps to increase security of the baker account without a ledger nano](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano)
-* [[tz] Probability, baked blocks, frozen deposit and rewards (part I and part II)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Btz%5D-Probability,-baked-blocks,-frozen-deposit-and-rewards-(part-I-and-part-II))
+* [[tz] Probability, baked blocks, frozen deposit and rewards (part I, part II and part III)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Btz%5D-Probability,-baked-blocks,-frozen-deposit-and-rewards-(part-I,-part-II-and-part-III))
 
 
 ***
