@@ -567,8 +567,8 @@ _&nbsp;&nbsp;&nbsp;"localhost:7733"_\
 _&nbsp;&nbsp;&nbsp;],_\
 _&nbsp;&nbsp;&nbsp;"listen-addr": "localhost:9733",_\
 _&nbsp;&nbsp;&nbsp;"limits":{_\
-_&nbsp;&nbsp;&nbsp;"connection-timeout":15,_\
-_&nbsp;&nbsp;&nbsp;"authentication-timeout":10,_\
+_&nbsp;&nbsp;&nbsp;"connection-timeout":55,_\
+_&nbsp;&nbsp;&nbsp;"authentication-timeout":50,_\
 _&nbsp;&nbsp;&nbsp;"max-connections":20,_\
 _&nbsp;&nbsp;&nbsp;"expected-connections": 20,_\
 _&nbsp;&nbsp;&nbsp;"max-incoming-connections": 0,_\
