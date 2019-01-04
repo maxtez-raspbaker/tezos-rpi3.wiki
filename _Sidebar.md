@@ -1,4 +1,5 @@
 ### NEWS
+ ****01/04/19**** In the [Update page]() few hints to keep the node in sync while running the baking/endorsing daemons
 - ****11/25/18**** Mainnet new protocol (003_PsddFKi3) will start from block 204762. 
 See Tezos official note [here](http://tezos.gitlab.io/mainnet/protocols/003_PsddFKi3.html#how-to-apply-the-patch),
 and revised compilation instructions on
