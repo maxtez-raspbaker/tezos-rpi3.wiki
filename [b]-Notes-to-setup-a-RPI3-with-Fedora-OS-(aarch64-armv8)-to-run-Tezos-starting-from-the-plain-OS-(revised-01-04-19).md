@@ -588,8 +588,19 @@ Note that the non-default ports (7733, 8733, 9733) should be revised according t
 _"boot.tzbeta.net"_ should be used on the mainnet, on the zeronet instead the line should be replaced by this: _"bootzero.tzalpha.net"_ 
 
 ***
+F-23) Reducing Disk I/O
 
-F-23) Crontab scripts
+As a root, edit the file _/etc/fstab_ and add the flag _noatime_ to the line similar to this one:
+
+_UUID=9a926ac9-5938-4539-bb79-72f87b36095f &nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ext4 &nbsp;&nbsp; defaults  1 1_
+
+basically it should look like this:
+
+_UUID=9a926ac9-5938-4539-bb79-72f87b36095f &nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ext4 &nbsp;&nbsp; defaults,noatime  1 1_
+
+***
+
+F-24) Crontab scripts
 
 At some point it may come handy to run some scripts to manage the tezos programs. In the following example the scripts _tz-stop.sh_ and _tz-start.sh_ are called every 3 days at 1am to stop and start again some tezos daemons. As a user type:
 
@@ -622,7 +633,7 @@ which can be used to implement some security measures discussed on the wiki page
 With the script _tz-stop.sh_ the various programs are ended automatically.
 ***
 
-F-24) Final remarks
+F-25) Final remarks
 
 Keep the Fedora packages updated regularly:
 
