@@ -57,7 +57,8 @@ F-2) [Enlarge the root partition](https://fedoraproject.org/wiki/Architectures/A
 
 To expand Fedora (only for aarch64/armv8) over the entire available space of the SD card, type as a root:
 
-`df -h`
+`df -h`\
+the above command will list the current size of the various filesystems. Then type:
 
 `growpart /dev/mmcblk0 4`
 
@@ -65,8 +66,9 @@ To expand Fedora (only for aarch64/armv8) over the entire available space of the
 
 `resize2fs /dev/mmcblk0p5`
 
-`df -h`
-
+then type again:\
+`df -h`\
+to see the applied changes.
 ***
 
 F-3) List of active services ([link1](https://docs-old.fedoraproject.org/en-US/Fedora/18/html/System_Administrators_Guide/s1-services-running.html), [link2](https://fedoraproject.org/wiki/Systemd))
@@ -553,12 +555,6 @@ These are some of configuration parameters that I found helping to run Tezos bet
 _{_\
 _&nbsp;&nbsp;&nbsp;"rpc": {_\
 _&nbsp;&nbsp;&nbsp;"listen-addr": "localhost:8733",_\
-_&nbsp;&nbsp;&nbsp;"cors-headers": [_\
-_&nbsp;&nbsp;&nbsp;"content-type"_\
-_&nbsp;&nbsp;&nbsp;],_\
-_&nbsp;&nbsp;&nbsp;"cors-origin": [_\
-_&nbsp;&nbsp;&nbsp;"*"_\
-_&nbsp;&nbsp;&nbsp;]_\
 _&nbsp;&nbsp;},_\
 _&nbsp;&nbsp;"p2p": {_\
 _&nbsp;&nbsp;&nbsp;"bootstrap-peers": [_\
@@ -582,7 +578,8 @@ _&nbsp;&nbsp;&nbsp;"max_known_points":[200,100],_\
 _&nbsp;&nbsp;&nbsp;"max_known_peer_ids":[200,100]}_\
 _&nbsp;&nbsp;},_\
 _&nbsp;&nbsp;&nbsp;"shell":{_\
-_&nbsp;&nbsp;&nbsp;"chain_validator":{"bootstrap_threshold":10}}_
+_&nbsp;&nbsp;&nbsp;"chain_validator":{"bootstrap_threshold":10}}_\
+_&nbsp;&nbsp;}_
 
 Note that the non-default ports (7733, 8733, 9733) should be revised according to the port numbers defined by the owner of the RPI3.\
 _"boot.tzbeta.net"_ should be used on the mainnet, on the zeronet instead the line should be replaced by this: _"bootzero.tzalpha.net"_ 
