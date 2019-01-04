@@ -14,7 +14,7 @@ then use option _n_ to create a new partition _/dev/sda1_. The new partition nee
 
 Now it can be mounted, assuming the mounting point is _/media/hd_, the command is:
 
-`mount /dev/sda1 /media/hd`
+`mount -o noatime /dev/sda1 /media/hd`
 
 Since the storage unit has to be accessed by the <[]()user[]()>, privilege of the storage location needs to be changed from _root_ to <[]()user[]()>:
 
