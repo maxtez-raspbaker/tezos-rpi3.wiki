@@ -1,5 +1,5 @@
 ### NEWS
-- ****01/04/19**** In the [[g] Updates page](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-Updates) few hints to keep the RPI3 node in sync while running the baking/endorsing daemons
+- ****01/04/19**** In the [[g] Updates page](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-Updates) few hints to keep the RPI3 node in sync while running the baking/endorsing daemons (revised 01/09/19)
 - ****11/25/18**** Mainnet new protocol (003_PsddFKi3) will start from block 204762. 
 See Tezos official note [here](http://tezos.gitlab.io/mainnet/protocols/003_PsddFKi3.html#how-to-apply-the-patch),
 and revised compilation instructions on
