@@ -1,13 +1,9 @@
 ***
-****01/04/2019****: The current Tezos on the mainnet is quite demanding in terms of disk I/O resources. Until the new release that hopefully will mitigate the problem, here are few hints to keep the RPI3 node synced while running the baking/endorsing daemons.
+****01/04/2019**** (revised 01/09/19): The current Tezos on the mainnet is quite demanding in terms of disk I/O resources. Until the new release that hopefully will mitigate the problem, here are few hints to keep the RPI3 node synced while running the baking/endorsing daemons.
 
 * apply the kernel parameters listed on [page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-01-04-19)), point F-21)
 * use the parameters listed in the _config.json_ file shown on the same page, point F-22), and modify the _fstab_ file, point F-23.
 * mount the external storage unit with the flag _-o noatime_ (see [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit))
-* start the baking and endorsing daemons ONLY after the node is fully synced (to find out, use the command `./tezos-client bootstrapped`)
-
-Additional steps that may help reducing the disk I/O are the following (they still need further verification):
-
 * disable the journal feature on the ext4 filesystem of the external data storage unit. With the unmounted storage unit, type as a root:\
 `tune2fs -O ^has_journal /dev/sda1`\
 assuming the storage ext4 filesystem is _/dev/sda1_. Then type the following to check that the filesystem is ok:\
@@ -19,6 +15,10 @@ _/dev/sda1 on /media/hd type ext4 (rw,noatime,block_validity,delalloc,nojournal.
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This is a permanent change that can be reversed by repeating the procedure starting with the command:\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`tune2fs -O has_journal /dev/sda1`
+
+* start the baking and endorsing daemons ONLY after the node is fully synced (to find out, use the command `./tezos-client bootstrapped`)
+
+Additional steps that may help reducing the disk I/O are the following (they still need further verification):
 
 * increase the read and write buffers of the storage unit. Assuming it is labelled _sda_ and the device is unmounted, type as a root:\
 `echo 2096 > /sys/block/sda/device/max_sectors`\
