@@ -573,7 +573,6 @@ _&nbsp;&nbsp;&nbsp;"read-buffer-size":4096,_\
 _&nbsp;&nbsp;&nbsp;"read-queue-size":2048,_\
 _&nbsp;&nbsp;&nbsp;"write-queue-size":2048,_\
 _&nbsp;&nbsp;&nbsp;"swap-linger":60,_\
-_&nbsp;&nbsp;&nbsp;"binary-chunks-size":128,_\
 _&nbsp;&nbsp;&nbsp;"max_known_points":[200,100],_\
 _&nbsp;&nbsp;&nbsp;"max_known_peer_ids":[200,100]}_\
 _&nbsp;&nbsp;},_\
