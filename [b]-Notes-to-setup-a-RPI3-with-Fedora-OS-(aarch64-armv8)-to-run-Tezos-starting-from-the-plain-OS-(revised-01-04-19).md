@@ -432,7 +432,8 @@ To enable and start the service:\
 `systemctl start zram`
 
 It is better to disable the physical swap by editing the file /etc/fstab and comment the line that
-mount it. Just add # at the beginning of the line that looks like this:\
+mount it. Just add # at the beginning of the line that looks like this:
+
 _# UUID=a3249530-b6cd-41a4-b213-f85856a7ccb0 swap                    swap    defaults        0 0_
 
 and reboot the RPI3.
