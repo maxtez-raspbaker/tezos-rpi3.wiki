@@ -431,15 +431,20 @@ To enable and start the service:\
 `systemctl enable zram`\
 `systemctl start zram`
 
+It is better to disable the physical swap by editing the file /etc/fstab and comment the line that
+mount it. Just add # at the beginning of the line that looks like this:\
+`# UUID=a3249530-b6cd-41a4-b213-f85856a7ccb0 swap                    swap    defaults        0 0`
+
+and reboot the RPI3.
 To see the change type:\
 `free -m`
 
 the output is something like this:\
 _&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;total&nbsp;&nbsp;&nbsp;&nbsp;used&nbsp;&nbsp;&nbsp;&nbsp;free&nbsp;&nbsp;&nbsp;&nbsp;shared&nbsp;&nbsp;&nbsp;&nbsp;buff/cache&nbsp;&nbsp;&nbsp;&nbsp;available_\
 _Mem:&nbsp;&nbsp;&nbsp;&nbsp;960&nbsp;&nbsp;&nbsp;&nbsp;372&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;574&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;572_\
-_Swap:&nbsp;&nbsp;&nbsp;&nbsp;1472&nbsp;&nbsp;&nbsp;&nbsp;40&nbsp;&nbsp;&nbsp;&nbsp;1431_
+_Swap:&nbsp;&nbsp;&nbsp;&nbsp;961&nbsp;&nbsp;&nbsp;&nbsp;23&nbsp;&nbsp;&nbsp;&nbsp;938_
 
-The original swap memory was ~500MB, now an additional ~1GB is added to the total as zram (total: 1472). To monitor the zram usage while a program that requires a lot of memory is running, as a root/administrator type `cat /proc/swaps`.\
+The original swap memory (~500MB) was removed, now ~1GB is the total swap defined by the zram (total: 961). To monitor the zram usage while a program that requires a lot of memory is running, as a root/administrator type `cat /proc/swaps`.\
 To enable a better compression algorithm (lz4), add the following lines to the file zram.service (before the line starting with _ExecStart=..._):
 
 _ExecStartPre=/usr/bin/bash -c "modprobe zram"_\
