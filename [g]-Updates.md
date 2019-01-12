@@ -1,5 +1,5 @@
 ***
-****01/04/2019**** (revised 01/09/19): The current Tezos on the mainnet is quite demanding in terms of disk I/O resources. Until the new release that hopefully will mitigate the problem, here are few hints to keep the RPI3 node synced while running the baking/endorsing daemons.
+****01/04/2019**** (revised 01/12/19): The current Tezos on the mainnet is quite demanding in terms of disk I/O resources. Until the new release that hopefully will mitigate the problem, here are few hints to keep the RPI3 node synced while running the baking/endorsing daemons.
 
 * apply the kernel parameters listed on [page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-01-04-19)), point F-21)
 * use the parameters listed in the _config.json_ file shown on the same page, point F-22), and modify the _fstab_ file, point F-23.
