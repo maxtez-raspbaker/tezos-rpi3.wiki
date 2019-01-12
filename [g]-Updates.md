@@ -2,7 +2,8 @@
 ****01/04/2019**** (revised 01/12/19): The current Tezos on the mainnet is quite demanding in terms of disk I/O resources. Until the new release that hopefully will mitigate the problem, here are few hints to keep the RPI3 node synced while running the baking/endorsing daemons.
 
 * apply the kernel parameters listed on [page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-01-04-19)), point F-21)
-* use the parameters listed in the _config.json_ file shown on the same page, point F-22), and modify the _fstab_ file, point F-23.
+* enable zram (point F-18)
+* use the parameters listed in the _config.json_ file shown on the same page, point F-22), and modify the _fstab_ file, points F-18 and F-23 (set the flag _-o noatime_ for the root filesystem and disable the physical swap).
 * mount the external storage unit with the flag _-o noatime_ (see [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit))
 * disable the journal feature on the ext4 filesystem of the external data storage unit. With the unmounted storage unit, type as a root:\
 `tune2fs -O ^has_journal /dev/sda1`\
