@@ -527,6 +527,7 @@ _# net.netfilter.nf_conntrack_tcp_timeout_established = 432000_\
 _# net.netfilter.nf_conntrack_generic_timeout = 600_\
 _# net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 120_\
 _#_\
+_# vm.vfs_cache_pressure = 100_\
 _# vm.dirty_expire_centisecs = 3000_\
 _# vm.dirty_writeback_centisecs = 500_\
 _#_
@@ -542,6 +543,7 @@ _net.netfilter.nf_conntrack_tcp_timeout_established = 1814400_\
 _net.netfilter.nf_conntrack_generic_timeout = 600_\
 _net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 15_
 
+_vm.vfs_cache_pressure = 200_\
 _vm.dirty_expire_centisecs = 1000_\
 _vm.dirty_writeback_centisecs = 100_
 
