@@ -495,18 +495,25 @@ To monitor the usage of zswap while a program with large cache requirement is ru
 
 ***
 
-F-20) Increase the limit of the number of open files
+F-20) Increase the limit of the number of open files and stack size
 
-Tezos may need to open a large number of files, the default limit for a single application and in general for a user is rather small (I think 999), to increase this number, as root/superuser edit the file _limits.conf_ in /etc/security and add the following lines at the end of the file (before the line "# End of file"):
+Tezos may need to open a large number of files, the default limit for a single application and in general for a user is rather small (I think 999). Stack memory size should be changed as well. To increase the number of files and stack size limits, as root/superuser edit the file _limits.conf_ in /etc/security and add the following lines at the end of the file (before the line "# End of file"):
 
 _<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;soft&nbsp;&nbsp;&nbsp;&nbsp;nofile&nbsp;&nbsp;&nbsp;&nbsp;9999_\
-_<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hard&nbsp;&nbsp;&nbsp;&nbsp;nofile&nbsp;&nbsp;&nbsp;&nbsp;10000_
+_<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hard&nbsp;&nbsp;&nbsp;&nbsp;nofile&nbsp;&nbsp;&nbsp;&nbsp;10000_\
+_<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;soft&nbsp;&nbsp;&nbsp;&nbsp;stack&nbsp;&nbsp;&nbsp;&nbsp;32768_\
+_<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hard&nbsp;&nbsp;&nbsp;&nbsp;stack&nbsp;&nbsp;&nbsp;&nbsp;32768_
 
 where as usual _<[]()user[]()>_ is the name of the user of the account. To find out the max number of allowed open files:\
 `ulimit -Hn`\
-`ulimit -Sn`
+`ulimit -Sn`\
+`ulimit -Hs`\
+`ulimit -Ss`
 
-and to see the current number of open files:\
+or for a general overview\
+`ulimit -a`
+
+To see the current number of open files:\
 `lsof -u <user> |wc -l`
 
 ***
