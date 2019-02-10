@@ -3,7 +3,6 @@
 
 * apply the kernel parameters listed on [page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-01-27-19)), point F-21)
 * enable zram (point F-18)
-* increase the stack size by editing the file _limits.conf_ (point F-20)
 * use the parameters listed in the _config.json_ file shown on the same page, point F-22) 
 * modify the _fstab_ file, points F-18 and F-23 (set the flag _-o noatime_ for the root filesystem and disable the physical swap).
 * mount the external storage unit with the flag _-o noatime_ (see [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit))
