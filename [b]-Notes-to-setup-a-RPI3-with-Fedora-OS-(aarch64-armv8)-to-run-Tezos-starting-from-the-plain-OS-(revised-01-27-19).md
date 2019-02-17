@@ -533,6 +533,8 @@ _# net.netfilter.nf_conntrack_generic_timeout = 600_\
 _# net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 120_\
 _#_\
 _# vm.vfs_cache_pressure = 100_\
+_# vm.dirty_ratio = 20_\
+_# vm.dirty_background_ratio = 10_\
 _# vm.dirty_expire_centisecs = 3000_\
 _# vm.dirty_writeback_centisecs = 500_\
 _#_
@@ -549,7 +551,9 @@ _net.netfilter.nf_conntrack_generic_timeout = 600_\
 _net.netfilter.nf_conntrack_tcp_timeout_fin_wait = 15_
 
 _vm.vfs_cache_pressure = 200_\
-_vm.dirty_expire_centisecs = 1000_\
+_vm.dirty_ratio = 5_\
+_vm.dirty_background_ratio = 2_\
+_vm.dirty_expire_centisecs = 100_\
 _vm.dirty_writeback_centisecs = 100_
 
 To activate the changes, type:\
@@ -575,16 +579,18 @@ _&nbsp;&nbsp;&nbsp;"localhost:7733"_\
 _&nbsp;&nbsp;&nbsp;],_\
 _&nbsp;&nbsp;&nbsp;"listen-addr": "localhost:9733",_\
 _&nbsp;&nbsp;&nbsp;"limits":{_\
-_&nbsp;&nbsp;&nbsp;"connection-timeout":55,_\
-_&nbsp;&nbsp;&nbsp;"authentication-timeout":50,_\
+_&nbsp;&nbsp;&nbsp;"connection-timeout":355,_\
+_&nbsp;&nbsp;&nbsp;"authentication-timeout":350,_\
 _&nbsp;&nbsp;&nbsp;"max-connections":20,_\
 _&nbsp;&nbsp;&nbsp;"expected-connections": 20,_\
 _&nbsp;&nbsp;&nbsp;"max-incoming-connections": 0,_\
 _&nbsp;&nbsp;&nbsp;"backlog": 0,_\
 _&nbsp;&nbsp;&nbsp;"read-buffer-size":4096,_\
-_&nbsp;&nbsp;&nbsp;"read-queue-size":512,_\
-_&nbsp;&nbsp;&nbsp;"write-queue-size":512,_\
-_&nbsp;&nbsp;&nbsp;"swap-linger":60,_\
+_&nbsp;&nbsp;&nbsp;"read-queue-size":128,_\
+_&nbsp;&nbsp;&nbsp;"write-queue-size":128,_\
+_&nbsp;&nbsp;&nbsp;"swap-linger":360,_\
+_&nbsp;&nbsp;&nbsp;"known_points_history_size":200,_\
+_&nbsp;&nbsp;&nbsp;"known_peer_ids_history_size":200,_\
 _&nbsp;&nbsp;&nbsp;"max_known_points":[200,100],_\
 _&nbsp;&nbsp;&nbsp;"max_known_peer_ids":[200,100]}_\
 _&nbsp;&nbsp;},_\
