@@ -579,8 +579,8 @@ _&nbsp;&nbsp;&nbsp;"localhost:7733"_\
 _&nbsp;&nbsp;&nbsp;],_\
 _&nbsp;&nbsp;&nbsp;"listen-addr": "localhost:9733",_\
 _&nbsp;&nbsp;&nbsp;"limits":{_\
-_&nbsp;&nbsp;&nbsp;"connection-timeout":355,_\
-_&nbsp;&nbsp;&nbsp;"authentication-timeout":350,_\
+_&nbsp;&nbsp;&nbsp;"connection-timeout":655,_\
+_&nbsp;&nbsp;&nbsp;"authentication-timeout":650,_\
 _&nbsp;&nbsp;&nbsp;"max-connections":20,_\
 _&nbsp;&nbsp;&nbsp;"expected-connections": 20,_\
 _&nbsp;&nbsp;&nbsp;"max-incoming-connections": 0,_\
@@ -588,7 +588,7 @@ _&nbsp;&nbsp;&nbsp;"backlog": 0,_\
 _&nbsp;&nbsp;&nbsp;"read-buffer-size":4096,_\
 _&nbsp;&nbsp;&nbsp;"read-queue-size":128,_\
 _&nbsp;&nbsp;&nbsp;"write-queue-size":128,_\
-_&nbsp;&nbsp;&nbsp;"swap-linger":360,_\
+_&nbsp;&nbsp;&nbsp;"swap-linger":660,_\
 _&nbsp;&nbsp;&nbsp;"known_points_history_size":200,_\
 _&nbsp;&nbsp;&nbsp;"known_peer_ids_history_size":200,_\
 _&nbsp;&nbsp;&nbsp;"max_known_points":[200,100],_\
