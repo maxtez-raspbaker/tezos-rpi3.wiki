@@ -595,7 +595,7 @@ _&nbsp;&nbsp;&nbsp;"max_known_points":[200,100],_\
 _&nbsp;&nbsp;&nbsp;"max_known_peer_ids":[200,100]}_\
 _&nbsp;&nbsp;},_\
 _&nbsp;&nbsp;&nbsp;"shell":{_\
-_&nbsp;&nbsp;&nbsp;"chain_validator":{"bootstrap_threshold":10}}_\
+_&nbsp;&nbsp;&nbsp;"chain_validator":{"bootstrap_threshold":4}}_\
 _&nbsp;&nbsp;}_
 
 Note that the non-default ports (7733, 8733, 9733) should be revised according to the port numbers defined by the owner of the RPI3.\
