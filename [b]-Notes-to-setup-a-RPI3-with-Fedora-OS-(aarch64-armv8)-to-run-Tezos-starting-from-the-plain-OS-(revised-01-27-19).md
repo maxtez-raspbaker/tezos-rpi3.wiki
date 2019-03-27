@@ -156,7 +156,7 @@ to look for open ports:
 
 ***
 
-F-7) Get familiar with the firewall, open ports for Tezos and change default access port number of the SSH service** ([link1](https://fedoraproject.org/wiki/Firewalld?rd=FirewallD), [link2](http://linux.rofer.me/2016/12/changing-ssh-port-on-fedora-25.html))
+F-7) Get familiar with the firewall and change default access port number of the SSH service** ([link1](https://fedoraproject.org/wiki/Firewalld?rd=FirewallD), [link2](http://linux.rofer.me/2016/12/changing-ssh-port-on-fedora-25.html))
 
 For an overview:
 
@@ -247,12 +247,12 @@ F-10) Basic general instructions to open ports on the modem and router
 In my case I have a DSL model connected to a router that provides access to internet for all my devices, computers, smartphone, etc. The following instructions may change for different models of DSL modems and routers. Only the general procedure is outlined here.
 
 DSL modem
-Access the DSL modem (usually with a web browser typing 192.168.1.1 or something like that, see the manual of the modem). The modem defines a private IP for the Raspberry PI or the router. The private IP address assigned by the modem to my router is 192.168.1.2. Find the option port forwarding and setup the internal/external port to 19899 (protocol TCP) for the specific IP address associated to the router or the Raspberry PI (if it is directly connected to the DSL modem).
+Access the DSL modem (usually with a web browser typing 192.168.1.1 or something like that, see the manual of the modem). The modem defines a private IP for the Raspberry PI or the router. The private IP address assigned by the modem to my router is 192.168.1.2. 
 
 When there is also a router
 On the web-browser type the IP address to access the web interface of the device. This is not the private IP assigned by the modem (in the above case, 192.168.1.2). See the manual of the router. In my case the router internal IP address is 10.0.0.1
 
-In the router a static internal IP address should be set for the Raspberry PI, for example something like 10.0.0.5. In this way the RPI3 will have always the same local IP address. If no router is present, the same should be done instead in the modem. Find the port forwarding option and for the machine with IP 10.0.0.5 open the public/private port 19899.
+In the router a static internal IP address should be set for the Raspberry PI, for example something like 10.0.0.5. In this way the RPI3 will have always the same local IP address. If no router is present, the same should be done instead in the modem. Fixing the local IP address comes handy in many situations, for example when ssh is used to connect to the RPI3 from another machine within the local network.
 
 ***
 
@@ -355,11 +355,11 @@ _PasswordAuthentication yes_\
 with:\
 _PasswordAuthentication no_
 
-Now to access remotely the RPI3 the public key and the password are both required, that means that the public key has to be present on the machine that is trying to access the RPI3.
+Now to access remotely the RPI3 the public/private keys and the password are both required, that means that the public key has to be present on the machine that is trying to access the RPI3.
 
 ***
 
-F-15) Little extra protection against possible intrusions
+F-15) Little extra protection against possible brute force attacks
 
 Download and install [fail2ban](https://fedoraproject.org/wiki/Fail2ban_with_FirewallD):
 
