@@ -515,6 +515,7 @@ _# vm.dirty_ratio = 20_\
 _# vm.dirty_background_ratio = 10_\
 _# vm.dirty_expire_centisecs = 3000_\
 _# vm.dirty_writeback_centisecs = 500_\
+_#vm.min_free_kbytes = 3798_\
 _#_
 
 _net.ipv4.tcp_tw_reuse = 1_\
@@ -532,7 +533,8 @@ _vm.vfs_cache_pressure = 200_\
 _vm.dirty_ratio = 5_\
 _vm.dirty_background_ratio = 2_\
 _vm.dirty_expire_centisecs = 100_\
-_vm.dirty_writeback_centisecs = 100_
+_vm.dirty_writeback_centisecs = 100_\
+_vm.min_free_kbytes = 8192_
 
 To activate the changes, type:\
 `sysctl -p`
