@@ -16,7 +16,7 @@ then add the following changes:\
 `echo 4096 > /sys/block/sda/device/queue/max_sectors_kb`\
 `echo 8 > /sys/block/sda/device/queue/nr_requests`\
 `echo 0 > /sys/block/sda/device/queue/read_ahead_kb`\
-(default values are: 240 for _max\_sectors\_kb_; 128 for _nr\_requests_ and 128 for _read\_ahead\_kb_) 
+(default values are: 120 for _max\_sectors\_kb_; 128 for _nr\_requests_ and 128 for _read\_ahead\_kb_) 
 
 and\
 `echo noop > /sys/block/sda/queue/scheduler`
