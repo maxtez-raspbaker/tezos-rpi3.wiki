@@ -166,37 +166,15 @@ or type this to list the ports that are open in the zone called public:
 
 `firewall-cmd --zone=public --list-ports`
 
-Opening ports for Tezos:\
-assuming that the default ports for the network, RPC and peers search (9732, 8732, 7732) respectively will be changed to 9733(tcp), 8733(tcp and udc), 7733(udc), to add a port to a specific zone permanently, type the following:
-
-`firewall-cmd --permanent --zone=public --add-port=9733/tcp`\
-`firewall-cmd --permanent --zone=public --add-port=8733/tcp`\
-`firewall-cmd --permanent --zone=public --add-port=8733/udp`\
-`firewall-cmd --permanent --zone=public --add-port=7733/udp`
-
-then restart the firewall service\
-`systemctl restart firewalld`
-
-Ports in the modem and router need also to be opened following a procedure that will be outlined later. 
-If another machine running a tezos node is connected to the same internet line, a new set of ports with different numbers should be opened on the new machine.
-
 If the ssh service is needed, it should be set with an unconventional port, for example 19899:
 
 `firewall-cmd --permanent --zone=public --add-port=19899/tcp`
 
-then copy the file _ssh.xml_ in the folder /etc/firewalld/services by typing:
-
-`cp /usr/lib/firewalld/services/ssh.xml  /etc/firewalld/services`
-
-change directory:
-
-`cd /etc/firewalld/services`
-
-open the file _ssh.xml_ with the editor and replace in <[]()port protocol="tcp" port="22"/[]()> the port number 22 with 19899, then restart the service:
+then restart the service:
 
 `systemctl restart firewalld`
 
-If the port needs to be removed, type:
+Few more changes are needed for the ssh service to use the new port. In case a port needs to be removed, type:
 
 `firewall-cmd --permanent --zone=public --remove-port=19899/tcp`
 
