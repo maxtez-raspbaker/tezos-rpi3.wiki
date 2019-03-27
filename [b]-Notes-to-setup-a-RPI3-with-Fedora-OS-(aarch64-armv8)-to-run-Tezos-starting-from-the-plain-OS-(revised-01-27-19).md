@@ -242,7 +242,7 @@ _local_IP_of_the_node_ is the IP address of the RPI3 running the node as defined
 local_IP_of_the_machine_connecting_to_the_node_ is the IP address of the computer that wants to connect to the RPI3 as defined by the router
 ***
 
-F-10) Basic general instructions to open ports on the modem and router
+F-10) Basic overview of the modem and router
 
 In my case I have a DSL model connected to a router that provides access to internet for all my devices, computers, smartphone, etc. The following instructions may change for different models of DSL modems and routers. Only the general procedure is outlined here.
 
@@ -252,7 +252,7 @@ Access the DSL modem (usually with a web browser typing 192.168.1.1 or something
 When there is also a router
 On the web-browser type the IP address to access the web interface of the device. This is not the private IP assigned by the modem (in the above case, 192.168.1.2). See the manual of the router. In my case the router internal IP address is 10.0.0.1
 
-In the router a static internal IP address should be set for the Raspberry PI, for example something like 10.0.0.5. In this way the RPI3 will have always the same local IP address. If no router is present, the same should be done instead in the modem. Fixing the local IP address comes handy in many situations, for example when ssh is used to connect to the RPI3 from another machine within the local network.
+In the router a static internal IP address should be set for the Raspberry PI, for example something like 10.0.0.5. In this way the RPI3 will always have the same local IP address. If no router is present, something similar should be done in the modem. Fixing the local IP address comes handy in many situations, for example when ssh is used to connect to the RPI3 from another machine within the local network.
 
 ***
 
