@@ -21,7 +21,7 @@ then add the following changes:\
 and\
 `echo noop > /sys/block/sda/queue/scheduler`
 
-Now the Tezos node can be started and the baker and endorser daemons can be launched after the node has been synced. 
+Now the Tezos node on the mainnet can be started and the baker and endorser daemons should be launched after the node has been synced. 
 Tezos will keep running very smoothly with no delay or performance loss. 
 
 With the exception of the scheduler change, the above modifications are non permanent, at the next reboot of the RPI3 the default values are restored automatically. 
