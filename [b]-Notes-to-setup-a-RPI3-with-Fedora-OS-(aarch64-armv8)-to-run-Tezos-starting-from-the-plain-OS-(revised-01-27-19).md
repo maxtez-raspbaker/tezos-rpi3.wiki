@@ -392,8 +392,8 @@ As a root (superuser) type:
 
 `usermod <user> -a -G wheel`
 
-where <[]()user[]()> is the name of the user that has access to the RPI3 (<[]()user[]()> is the name assigned during the initial Fedora installation). To activate the change, log out and log in again with the <[]()user[]()> name.
-
+where <[]()user[]()> is the name of the user that has access to the RPI3 (<[]()user[]()> is the name assigned during the initial Fedora installation). To activate the change, log out and log in again with the <[]()user[]()> name.      
+Note: the use of the sudo command is potentially dangerous because someone that acquires the <[]()user[]()> password has automatically complete access to the system.
 
 ***
 
