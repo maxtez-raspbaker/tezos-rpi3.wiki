@@ -1,4 +1,33 @@
 ***
+****03/27/2019****: A dramatic improvement of the RPI3 performance running Tezos can be achieved by tuning the external HDD I/O.
+Assuming that the changes outlined in the previous post ****01/04/2019**** (revised 01/27/19) have been already applied,
+the following steps should be added:
+
+In the next steps the external HDD is labelled _sda_ and is mounted on _/media/hd_, first unmount the HDD, as a root type:\
+`umount /media/hd`
+
+then type:\
+`echo 8192 > /sys/block/sda/device/max_sectors`\
+(default _max\_sectors_ is 240)\
+and mount back the external HDD:\
+`mount -o noatime /dev/sda1 /media/hd`
+
+then add the following changes:\
+`echo 4096 > /sys/block/sda/device/queue/max_sectors_kb`\
+`echo 8 > /sys/block/sda/device/queue/nr_requests`\
+`echo 0 > /sys/block/sda/device/queue/read_ahead_kb`\
+(default values are: 240 for _max\_sectors\_kb_; 128 for _nr\_requests_ and 128 for _read\_ahead\_kb_) 
+
+and\
+`echo noop > /sys/block/sda/queue/scheduler`
+
+Now the Tezos node can be started and the baker and endorser daemons can be launched after the node has been synced. 
+Tezos will keep running very smoothly with no delay or performance loss. 
+
+With the exception of the scheduler change, the above modifications are non permanent, at the next reboot of the RPI3 the default values are restored automatically. 
+The `udev` daemon can create permanent new rules for the USB device, more on this will follow at a latter time.
+
+***
 ****01/04/2019**** (revised 01/27/19): The current Tezos on the mainnet is quite demanding in terms of memory and disk I/O resources. Until the new release that hopefully will mitigate the problem, here are few hints to keep the RPI3 node synced while running the baking/endorsing daemons.
 
 * apply the kernel parameters listed on [page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-01-27-19)), point F-21)
@@ -23,12 +52,6 @@ _/dev/sda1 on /media/hd type ext4 (rw,noatime,block_validity,delalloc,nojournal.
 * sometimes clearing the cache memory, dentries and inodes helps to put the node on the right path\
 `sync ; echo 3 > /proc/sys/vm/drop_caches`
 
-Additional steps that may help reducing the disk I/O are the following (they still need further verification):
-
-* increase the read and write buffers of the storage unit. Assuming it is labelled _sda_ and the device is unmounted, type as a root:\
-`echo 2096 > /sys/block/sda/device/max_sectors`\
-or instead of 2096, try something bigger. This is a non permanent change, at the next reboot of the RPI3 the default value (240) will be restored automatically. 
-
 Note: at the present time, the zeronet network is out of reach, the RPI3 cannot sync with the zeronet blockchain that moves 3X faster than the mainnet (pending further news, it is not a dead end yet).
 
 ***
@@ -45,13 +68,13 @@ The solution seems to work well also for a different problem, the X11 windows (M
 ***
 ****11/04/2018****: As the blockchain keeps growing (~29GB currently), the use of an external SD card to store the data is not more economically viable. The following storage setup has been tested for about a couple of weeks:  
 - 3.5 hard disk, 500GB, Serial ATA III, data transfer 6Gb/s, 7200rpm, buffer 32 MB (~€35)
-- SATA/USB adapter with external power unit (external power needed only for 3.5 HD) (~€10)
+- SATA/USB adapter with external power unit (external power needed only for 3.5 HDD) (~€10)
 
 so far the system is extremely effective, the nodes are up to speed, no delays or any other trouble. 
 There is only one precaution to avoid compromising the stored data. When the node is stopped, type the command `sync` (twice) to make sure all the data in the cache/ram/buffer are transferred to the physical drive.
 
 ***
-****09/24/2018****: The problems to keep the RPI3 synced and fully functional on the mainnet network are solved by simply store the blockchain data on an external USB storage device, either an HD or a SD card with a USB card reader. The improvement of the Tezos performance on RPI3 is outstanding. It is still unclear whether it is because the blockchain date are stored on a different filesystem, or partition or entirely separate physical device (more tests are needed).
+****09/24/2018****: The problems to keep the RPI3 synced and fully functional on the mainnet network are solved by simply store the blockchain data on an external USB storage device, either an HDD or a SD card with a USB card reader. The improvement of the Tezos performance on RPI3 is outstanding. It is still unclear whether it is because the blockchain date are stored on a different filesystem, or partition or entirely separate physical device (more tests are needed).
 
 The setup of the external storage unit is fairly simple, see [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit)
 
