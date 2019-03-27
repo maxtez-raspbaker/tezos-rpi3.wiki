@@ -1,4 +1,5 @@
 ### NEWS
+- ****03/27/19**** RPI3 back on the baking track after some tuning of the HDD I/O. See the [[g] Updates page](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-Updates)
 - ****01/04/19**** In the [[g] Updates page](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-Updates) few hints to keep the RPI3 node in sync while running the baking/endorsing daemons (revised 01/27/19)
 - ****11/25/18**** Mainnet new protocol (003_PsddFKi3) will start from block 204762. 
 See Tezos official note [here](http://tezos.gitlab.io/mainnet/protocols/003_PsddFKi3.html#how-to-apply-the-patch),
@@ -7,7 +8,7 @@ and revised compilation instructions on
 - ****11/21/18**** Useful and detailed info by Bake'n'rolls and Fabrice Le Fessant (OCamlPRO) on how to forge an operation on the Tezos network. Links [here](https://medium.com/@bakenrolls/sending-multiple-transactions-in-one-batch-using-tezos-rpc-6cab3a21f254) and [here](http://www.ocamlpro.com/2018/11/21/an-introduction-to-tezos-rpcs-signing-operations/)
 - ****11/10/18**** TzDutch is kindly providing updated blockchain data for quick sync of the node. Link [here](https://www.tzdutch.com/quicksync/)
 - ****11/09/18**** Black screen during the booting process? some info in the Update page [g]
-- ****11/04/18**** Feedback on using an external HD for storage on page [g] Updates
+- ****11/04/18**** Feedback on using an external HDD for storage on page [g] Updates
 - ****09/24/18**** To keep the RPI3 fully functional on the mainnet, please store the blockchain data on an external storage unit (see page [g] Updates for some info and page [f] for the easy setup of the external storage device.
 - ****09/01/18**** Current status of the project on page [g] Updates
 - ****08/25/18**** new info: Add zswap to improve cache performance (page [b]). How to store the chain data on an external drive (page [f]). Use of the flag _--endorsement-delay x_ (pages [a], [s-2], [s-3]]
