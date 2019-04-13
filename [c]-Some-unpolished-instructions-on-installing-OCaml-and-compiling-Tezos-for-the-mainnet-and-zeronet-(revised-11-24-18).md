@@ -15,15 +15,15 @@ Install the necessary opam program, as a _root/superuser_ type:
 
 <!-- `wget https://raw.github.com/ocaml/opam/master/shell/opam_installer.sh -O - | sh -s /usr/local/bin`-->
 (aarch32/armv7)\
-`wget https://github.com/ocaml/opam/releases/download/2.0.2/opam-2.0.2-armhf-linux`\
+`wget https://github.com/ocaml/opam/releases/download/2.0.4/opam-2.0.4-armhf-linux`\
 then type\
-`cp opam-2.0.2-armhf-linux /usr/local/bin/opam`
+`cp opam-2.0.4-armhf-linux /usr/local/bin/opam`
 
 or\
 (aarch64/armv8)\
-`wget https://github.com/ocaml/opam/releases/download/2.0.2/opam-2.0.2-arm64-linux`\
+`wget https://github.com/ocaml/opam/releases/download/2.0.4/opam-2.0.4-arm64-linux`\
 then type\
-`cp opam-2.0.2-arm64-linux /usr/local/bin/opam`
+`cp opam-2.0.4-arm64-linux /usr/local/bin/opam`
 
 \
 and\
