@@ -8,7 +8,7 @@ Preliminary step: as a root/superuser install the following Fedora packages:\
 
 ***
 
-**Part I** Install or update OCaml (version 4.06.1) and Opam (version 2.0.2).\
+**Part I** Install or update OCaml (version 4.06.1) and Opam (version 2.0.4).\
 The following steps apply also if you have already installed Fedora 28 (aarch32/armv7) using the image file provided in this wiki pages (RPI3-TEZOS-050618.img).
 
 Install the necessary opam program, as a _root/superuser_ type:
