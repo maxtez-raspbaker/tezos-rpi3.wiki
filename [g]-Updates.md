@@ -20,7 +20,7 @@ These changes are still non permanent, they need to be set again after each rest
 
 Should we use an external SSD to store Tezos data in /.tezos-node? [ABSOLUTELY YES!](http://bit.do/eR3ou)
 
-Even though RPI3 has only USB2 ports, R/W on the SSD is x ~5-7 faster than on an average HDD.\
+Even though RPI3 has only USB2 ports, R/W on the SSD is x~5-7 faster than on an average HDD.\
 The disk tuning outlined above here still applies. Make sure also that the parameter "rotational" is set to 0 (for SSD):\
 `cat /sys/block/sda/queue/rotational`\
 in case the value is 1, it should be changed:\
