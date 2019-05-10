@@ -1,5 +1,5 @@
 ***
-****05/10/2019****: With the release of the new linux kernel 5.x.x, there are different scheduler options available. It matters because tuning the disk parameters improve the I/O performance (see previous 03/27/2019 update). 
+****05/10/2019****: With the release of the new linux kernel 5.x.x, there are different scheduler options available. It matters because tuning the disk parameters improves the I/O performance (see previous 03/27/2019 update). 
 To see the available scheduler:\
 `cat /sys/block/sda/queue/scheduler`\
 we choose "none":\
