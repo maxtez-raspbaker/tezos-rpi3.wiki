@@ -1,7 +1,7 @@
 
 ***
 
-This is a mandatory setup to run Tezos on the mainnet network with RPI3.
+This is a mandatory setup to run Tezos on the mainnet network with RPI3. **Use of a SSD is highly recommended (see 05/10/19 Updates)**
 
 ***
 
