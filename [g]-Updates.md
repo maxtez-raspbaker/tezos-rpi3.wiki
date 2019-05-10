@@ -14,7 +14,7 @@ the parameter "nr_request is now by default set to 1, no need to change it.
 Just decrease the default value of read_ahead_kb:\
 `echo 0 > /sys/block/sda/device/queue/read_ahead_kb`
 
-These changes are still non permanent, they need to be set again after each restart of the machine.
+These changes are still non permanent, they need to be set again after each restart of the RPI3.
 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
