@@ -8,7 +8,7 @@ Preliminary step: as a root/superuser install the following Fedora packages:\
 
 ***
 
-**Part I** Install or update OCaml (version 4.06.1) and Opam (version 2.0.4).\
+**Part I** Install or update OCaml (version 4.07.1) and Opam (version 2.0.4).\
 The following steps apply also if you have already installed Fedora 28 (aarch32/armv7) using the image file provided in this wiki pages (RPI3-TEZOS-050618.img).
 
 Install the necessary opam program, as a _root/superuser_ type:
@@ -33,30 +33,30 @@ then as a <[]()user[]()> move to the folder _/home/<[]()user[]()>_ and type:
 
 `opam init --bare`
 
-this will initialize Opam and prepare the installation of OCaml (the current version of OCaml needed by Tezos is 4.06.1).                                                                                                                                                             To have a look at the existing configuration the following 2 commands can be used:\
+this will initialize Opam and prepare the installation of OCaml (the current version of OCaml needed by Tezos is 4.07.1).                                                                                                                                                             To have a look at the existing configuration the following 2 commands can be used:\
 `opam show`\
 `opam config list`
 
 and to update the list of available OCaml packages type:\
 `opam update`
 
-then create a switch for tezos that will install OCaml 4.06.1:\
-`opam switch create tezos ocaml-base-compiler.4.06.1`
+then create a switch for tezos that will install OCaml 4.07.1:\
+`opam switch create tezos ocaml-base-compiler.4.07.1`
  
 The process may take a while.
 
-In case OCaml 4.06.1 is not the default installed version (find out with `opam switch list`), for example if tezos is not associated with the correct OCaml version, then as a <[]()user[]()> type:
+In case OCaml 4.07.1 is not the default installed version (find out with `opam switch list`), for example if tezos is not associated with the correct OCaml version, then as a <[]()user[]()> type:
 
 `opam switch remove "tezos"`
 
 and create a new one:
 
-`opam switch create tezos ocaml-base-compiler.4.06.1`
+`opam switch create tezos ocaml-base-compiler.4.07.1`
 
 and update the shell environment variables with: \
 `eval $(opam env)`
 
-To save some space remove any OCaml version that is not 4.06.1, for example:
+To save some space remove any OCaml version that is not 4.07.1, for example:
 
 `opam switch remove 4.04.2`
 
