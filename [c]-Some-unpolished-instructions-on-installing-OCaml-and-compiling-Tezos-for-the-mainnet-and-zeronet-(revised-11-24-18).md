@@ -3,7 +3,7 @@
 Here some bare bones info to install OCaml and Opam and compile Tezos for the mainnet or zeronet.
 
 Preliminary step: as a root/superuser install the following Fedora packages:\
-`dnf install libev-devel rsync mercurial darcs hidapi hidapi-devel bubblewrap gmp gmp-devel which`
+`dnf install libev-devel rsync mercurial darcs hidapi hidapi-devel bubblewrap gmp gmp-devel which perl-Pod-Html`
 
 
 ***
