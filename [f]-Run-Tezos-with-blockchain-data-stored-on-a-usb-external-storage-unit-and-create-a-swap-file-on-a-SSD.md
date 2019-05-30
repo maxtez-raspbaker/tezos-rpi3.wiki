@@ -60,3 +60,4 @@ then setup the swap and bring it up:
 finally add the following line in /etc/fstab to make the change permanent on boot:     
 _/media/hd/swapfile  swap                    swap    defaults        0 0_
 
+Using the command _free -m_ the _total swap should be 2048MB. With the addi
