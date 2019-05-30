@@ -7,7 +7,7 @@ This is a mandatory setup to run Tezos on the mainnet network with RPI3.
 
 ***
 
-The default locations of the blockchain data are _./.tezos-node/store_ and _./.tezos-node/context_. With RPI3 it may come handy to have the data stored in a different location, for example an external USB hard drive. Here is the info to make a smooth transition. Plug in the external drive and type `fdisk -l` to find out the location of the device. Assuming it is located in _/dev/sda_, the first step is to create a partition, as root/administrator, type:
+The default locations of the blockchain data are _./.tezos-node/store_ and _./.tezos-node/context_. With RPI3 Tezos performance increases dramatically when the data are stored in an external USB hard drive. Here is the info to make a smooth transition. Plug in the external drive and type `fdisk -l` to find out the location of the device. Assuming it is located in _/dev/sda_, the first step is to create a partition, as root/administrator, type:
 
 `fdisk /dev/sda` \
 then use option _n_ to create a new partition _/dev/sda1_. The new partition needs to be formatted (ext4 format, for better performance) with the command:
@@ -17,6 +17,10 @@ then use option _n_ to create a new partition _/dev/sda1_. The new partition nee
 Now it can be mounted, assuming the mounting point is _/media/hd_, the command is:
 
 `mount -o noatime /dev/sda1 /media/hd`
+
+Alternatively the disk can be automounted on boot by editing the following line to /etc/fstab:
+
+`/dev/sda1 /media/hd ext4 defaults,noatime 0 2`
 
 Since the storage unit has to be accessed by the <[]()user[]()>, privilege of the storage location needs to be changed from _root_ to <[]()user[]()>:
 
