@@ -79,13 +79,13 @@ _for the zeronet_\
 `/home/tzuser/tezos/tezos-baker-alpha run with local node /home/tzuser/.tezos-node`
 
 _for the mainnet_\
-`/home/tzuser/tezos/tezos-endorser-003-PsddFKi3 run`\
-`/home/tzuser/tezos/tezos-baker-003-PsddFKi3 run with local node /home/tzuser/.tezos-node`
+`/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi run`\
+`/home/tzuser/tezos/tezos-baker-004-Pt24m4xi run with local node /home/tzuser/.tezos-node`
 
 That's it. You have a functioning Tezos node. 
 After few mins you'll see on one screen the node will start syncing and on the other screen a script like this: "Current Head: BLxxx" and then the message "bootstrapped".
 
-If the endorsement program fails with _Error: wrong predecessor_, it helps to add the flag `--endorsement-delay 5` at the end of the tezos endorser command, e.g. `/home/tzuser/tezos/tezos-endorser-003-PsddFKi3 run --endorsement-delay 5`. The number can be further reduced (I think the default is 10 seconds)
+If the endorsement program fails with _Error: wrong predecessor_, it helps to add the flag `--endorsement-delay 5` at the end of the tezos endorser command, e.g. `/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi run --endorsement-delay 5`. The number can be further reduced (I think the default is 10 seconds)
 
 Note that in the image file RPI3-TEZOS-070218.img there is a crontab script that will automatically stop Tezos every 3 days and try to restart it using the script _tz-start.sh_ It is advised to disable crontab, just type `crontab -e` which will reveal two lines of instructions, simply add _#_ at the beginning of the two lines.
 
