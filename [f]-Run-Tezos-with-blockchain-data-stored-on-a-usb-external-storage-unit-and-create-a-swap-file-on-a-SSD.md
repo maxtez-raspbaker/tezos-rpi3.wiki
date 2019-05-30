@@ -60,4 +60,4 @@ then setup the swap and bring it up:
 finally add the following line in /etc/fstab to make the change permanent on boot:     
 _/media/hd/swapfile  swap                    swap    defaults        0 0_
 
-Using the command _free -m_ the _total swap should be 2048MB. With the additional 120MB of swap created by zram (see [page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-05-30-19))) the total swap space is 2168MB.
+Using the command _free -m_ one can see that the _total swap_ should be 2048MB. With the additional 120MB of swap created by zram (see [page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-05-30-19))) the total swap space is 2168MB.
