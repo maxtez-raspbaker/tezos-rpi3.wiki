@@ -101,38 +101,4 @@ If the endorsement program fails with _Error: wrong predecessor_, it helps to ad
 Final remark, every time the _tezos-signer_ program is launched with the unix socket, a socket file is created in the folder ./.tezos-signer. If the program is stopped, the socket file remains and it needs to be deleted before restarting the program.
 
 ***
-To use the unix socket with the image file described on page [a], the tezos-signer should be launched independently on another text shell with the following command:\
-`/home/tzuser/tezos/tezos-signer -d /home/tzuser/.tezos-signer launch local signer -s /home/tzuser/.tezos-signer/socket`
-
-In addition the file _tz-start.sh_ should be edited as follow.
-
-**zeronet**\
-the following lines should be replaced:
-
-_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-alpha run with local node /home/tzuser/.tezos-node"&_
-
-_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-alpha run"&_
-
-with these 2 lines:
-
-_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-alpha -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run with local node /home/tzuser/.tezos-node <baker_alias>"&_
-
-_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-alpha -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run <baker_alias>"&_
-
-where _<baker_alias>_ and _<pkh_baker>_ are the alias name of the baker account and the pkh of the baker account.
-
-**mainnet**\
-the following lines should be replaced:
-
-_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-004-Pt24m4xi run with local node /home/tzuser/.tezos-node"&_
-
-_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi run"&_
-
-with these 2 lines:
-
-_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-004-Pt24m4xi -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run with local node /home/tzuser/.tezos-node <baker_alias>"&_
-
-_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run <baker_alias>"&_
-
-where _<baker_alias>_ and _<pkh_baker>_ are the alias name of the baker account and the pkh of the baker account.
 
