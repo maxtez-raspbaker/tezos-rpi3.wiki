@@ -13,12 +13,7 @@ Looking for info or willing to share your experience about Tezos self-delegation
 ***
 **PLEASE NOTE** To successfully run Tezos on the mainnet network the blockchain data MUST be stored on an external USB memory device (e.g. SSD, HDD, SD card). See [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit) for info about the setup.
 ***
-To run a Tezos node with RPI3 two options are described in this wiki:
-* Download the image file of Fedora 28 tuned for Tezos and follow simple instructions to run Tezos (mainnet/zeronet) on page [a]\
-_please note: the image file contains Fedora aarch32/armv7. On the zeronet baking/endorsing is confirmed to work fine, on the mainnet endorsing is working, baking has been reported having some problems (see [issue #271 on gitlab](https://gitlab.com/tezos/tezos/issues/271)), I cannot confirm the baking problem on the mainnet._
- 
-**or**
-
+To run a Tezos node with RPI3:
 * Install Fedora OS (aarch64/armv8) (notes on page [b] follow closely the installation of my Tezos nodes) and use the instructions on page [c] to compile and install Opam, OCaml and Tezos (mainnet/zeronet).\
 _baking/endorsing confirmed to work on the mainnet and zeronet_
 
@@ -31,7 +26,7 @@ For info/requests/questions: maxtez.raspbaker@gmail.com
 
 #### tezos-RPI3 notes (the list of pages is available clicking the button "*Pages*" on the upper right side)
 
-* [[a] Instructions to install Fedora OS(aarch32/armv7) tuned for Tezos from an image file and run the Tezos programs (zeronet or mainnet) revised 08-08-18](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora-OS(aarch32-armv7)-tuned-for-Tezos-from-an-image-file-and-run-the-Tezos-programs-(zeronet-or-mainnet)-revised-08-08-18)
+* [[a] Instructions to install Fedora OS(aarch32/armv7) tuned for Tezos from an image file and run the Tezos programs (zeronet or mainnet) revised 08-08-18](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-To-do:-create-an-image-of-Fedora---Tezos,-ready-to-go,-burn-and-bake
 * [[b] Notes to setup a RPI3 with Fedora OS (aarch64 armv8) to run Tezos starting from the plain OS (revised 01-27-19)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-01-27-19))
 * [[c] Some unpolished instructions on installing OCaml and compiling Tezos for the mainnet and zeronet (revised 11-24-18)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-mainnet-and-zeronet-(revised-11-24-18))
 * [[d] How to move data in out the node with ssh disabled using an external drive (SSD, HDD or USB flash drive)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bd%5D-How-to-move-data-in-out-the-node-with-ssh-disabled-using-an-external-drive-(SSD,-HDD-or-USB-flash-drive))
