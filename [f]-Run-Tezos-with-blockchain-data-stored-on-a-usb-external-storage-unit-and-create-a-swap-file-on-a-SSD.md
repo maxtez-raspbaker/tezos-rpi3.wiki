@@ -27,6 +27,7 @@ Since the storage unit has to be accessed by the <[]()user[]()>, privilege of th
 `chown <user> /media/hd`\
 `chgrp <user> /media/hd`
 
+Make sure the external drive is tuned for best performance as describe in the [UPDATES page]()
 The existing blockchain data in the default location should be copied in the new external unit:\
 `cp -a /home/<user>/.tezos-node /media/hd`
 
@@ -38,3 +39,6 @@ _{_\
 _"data-dir": "/media/hd/.tezos-node",_\
 _......_
 
+***
+
+With an external SSD
