@@ -434,7 +434,7 @@ _Mem:&nbsp;&nbsp;&nbsp;&nbsp;960&nbsp;&nbsp;&nbsp;&nbsp;372&nbsp;&nbsp;&nbsp;&nb
 _Swap:&nbsp;&nbsp;&nbsp;&nbsp;121&nbsp;&nbsp;&nbsp;&nbsp;23&nbsp;&nbsp;&nbsp;&nbsp;98_
 
 The original swap memory (~500MB) was removed, now the total swap define by zram is _total: 121M_. 
-To monitor the zram usage while a program is running, as a root/administrator type `cat /proc/swaps`.\
+To monitor the zram usage while a program is running, as a root/administrator type `cat /proc/swaps`.
 
 NOTE: Running Tezos takes on average ~90M of swap space. However compiling Tezos requires a larger amount of swap memory.
 The physical swap on the sd card should be temporarily re-enabled. A better permanent solution is to create a swap file on an external SSD (see [page [g]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD)).
