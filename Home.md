@@ -11,7 +11,7 @@ Looking for info or willing to share your experience about Tezos self-delegation
 &nbsp;&nbsp;&nbsp;A BIG thanks to the _Tezos core development team_ for supporting ARM-based tiny machines
 
 ***
-**PLEASE NOTE** To successfully run Tezos on the mainnet network the blockchain data MUST be stored on an external USB memory device (e.g. SSD, HDD, SD card). See [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit) for info about the setup.
+**PLEASE NOTE** To successfully run Tezos on the mainnet network the blockchain data MUST be stored on an external USB memory device (e.g. SSD, HDD, SD card). See [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD) and [page [g] UPDATES](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Bg%5D-UPDATES) for info about the setup.
 ***
 To run a Tezos node with RPI3:
 * Install Fedora OS (aarch64/armv8) (notes on page [b] follow closely the installation of my Tezos nodes) and use the instructions on page [c] to compile and install Opam, OCaml and Tezos (mainnet/zeronet).\
@@ -31,7 +31,7 @@ For info/requests/questions: maxtez.raspbaker@gmail.com
 * [[c] Some unpolished instructions on installing OCaml and compiling Tezos for the mainnet and zeronet (revised 11-24-18)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-mainnet-and-zeronet-(revised-11-24-18))
 * [[d] How to move data in out the node with ssh disabled using an external drive (SSD, HDD or USB flash drive)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bd%5D-How-to-move-data-in-out-the-node-with-ssh-disabled-using-an-external-drive-(SSD,-HDD-or-USB-flash-drive))
 * [[e] How to clone the SD card and shrink the image](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Be%5D-How-to-clone-the-SD-card-and-shrink-the-image)
-* [[f] Run Tezos with blockchain data stored on a usb external storage unit](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit)
+* [[f] Run Tezos with blockchain data stored on a usb external storage unit and create a swap file on a SSD](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD)
 * [[g] UPDATES](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Bg%5D-UPDATES)
 * [[h] Archived NEWS](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bh%5D-Archived-NEWS)
 * [[s-1] Simple instructions to bake and keep (most of) your tezzies offline](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline)
