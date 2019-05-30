@@ -108,7 +108,6 @@ then
 in case there are some errors related to failed dependencies, then the command `make build-deps` cannot be avoided and it has to be invoked before `make`.
 
 ***
-To start the Tezos node and the various Tezos programs, see wiki [page [a] (section: Running Tezos programs)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-Instructions-to-install-Fedora-OS(aarch32-armv7)-tuned-for-Tezos-from-an-image-file-and-run-the-Tezos-programs-(zeronet-or-mainnet)-revised-08-08-18)
 
 
 
