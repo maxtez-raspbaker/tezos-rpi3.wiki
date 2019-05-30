@@ -27,7 +27,7 @@ The tezos-baker-xxx and tezos-endorser-xxx commands are the following:\
 `sudo ./tezos-endorser-xxx -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=tz1-----pkh----- run tzuser1`\
 and\
 `sudo ./tezos-baker-xxx -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=tz1-----pkh----- run with local node /home/tzuser/.tezos-node tzuser1`\
-The programs assumes different names with the zeronet or mainnet network. For the zeronet: tezos-baker-alpha and tezos-endorser-alpha, for the mainnet: tezos-baker-003-PsddFKi3 and tezos-endorser-003-PsddFKi3.
+The programs assumes different names with the zeronet or mainnet network. For the zeronet: tezos-baker-alpha and tezos-endorser-alpha, for the mainnet: tezos-baker-004-Pt24m4xi and tezos-endorser-004-Pt24m4xi.
 
 If the endorsement program fails with _Error: wrong predecessor_, it helps to add the flag `--endorsement-delay 5` at the end of the tezos endorser command, e.g. `sudo ./tezos-endorser-xxx -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=tz1-----pkh----- run tzuser1 --endorsement-delay 5`. The number can be further reduced (I think the default is 10 seconds)
 
@@ -72,15 +72,15 @@ where _<baker_alias>_ and _<pkh_baker>_ are the alias name of the baker account 
 **mainnet**\
 the following lines should be replaced:
 
-_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-003-PsddFKi3 run with local node /home/tzuser/.tezos-node"&_
+_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-004-Pt24m4xi run with local node /home/tzuser/.tezos-node"&_
 
-_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-003-PsddFKi3 run"&_
+_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi run"&_
 
 with these 2 lines:
 
-_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "sudo /home/tzuser/tezos/tezos-baker-003-PsddFKi3 -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run with local node /home/tzuser/.tezos-node <baker_alias>"&_
+_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "sudo /home/tzuser/tezos/tezos-baker-004-Pt24m4xi -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run with local node /home/tzuser/.tezos-node <baker_alias>"&_
 
-_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "sudo /home/tzuser/tezos/tezos-endorser-003-PsddFKi3 -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run <baker_alias>"&_
+_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "sudo /home/tzuser/tezos/tezos-endorser-004-Pt24m4xi -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run <baker_alias>"&_
 
 where _<baker_alias>_ and _<pkh_baker>_ are the alias name of the baker account and the pkh of the baker account.
 
@@ -89,8 +89,8 @@ _tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-endorser-alpha_\
 _tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-baker-alpha_
 
 with these:\
-_tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-endorser-003-PsddFKi3_\
-_tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-baker-003-PsddFKi3_
+_tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi_\
+_tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-baker-004-Pt24m4xi_
 
 ***
 PART II: encrypt the folder ./.tezos-signer when the machine power is off or when the node is not running
