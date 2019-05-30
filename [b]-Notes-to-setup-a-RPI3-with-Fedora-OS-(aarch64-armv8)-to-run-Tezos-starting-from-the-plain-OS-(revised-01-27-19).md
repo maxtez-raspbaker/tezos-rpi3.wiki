@@ -400,7 +400,7 @@ Note: the use of the sudo command is potentially dangerous because someone that 
 F-18) Enable zram
 
 zram is a very useful application that essentially compresses into the physical ram data that would be stored in the swap memory. It is extremely efficient and fast compared to swap memory.
-To enable the service and create a small footprint zram swap with size 121M, as root/superuser, edit the file _zram.service_ located in /usr/lib/systemd/system and make sure the following lines are included:
+To enable the service and create a small footprint zram swap with size 120MB, as root/superuser, edit the file _zram.service_ located in /usr/lib/systemd/system and make sure the following lines are included:
 
    _[Unit]_\
    _Description=Service enabling compressing RAM with zRam_\
@@ -431,9 +431,9 @@ To see the change type:\
 the output is something like this:\
 _&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;total&nbsp;&nbsp;&nbsp;&nbsp;used&nbsp;&nbsp;&nbsp;&nbsp;free&nbsp;&nbsp;&nbsp;&nbsp;shared&nbsp;&nbsp;&nbsp;&nbsp;buff/cache&nbsp;&nbsp;&nbsp;&nbsp;available_\
 _Mem:&nbsp;&nbsp;&nbsp;&nbsp;960&nbsp;&nbsp;&nbsp;&nbsp;372&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;12&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;574&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;572_\
-_Swap:&nbsp;&nbsp;&nbsp;&nbsp;121&nbsp;&nbsp;&nbsp;&nbsp;23&nbsp;&nbsp;&nbsp;&nbsp;98_
+_Swap:&nbsp;&nbsp;&nbsp;&nbsp;120&nbsp;&nbsp;&nbsp;&nbsp;23&nbsp;&nbsp;&nbsp;&nbsp;97_
 
-The original swap memory (~500MB) was removed, now the total swap define by zram is _total: 121M_. 
+The original swap memory (~500MB) was removed, now the total swap define by zram is _total: 120M_. 
 To monitor the zram usage while a program is running, as a root/administrator type `cat /proc/swaps`.
 
 NOTE: Running Tezos takes on average ~90M of swap space. However compiling Tezos requires a larger amount of swap memory.
