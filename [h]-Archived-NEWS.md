@@ -11,14 +11,14 @@ and revised compilation instructions on
 - ****11/04/18**** Feedback on using an external HDD for storage on page [g] Updates
 - ****09/24/18**** To keep the RPI3 fully functional on the mainnet, please store the blockchain data on an external storage unit (see page [g] Updates for some info and page [f] for the easy setup of the external storage device.
 - ****09/01/18**** Current status of the project on page [g] Updates
-- ****08/25/18**** new info: Add zswap to improve cache performance (page [b]). How to store the chain data on an external drive (page [f]). Use of the flag _--endorsement-delay x_ (pages [a], [s-2], [s-3]]
+- ****08/25/18**** new info: Add zswap to improve cache performance (page [b]). How to store the chain data on an external drive (page [f]). Use of the flag _--endorsement-delay x_ (pages [s-2], [s-3]]
 - ****08/09/18**** On page [b] completely revised notes to build a Tezos node with Fedora 28 (aarch64/armv7)
 - ****08/08/18**** A little digression, new page [tz] on Probability, baked blocks and frozen deposit 
-- ****08/08/18**** New page [e] How to clone the SD card and shrink the image. Also revised pages [a] and [c]
+- ****08/08/18**** New page [e] How to clone the SD card and shrink the image. Also revised page [c]
 - ****07/24/18**** New page [s-3] describing few steps to increase security of a baker account
 - ****07/23/18**** New page [s-2] on using the tezos-signer program with a tcp port or a unix socket
 - ****07/20/18**** New page [s-1] simple instructions to bake while keeping (most of) your xtz safe
-- ****07/19/18**** An image file of Fedora 28 tuned to run Tezos (mainnet/zeronet) is available on page [a] (not yet compatible with RPI3 B+)
+- ****07/19/18**** **old page REMOVED** An image file of Fedora 28 tuned to run Tezos (mainnet/zeronet) is available on page [a] (not yet compatible with RPI3 B+)
 
 <!---
 - ****07/02/18**** This wiki is under renovation, a new image file of Fedora 28 tuned to run Tezos (mainnet/zeronet) will be soon available
