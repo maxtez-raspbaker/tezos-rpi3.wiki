@@ -45,52 +45,7 @@ _tzuser ALL=(root) /bin/rpm_
 
 in this way "sudo" can be used only to run tezos-signer, tezos-endorser-xxx, tezos-baker-xxx, and few other commands, nothing else. Please replace "tzuser" with the name of the <[]()user[]()> running the tezos node and tezos-endorser-xxx, 
 tezos-baker-xxx with the correct names for the zeronet or mainnet network.
-To kill the processes tezos-signer, tezos-endorser-xxx and tezos-baker-xxx the command `sudo kill -9 pid` show be used (pid is the identification number of the process). 
-
-***
-To use the root protected _secret\_keys_ file and the unix socket with the image file described on page [a], 
-the tezos-signer should be launched independently on another text shell with the following command:\
-`sudo /home/tzuser/tezos/tezos-signer -d /home/tzuser/.tezos-signer launch local signer -s /home/tzuser/.tezos-signer/socket`
-
-In addition the file _tz-start.sh_ should be edited as follow.
-
-**zeronet**\
-the following lines should be replaced:
-
-_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-alpha run with local node /home/tzuser/.tezos-node"&_
-
-_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-alpha run"&_
-
-with these 2 lines:
-
-_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "sudo /home/tzuser/tezos/tezos-baker-alpha -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run with local node /home/tzuser/.tezos-node <baker_alias>"&_
-
-_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "sudo /home/tzuser/tezos/tezos-endorser-alpha -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run <baker_alias>"&_
-
-where _<baker_alias>_ and _<pkh_baker>_ are the alias name of the baker account and the pkh of the baker account.
-
-**mainnet**\
-the following lines should be replaced:
-
-_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-004-Pt24m4xi run with local node /home/tzuser/.tezos-node"&_
-
-_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi run"&_
-
-with these 2 lines:
-
-_DISPLAY=$D xterm -geometry 120x40+100+200 -hold -e bash -c "sudo /home/tzuser/tezos/tezos-baker-004-Pt24m4xi -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run with local node /home/tzuser/.tezos-node <baker_alias>"&_
-
-_DISPLAY=$D xterm -geometry 120x40+150+300 -hold -e bash -c "sudo /home/tzuser/tezos/tezos-endorser-004-Pt24m4xi -d /home/tzuser/.tezos-client -R unix:/home/tzuser/.tezos-signer/socket?pkh=<pkh_baker> run <baker_alias>"&_
-
-where _<baker_alias>_ and _<pkh_baker>_ are the alias name of the baker account and the pkh of the baker account.
-
-For the MAINNET the file _sudoers_ should be also modified. As a root/administrator type `visudo` and replace the following lines:\
-_tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-endorser-alpha_\
-_tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-baker-alpha_
-
-with these:\
-_tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi_\
-_tzuser ALL=(root) NOPASSWD:/home/tzuser/tezos/tezos-baker-004-Pt24m4xi_
+To kill the processes tezos-signer, tezos-endorser-xxx and tezos-baker-xxx the command `sudo kill -2 pid` show be used (pid is the identification number of the process). 
 
 ***
 PART II: encrypt the folder ./.tezos-signer when the machine power is off or when the node is not running
