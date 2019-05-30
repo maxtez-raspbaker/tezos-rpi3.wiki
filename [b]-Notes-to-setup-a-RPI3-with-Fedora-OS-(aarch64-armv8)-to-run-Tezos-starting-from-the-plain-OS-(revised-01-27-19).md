@@ -399,11 +399,22 @@ Note: the use of the sudo command is potentially dangerous because someone that 
 
 F-18) Enable zram
 
-zram is a very useful application that essentially double the ram of the RPI3 by compressing data stored in the physical ram when the amount of data exceeds the limit of the RPI3 (1GB). It is extremely efficient and fast compared to swap memory.
-To enable the service, as root/superuser, edit the file _zram.service_ located in /usr/lib/systemd/system and add the following lines:
+zram is a very useful application that essentially compresses into the physical ram data that would be stored in the swap memory. It is extremely efficient and fast compared to swap memory.
+To enable the service, as root/superuser, edit the file _zram.service_ located in /usr/lib/systemd/system and make sure
+the following lines are included:
 
-   _[Install]_\
-   _WantedBy=multi-user.target_
+   _[Unit]_\
+   _Description=Service enabling compressing RAM with zRam_\
+   _ConditionKernelCommandLine=!inst.zram=off_\
+   _ConditionKernelCommandLine=!inst.zram=0_
+
+   _[Service]_\
+   _Type=oneshot_\
+   _ExecStartPre=/usr/bin/bash -c "modprobe zram"_\
+   _ExecStartPre=/usr/bin/bash -c "echo 126005248 > /sys/block/zram0/disksize"_\
+   _ExecStart=/usr/libexec/anaconda/zramswapon_\
+   _ExecStop=/usr/libexec/anaconda/zramswapoff_\
+   _RemainAfterExit=yes_
 
 To enable and start the service:\
 `systemctl enable zram`\
