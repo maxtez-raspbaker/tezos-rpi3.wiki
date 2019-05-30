@@ -1,5 +1,5 @@
 
-***Archived NEWS
+### Archived NEWS
 
 - ****11/25/18**** Mainnet new protocol (003_PsddFKi3) will start from block 204762. 
 See Tezos official note [here](http://tezos.gitlab.io/mainnet/protocols/003_PsddFKi3.html#how-to-apply-the-patch),
