@@ -32,7 +32,7 @@ For info/requests/questions: maxtez.raspbaker@gmail.com
 * [[d] How to move data in out the node with ssh disabled using an external drive (SSD, HDD or USB flash drive)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bd%5D-How-to-move-data-in-out-the-node-with-ssh-disabled-using-an-external-drive-(SSD,-HDD-or-USB-flash-drive))
 * [[e] How to clone the SD card and shrink the image](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Be%5D-How-to-clone-the-SD-card-and-shrink-the-image)
 * [[f] Run Tezos with blockchain data stored on a usb external storage unit](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit)
-* [[g] Updates](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Bg%5D-Updates)
+* [[g] UPDATES](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Bg%5D-UPDATES)
 * [[s-1] Simple instructions to bake and keep (most of) your tezzies offline](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline)
 * [[s-2] Learn how to use the tezos signer program with a tcp port or a unix socket](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket)
 * [[s-3] Few steps to increase security of the baker account without a ledger nano](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano)
