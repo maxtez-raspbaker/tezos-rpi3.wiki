@@ -27,7 +27,8 @@ Since the storage unit has to be accessed by the <[]()user[]()>, privilege of th
 `chown <user> /media/hd`\
 `chgrp <user> /media/hd`
 
-Make sure the external drive is tuned for best performance as describe in the [UPDATES page]()
+Make sure the external drive is tuned for best performance as describe in the [UPDATES page](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-UPDATES), it makes a huge difference!
+    
 The existing blockchain data in the default location should be copied in the new external unit:\
 `cp -a /home/<user>/.tezos-node /media/hd`
 
@@ -41,4 +42,21 @@ _......_
 
 ***
 
-With an external SSD
+With an external SSD it is much better (faster) to have the swap space on the external drive. Even though it is barely used while running Tezos, compilation of Tezos can be painful on RPI3, having the swap memory allocated on the SDD mitigates the hassle. Side note, during the recent protocol upgrade (004-Pt24m4xi), large portion of the swap on the SSD was used during the transition, but the node on the RPI3 stayed synced all the time. 
+
+The SSD must be mounted on boot (see the instruction above here), in addition the original swap on the sd card should be removed. In /etc/fstab comment the line that looks like this (to comment the line add \#):     
+_# UUID=a3249530-b6dc-41a4-b213-f85856a7ccb0 swap                    swap    defaults        0 0_
+
+To add 2GB of swap assuming that the ssd is mounted on /media/hd, as root type:    
+`dd if=/dev/zero of=/media/hd/swapfile bs=1024 count=2097152`
+
+change the permission:       
+`chmod 600 /media/hd/swapfile`
+
+then setup the swap and bring it up:        
+`mkswap /media/hd/swapfile`   
+`swapon /media/hd/swapfile`  
+
+finally add the following line in /etc/fstab to make the change permanent on boot:     
+_/media/hd/swapfile  swap                    swap    defaults        0 0_
+
