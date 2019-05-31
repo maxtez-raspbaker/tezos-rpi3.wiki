@@ -581,8 +581,8 @@ _&nbsp;&nbsp;&nbsp;"expected-connections": 20,_\
 _&nbsp;&nbsp;&nbsp;"max-incoming-connections": 0,_\
 _&nbsp;&nbsp;&nbsp;"backlog": 0,_\
 _&nbsp;&nbsp;&nbsp;"read-buffer-size":4096,_\
-_&nbsp;&nbsp;&nbsp;"read-queue-size":128,_\
-_&nbsp;&nbsp;&nbsp;"write-queue-size":128,_\
+_&nbsp;&nbsp;&nbsp;"read-queue-size":256,_\
+_&nbsp;&nbsp;&nbsp;"write-queue-size":256,_\
 _&nbsp;&nbsp;&nbsp;"swap-linger":60,_\
 _&nbsp;&nbsp;&nbsp;"known_points_history_size":200,_\
 _&nbsp;&nbsp;&nbsp;"known_peer_ids_history_size":200,_\
