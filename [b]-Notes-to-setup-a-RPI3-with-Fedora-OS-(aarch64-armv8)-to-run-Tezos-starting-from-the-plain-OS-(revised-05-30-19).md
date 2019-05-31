@@ -497,7 +497,7 @@ _<[]()user[]()>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hard&nbsp;&nbsp;&
 
 where as usual _<[]()user[]()>_ is the name of the user of the account. To find out the max number of allowed open files:\
 `ulimit -Hn`\
-`ulimit -Hs`
+`ulimit -Sn`
 
 
 or for a general overview\
