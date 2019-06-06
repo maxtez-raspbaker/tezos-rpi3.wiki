@@ -5,7 +5,7 @@ More info on [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf
 See also [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD) for replacing the external HDD with a SSD
 
 ***
-****03/27/2019****: Essential requirements to improve the RPI3 performance running Tezos on
+****03/27/2019****: **Essential** requirements to improve the RPI3 performance running Tezos on
 [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD)
 
 ***
