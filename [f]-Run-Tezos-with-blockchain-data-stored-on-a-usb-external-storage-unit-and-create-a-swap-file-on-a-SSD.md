@@ -97,14 +97,16 @@ These changes are still non permanent, they need to be set again after each rest
 Should we use an external SSD to store Tezos data in /.tezos-node? [ABSOLUTELY YES!](http://bit.do/eR3ou)
 
 Even though RPI3 has only USB2 ports, R/W on the SSD is x~5-7 faster than on an average HDD.\
-The disk tuning outlined above here still applies. Make sure also that the parameter "rotational" is set to 0 (for SSD):\
+The disk tuning outlined above here still applies.
+
+Make sure also that the parameter "rotational" is set to 0 (for SSD):\
 `cat /sys/block/sda/queue/rotational`\
 in case the value is 1, it should be changed:\
 `echo 0 > /sys/block/sda/queue/rotational`
 
 ***
 
-To make permanent changes to the external disk parameters, in _/lib/udev/rules.d_ create a file _60-sda-scheduler.rules_
+To make permanent changes to the external disk parameters, in _/lib/udev/rules.d_ create a file with name _60-sda-scheduler.rules_
 and add the following line (for an SSD external device):
 
 `ACTION=="add|change", KERNEL=="sda", RUN+="/bin/sh -c 'echo 16384 > /sys/block/sda/device/max_sectors'", ATTR{queue/rotational}="0", ATTR{queue/scheduler}="none", ATTR{queue/read_ahead_kb}="0", RUN+="/bin/sh -c 'echo 8192 > /sys/block/sda/queue/max_sectors_kb'"`
