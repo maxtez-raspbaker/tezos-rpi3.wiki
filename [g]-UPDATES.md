@@ -1,31 +1,10 @@
 ***
-****05/10/2019****: With the release of the new linux kernel 5.x.x, there are different scheduler options available. It matters because tuning the disk parameters improves the I/O performance (see previous 03/27/2019 update). 
-To see the available scheduler:\
-`cat /sys/block/sda/queue/scheduler`\
-we choose "none":\
-`echo none > /sys/block/sda/queue/scheduler`
-
-then increase the max size of the logical sectors:\
-`echo 16384 > /sys/block/sda/device/max_sectors`\
-and the actual size:\
-`echo 8192 > /sys/block/sda/device/queue/max_sectors_kb`
-
-the parameter "nr_request is now by default set to 1, no need to change it.
-Just decrease the default value of read_ahead_kb:\
-`echo 0 > /sys/block/sda/device/queue/read_ahead_kb`
-
-These changes are still non permanent, they need to be set again after each restart of the RPI3.
+****05/10/2019****: Changes in the scheduler with the release of the new linux kernel 5.x.x.
+More info on [page f](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD)
 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Should we use an external SSD to store Tezos data in /.tezos-node? [ABSOLUTELY YES!](http://bit.do/eR3ou)
-
-Even though RPI3 has only USB2 ports, R/W on the SSD is x~5-7 faster than on an average HDD.\
-The disk tuning outlined above here still applies. Make sure also that the parameter "rotational" is set to 0 (for SSD):\
-`cat /sys/block/sda/queue/rotational`\
-in case the value is 1, it should be changed:\
-`echo 0 > /sys/block/sda/queue/rotational`
-
+See also [page f](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD) for replacing the external HDD with a SSD
 
 ***
 ****03/27/2019****: A dramatic improvement of the RPI3 performance running Tezos can be achieved by tuning the external HDD I/O.
