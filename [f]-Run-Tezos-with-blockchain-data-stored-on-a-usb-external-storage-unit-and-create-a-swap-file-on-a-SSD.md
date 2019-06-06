@@ -27,7 +27,7 @@ Since the storage unit has to be accessed by the <[]()user[]()>, privilege of th
 `chown <user> /media/hd`\
 `chgrp <user> /media/hd`
 
-Make sure the external drive is tuned for best performance as describe in the [UPDATES page](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-UPDATES), it makes a huge difference!
+Make sure the external drive is tuned for best performance as describe below here in the next section, it makes a huge difference!
     
 The existing blockchain data in the default location should be copied in the new external unit:\
 `cp -a /home/<user>/.tezos-node /media/hd`
@@ -39,6 +39,63 @@ It is easier to keep the _config.json_ file in the original location _./tezos-no
 _{_\
 _"data-dir": "/media/hd/.tezos-node",_\
 _......_
+
+***
+
+A dramatic improvement of the RPI3 performance running Tezos can be achieved by tuning the external HDD I/O.
+Assuming that the changes outlined in the UPDATES post ****01/04/2019**** (revised 01/27/19) have been already applied,
+the following steps should be added:
+
+In the next steps the external HDD is labelled _sda_ and is mounted on _/media/hd_, first unmount the HDD, as a root type:\
+`umount /media/hd`
+
+then type:\
+`echo 8192 > /sys/block/sda/device/max_sectors`\
+(default _max\_sectors_ is 240)\
+and mount back the external HDD:\
+`mount -o noatime /dev/sda1 /media/hd`
+
+then add the following changes:\
+`echo 4096 > /sys/block/sda/device/queue/max_sectors_kb`\
+`echo 8 > /sys/block/sda/device/queue/nr_requests`\
+`echo 0 > /sys/block/sda/device/queue/read_ahead_kb`\
+(default values are: 120 for _max\_sectors\_kb_; 128 for _nr\_requests_ and 128 for _read\_ahead\_kb_) 
+
+and\
+`echo noop > /sys/block/sda/queue/scheduler`
+
+Now the Tezos node on the mainnet can be started and the baker and endorser daemons should be launched after the node has been synced. 
+Tezos will keep running very smoothly with no delay or performance loss. 
+
+With the exception of the scheduler change, the above modifications are non permanent, at the next reboot of the RPI3 the default values are restored automatically. 
+The `udev` daemon can create permanent new rules for the USB device, more on this will follow at a latter time.
+
+NOTE (PDATES : With the release of the new linux kernel 5.x.x, there are different scheduler options available. It matters because tuning the disk parameters improves the I/O performance (see previous 03/27/2019 update). 
+To see the available scheduler:\
+`cat /sys/block/sda/queue/scheduler`\
+we choose "none":\
+`echo none > /sys/block/sda/queue/scheduler`
+
+then increase the max size of the logical sectors:\
+`echo 16384 > /sys/block/sda/device/max_sectors`\
+and the actual size:\
+`echo 8192 > /sys/block/sda/device/queue/max_sectors_kb`
+
+the parameter "nr_request is now by default set to 1, no need to change it.
+Just decrease the default value of read_ahead_kb:\
+`echo 0 > /sys/block/sda/device/queue/read_ahead_kb`
+
+These changes are still non permanent, they need to be set again after each restart of the RPI3.
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Should we use an external SSD to store Tezos data in /.tezos-node? [ABSOLUTELY YES!](http://bit.do/eR3ou)
+
+Even though RPI3 has only USB2 ports, R/W on the SSD is x~5-7 faster than on an average HDD.\
+The disk tuning outlined above here still applies. Make sure also that the parameter "rotational" is set to 0 (for SSD):\
+`cat /sys/block/sda/queue/rotational`\
+in case the value is 1, it should be changed:\
+`echo 0 > /sys/block/sda/queue/rotational`
 
 ***
 
