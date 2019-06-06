@@ -112,7 +112,7 @@ and add the following line (for an SSD external device):
 _ACTION=="add|change", KERNEL=="sda", RUN+="/bin/sh -c 'echo 16384 > /sys/block/sda/device/max_sectors'", ATTR{queue/rotational}="0", ATTR{queue/scheduler}="none", ATTR{queue/read_ahead_kb}="0", RUN+="/bin/sh -c 'echo 8192 > /sys/block/sda/queue/max_sectors_kb'"_
 
 With an external HDD, replace _0_ with _1_ in _ATTR{queue/rotational}_ above here.\
-Use this command to make sure the changes are acceptable:\
+Use the following command to make sure the changes are acceptable:\
 `udevadm info --name=/dev/sda --attribute-walk`
 
 To activate the change either reboot the machine or type:\
