@@ -3,7 +3,7 @@
 
 This is a mandatory setup to run Tezos on the mainnet network with RPI3.
 
-**Use of a SSD is highly recommended (see 05/10/19 UPDATES)**
+**Use of a SSD is highly recommended (see section 05/10/19 below here)**
 
 ***
 
@@ -42,6 +42,7 @@ _......_
 
 ***
 
+**03/27/2019**\
 A dramatic improvement of the RPI3 performance running Tezos can be achieved by tuning the external HDD I/O.
 Assuming that the changes outlined in the [UPDATES post ****01/04/2019**** (revised 01/27/19)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-UPDATES) have been already applied,
 the following steps should be added:
@@ -72,7 +73,9 @@ The `udev` daemon can create permanent new rules for the USB device, more on thi
 
 ***
 
-NOTE (UPDATES 05/10/2019): With the release of the new linux kernel 5.x.x, there are different scheduler options available (to find which kernel is loaded, as root type `uname -r`). It matters because tuning the disk parameters improves the I/O performance (see previous 03/27/2019 UPDATES). 
+**05/10/2019**\
+With the release of the new linux kernel 5.x.x, there are different scheduler options available (to find which kernel is loaded, as root type `uname -r`).
+ 
 To see the available scheduler:\
 `cat /sys/block/sda/queue/scheduler`\
 we choose "none":\
@@ -106,12 +109,12 @@ and add the following line (for an SSD external device):
 
 `ACTION=="add|change", KERNEL=="sda", RUN+="/bin/sh -c 'echo 16384 > /sys/block/sda/device/max_sectors'", ATTR{queue/rotational}="0", ATTR{queue/scheduler}="none", ATTR{queue/read_ahead_kb}="0", RUN+="/bin/sh -c 'echo 8192 > /sys/block/sda/queue/max_sectors_kb'"`
 
-With an external HDD, replace `0` with `1` in `ATTR{queue/rotational}`.
-Use this command to make sure the changes are acceptable:\\
+With an external HDD, replace `0` with `1` in `ATTR{queue/rotational}`.\
+Use this command to make sure the changes are acceptable:\
 `udevadm info --name=/dev/sda --attribute-walk`
 
-To activate the change either reboot the machine or type:\\
-`udevadm control --reload`\\
+To activate the change either reboot the machine or type:\
+`udevadm control --reload`\
 `udevadm trigger`
 
 ***
