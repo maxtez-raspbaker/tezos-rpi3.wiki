@@ -2,38 +2,11 @@
 ****05/10/2019****: Changes in the scheduler with the release of the new linux kernel 5.x.x.
 More info on [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD)
 
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
 See also [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD) for replacing the external HDD with a SSD
 
 ***
-****03/27/2019****: A dramatic improvement of the RPI3 performance running Tezos can be achieved by tuning the external HDD I/O.
-Assuming that the changes outlined in the previous post ****01/04/2019**** (revised 01/27/19) have been already applied,
-the following steps should be added:
-
-In the next steps the external HDD is labelled _sda_ and is mounted on _/media/hd_, first unmount the HDD, as a root type:\
-`umount /media/hd`
-
-then type:\
-`echo 8192 > /sys/block/sda/device/max_sectors`\
-(default _max\_sectors_ is 240)\
-and mount back the external HDD:\
-`mount -o noatime /dev/sda1 /media/hd`
-
-then add the following changes:\
-`echo 4096 > /sys/block/sda/device/queue/max_sectors_kb`\
-`echo 8 > /sys/block/sda/device/queue/nr_requests`\
-`echo 0 > /sys/block/sda/device/queue/read_ahead_kb`\
-(default values are: 120 for _max\_sectors\_kb_; 128 for _nr\_requests_ and 128 for _read\_ahead\_kb_) 
-
-and\
-`echo noop > /sys/block/sda/queue/scheduler`
-
-Now the Tezos node on the mainnet can be started and the baker and endorser daemons should be launched after the node has been synced. 
-Tezos will keep running very smoothly with no delay or performance loss. 
-
-With the exception of the scheduler change, the above modifications are non permanent, at the next reboot of the RPI3 the default values are restored automatically. 
-The `udev` daemon can create permanent new rules for the USB device, more on this will follow at a latter time.
+****03/27/2019****: Essential requirement to improveme the RPI3 performance running Tezos on
+[page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD)
 
 ***
 ****01/04/2019**** (revised 01/27/19): The current Tezos on the mainnet is quite demanding in terms of memory and disk I/O resources. Until the new release that hopefully will mitigate the problem, here are few hints to keep the RPI3 node synced while running the baking/endorsing daemons.
