@@ -27,7 +27,7 @@ Since the storage unit has to be accessed by the <[]()user[]()>, privilege of th
 `chown <user> /media/hd`\
 `chgrp <user> /media/hd`
 
-Make sure the external drive is tuned for best performance as describe below here in the next section, it makes a huge difference!
+**Make sure the external drive is tuned for best performance as describe below here in the next section, it makes a huge difference!**
     
 The existing blockchain data in the default location should be copied in the new external unit:\
 `cp -a /home/<user>/.tezos-node /media/hd`
@@ -43,7 +43,7 @@ _......_
 ***
 
 A dramatic improvement of the RPI3 performance running Tezos can be achieved by tuning the external HDD I/O.
-Assuming that the changes outlined in the UPDATES post ****01/04/2019**** (revised 01/27/19) have been already applied,
+Assuming that the changes outlined in the [UPDATES post ****01/04/2019**** (revised 01/27/19)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-UPDATES) have been already applied,
 the following steps should be added:
 
 In the next steps the external HDD is labelled _sda_ and is mounted on _/media/hd_, first unmount the HDD, as a root type:\
@@ -67,10 +67,12 @@ and\
 Now the Tezos node on the mainnet can be started and the baker and endorser daemons should be launched after the node has been synced. 
 Tezos will keep running very smoothly with no delay or performance loss. 
 
-With the exception of the scheduler change, the above modifications are non permanent, at the next reboot of the RPI3 the default values are restored automatically. 
-The `udev` daemon can create permanent new rules for the USB device, more on this will follow at a latter time.
+The above modifications are non permanent, at the next reboot of the RPI3 the default values are restored automatically. 
+The `udev` daemon can create permanent new rules for the USB device, more on this below here.
 
-NOTE (PDATES : With the release of the new linux kernel 5.x.x, there are different scheduler options available. It matters because tuning the disk parameters improves the I/O performance (see previous 03/27/2019 update). 
+***
+
+NOTE (UPDATES 05/10/2019): With the release of the new linux kernel 5.x.x, there are different scheduler options available (to find which kernel is loaded, as root type `uname -r`). It matters because tuning the disk parameters improves the I/O performance (see previous 03/27/2019 UPDATES). 
 To see the available scheduler:\
 `cat /sys/block/sda/queue/scheduler`\
 we choose "none":\
@@ -85,7 +87,7 @@ the parameter "nr_request is now by default set to 1, no need to change it.
 Just decrease the default value of read_ahead_kb:\
 `echo 0 > /sys/block/sda/device/queue/read_ahead_kb`
 
-These changes are still non permanent, they need to be set again after each restart of the RPI3.
+These changes are still non permanent, they need to be set again after each restart of the RPI3 (see below here for adding permanent changes).
 
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -99,6 +101,20 @@ in case the value is 1, it should be changed:\
 
 ***
 
+To make permanent changes to the external disk parameters, in _/lib/udev/rules.d_ create a file _60-sda-scheduler.rules_
+and add the following line (for an SSD external device):
+
+`ACTION=="add|change", KERNEL=="sda", RUN+="/bin/sh -c 'echo 16384 > /sys/block/sda/device/max_sectors'", ATTR{queue/rotational}="0", ATTR{queue/scheduler}="none", ATTR{queue/read_ahead_kb}="0", RUN+="/bin/sh -c 'echo 8192 > /sys/block/sda/queue/max_sectors_kb'"`
+
+With an external HDD, replace `0` with `1` in `ATTR{queue/rotational}`.
+Use this command to make sure the changes are acceptable:\\
+`udevadm info --name=/dev/sda --attribute-walk`
+
+To activate the change either reboot the machine or type:\\
+`udevadm control --reload`\\
+`udevadm trigger`
+
+***
 With an external SSD it is much better (faster) to have the swap space on the external drive. Even though it is barely used while running Tezos, compilation of Tezos can be painful on RPI3, having the swap memory allocated on the SDD mitigates the hassle. Side note, during the recent protocol upgrade (004-Pt24m4xi), large portion of the swap on the SSD was used during the transition, but the node on the RPI3 stayed synced all the time. 
 
 The SSD must be mounted on boot (see the instruction above here), in addition the original swap on the sd card should be removed. In /etc/fstab comment the line that looks like this (to comment the line add \#):     
