@@ -106,6 +106,7 @@ in case the value is 1, it should be changed:\
 
 ***
 
+**06/06/19**\
 To make permanent changes to the external disk parameters, in _/lib/udev/rules.d_ create a file with name _60-sda-scheduler.rules_
 and add the following line (for an SSD external device):
 
