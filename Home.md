@@ -27,7 +27,7 @@ For info/requests/questions: maxtez.raspbaker@gmail.com
 #### tezos-RPI3 notes (the list of pages is available clicking the button "*Pages*" on the upper right side)
 
 * [[a] To do: create an image of Fedora with Tezos, ready to go, burn and bake](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Ba%5D-To-do:-create-an-image-of-Fedora-with-Tezos,-ready-to-go,-burn-and-bake)
-* [[b] Notes to setup a RPI3 with Fedora OS (aarch64 armv8) to run Tezos starting from the plain OS (revised 05-30-19)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-05-30-19))
+* [[b] Notes to setup a RPI3 with Fedora OS (aarch64 armv8) to run Tezos starting from the plain OS (revised 07-01-19)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-07-01-19))
 * [[c] Some unpolished instructions on installing OCaml and compiling Tezos for the mainnet and zeronet (revised 11-24-18)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-mainnet-and-zeronet-(revised-11-24-18))
 * [[d] Bash script to automatically restart Tezos programs wisely](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bd%5D-Bash-script-to-automatically-restart-Tezos-programs-wisely)
 * [[e] How to clone the SD card and shrink the image](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Be%5D-How-to-clone-the-SD-card-and-shrink-the-image)
