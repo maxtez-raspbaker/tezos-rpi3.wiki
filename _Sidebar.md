@@ -1,6 +1,7 @@
 ### NEWS
 (archived NEWS on [page [h]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bh%5D-archived-NEWS/_edit))
 - ****xx/xx/19**** Coming up next (not just for RPI3): How to store Tezos keys in a hardware security module (hsm) or in [SoftHSM](https://www.opendnssec.org/softhsm/) and use the program [Tezos-hsm-signer](https://gitlab.com/polychain/tezos-hsm-signer) by Polychain Engineering 
+- ****07/01/19**** New info on restarting Tezos programs using a crontab script 
 - ****06/06/19**** Make permanent changes to the scheduler for the external hard drive ([page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD))
 - ****05/30/19**** New protocol (004-Pt24m4xi) activated on May-30th-2019.     
 Some changes on [page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-05-30-19)) section F-18) about zram and [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD) about SSD and swap file.
