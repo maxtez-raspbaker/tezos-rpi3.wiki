@@ -609,34 +609,53 @@ _UUID=9a926ac9-5938-4539-bb79-72f87b36095f &nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbs
 
 ***
 
-F-24) Crontab scripts
+F-24) Use a remote signer (locally)
 
-At some point it may come handy to run some scripts to manage the tezos programs. In the following example the scripts _tz-stop.sh_ and _tz-start.sh_ are called every 3 days at 1am to stop and start again some tezos daemons. As a user type:
+The main advantage of using the remote signer is that the password of the secret key need to be given only at the start of tezos-signer. The tezos-baker and tezos-endorser can be restarted as needed (see next section) while the tezos-signer keeps running. To launch the tezos-signer on the same machine running the node:
+
+./tezos-signer launch socket signer -p 9793 -M 0x01,0x02
+
+The socket tpc communication port is arbitrarily set to 9793. The flag _-M 0x01,0x02_ allows the program to sign only baking and endorsing operations (no transactions).
+./tezos-client import secret key <[]()alias_baking_account[]()> tcp://localhost:9793/<[]()address_baking_account[]()> -f
+
+***
+
+F-25) Restart the node, bake and endorse programs with a crontab scripts
+
+Why restart? With time the amount of free ram memory available for cache decreases. A restart will reset theram memory freeing the used memory.
+The following script _tz-restart.sh_ is called every 2 days at 1am to stop and start again the tezos programs. As a user type:
 
 `crontab -e`
 
-and add the following lines:
+and add the following line:
 
-_0 1 */3 * * /home/<[]()user[]()>/tz-stop.sh_\
-_0 1 */3 * * /home/<[]()user[]()>/tz-start.sh_
+_0 1 */2 * * /home/<[]()user[]()>/tz-restart.sh_
 
-where  _/home/<[]()user[]()>_ is the location of the scripts. These particular scripts can be retrieved here:\
-ZERONET\
-`wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/eienap1sw6conzw/tz-start-zero.sh`\
-`wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/tjsx29xpb3qdd95/tz-stop-zero.sh`
+where  _/home/<[]()user[]()>_ is the location of the script. The script should have permission to be executed (`chmod 775 _tz-restart.sh_`) and should look something like this:
 
-MAINNET\
-`wget -NO /home/tzuser/tz-start.sh https://www.dropbox.com/s/ozaqr0qdr3zuufl/tz-start-beta.sh`\
-`wget -NO /home/tzuser/tz-stop.sh https://www.dropbox.com/s/lyotqxdqqe9rejn/tz-stop-beta.sh`
+_sleep 10_\
+_kill -2 $(pgrep -f tezos-baker-004-Pt24m4xi)_\
+_sleep 10_\
+_kill -2 $(pgrep -f tezos-endorser-004-Pt24m4xi)_\
+_sleep 20_\
+_kill -2 $(pgrep -f tezos-node)_\
+_sleep 60_\
+_sync ; echo 3 | sudo tee -a /proc/sys/vm/drop_caches_
+
+_D=$(ls /tmp/.X11-unix |tr 'X' ':')_\
+_sleep 20
+_DISPLAY=$D xterm -geometry 168x40+902+450 -hold -e bash -c "/home/tzuser/tezos/tezos-node run"&
+_sleep 120
+_DISPLAY=$D xterm -geometry 120x40+0+0 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-004-Pt24m4xi -port 8733 -R tcp://localhost:9793/tz1drxUo8vN9ZgMBb2sv3Apax3ibRmSNynoe run with local node /media/hd/.tezos-node maxtez-raspbaker1X"&
+_sleep 30
+_DISPLAY=$D xterm -geometry 120x40+0+470 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi -port 8733 -R tcp://localhost:9793/tz1drxUo8vN9ZgMBb2sv3Apax3ibRmSNynoe run <[]()baking_account[]()>"&
+_sleep 10
 
 For this particular example the <[]()user[]()> name is _tzuser_.\
-In the script _tz-start.sh_ the line "D=$(ls /tmp/.X11-unix |tr 'X' ':')" define the display number that is used
-in the next line to open a text shell and run the tezos node program:
-
-_DISPLAY=$D xterm -geometry 120x40+900+450 -hold -e bash -c "/home/tzuser/tezos/tezos-node run"&_
-
-similar instructions are used to run tezos-client and the various daemons, tezos-signer, tezos-baker and tezos-endorser.
 The _sleep_ statements gives the RPI3 some time to complete the various tasks before starting a new one.
+In the script the line "D=$(ls /tmp/.X11-unix |tr 'X' ':')" defines the display number that is used by the GUI.
+
+
 In the above script file more elaborate commands are also included as commented lines (starting with "#")
 which can be used to implement some security measures discussed on the wiki pages [[s-1]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline), [[s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket), [[s-3]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano).\
 With the script _tz-stop.sh_ the various programs are ended automatically.
