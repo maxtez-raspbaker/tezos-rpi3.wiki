@@ -620,7 +620,7 @@ the flag _-d /home/<[]()user[]()>/.tezos-signer_. Important: make sure the origi
 
 `./tezos-client -d /home/<user>/.tezos-signer import secret key <alias_baking_account> tcp://localhost:9793/<address_baking_account> -f`
 
-See [section s-2](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket) for more details about these commands. 
+See [page s-2](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket) for more details about these commands. 
 
 To launch for example the baker program, just type:
 
