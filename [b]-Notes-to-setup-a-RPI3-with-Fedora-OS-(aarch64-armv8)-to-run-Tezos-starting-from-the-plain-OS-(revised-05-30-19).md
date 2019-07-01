@@ -643,6 +643,8 @@ _0 1 */2 * * /home/<[]()user[]()>/tz-restart.sh_
 
 where  _/home/<[]()user[]()>_ is the location of the script. The script should have permission to be executed (`chmod 775 _tz-restart.sh_`) and should look something like this:
 
+_#! /bin/bash_
+
 _sleep 10_\
 _kill -2 $(pgrep -f tezos-baker-004-Pt24m4xi)_\
 _sleep 10_\
