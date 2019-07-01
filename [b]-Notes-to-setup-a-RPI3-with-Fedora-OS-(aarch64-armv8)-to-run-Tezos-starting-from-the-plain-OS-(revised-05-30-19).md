@@ -611,22 +611,29 @@ _UUID=9a926ac9-5938-4539-bb79-72f87b36095f &nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbs
 
 F-24) Use a remote signer (locally)
 
-The main advantage of using the remote signer is that the password of the secret key need to be given only at the start of tezos-signer. The tezos-baker and tezos-endorser can be restarted as needed (see next section) while the tezos-signer keeps running. To launch the tezos-signer on the same machine running the node:
+The main advantage of using the remote signer is that the password of the secret key needs to be provided only at the start of tezos-signer program. The tezos-baker and tezos-endorser can be restarted as needed (see next section) while the tezos-signer keeps running. To launch the tezos-signer on the same machine running the node:
 
-`./tezos-signer -d /home/<[]()user[]()>/.tezos-signer launch socket signer -p 9793 -M 0x01,0x02`
+`./tezos-signer -d /home/<user>/.tezos-signer launch socket signer -p 9793 -M 0x01,0x02`
 
 The socket tpc communication port is arbitrarily set to 9793. The location of the original keys is specified by
-the flag _-d /home/<[]()user[]()>/.tezos-signer_. Make sure the keys are in that location before moving to the next step. The flag _-M 0x01,0x02_ allows the program to sign only baking and endorsing operations (no transactions). The following command will import in the default location (_/home/<[]()user[]()>/.tezos-client_) the secret key in a "special format":
+the flag _-d /home/<[]()user[]()>/.tezos-signer_. Important: make sure the original key files are in the subfolder _.tezos-signer_ before moving to the next step. The flag _-M 0x01,0x02_ allows the program to sign only baking and endorsing operations (no transactions). The following command will import in the default location (_/home/<[]()user[]()>/.tezos-client_) the secret key in a "special format":
 
-`./tezos-client -d /home/<[]()user[]()>/.tezos-signer import secret key <[]()alias_baking_account[]()> tcp://localhost:9793/<[]()address_baking_account[]()> -f
+`./tezos-client -d /home/<user>/.tezos-signer import secret key <alias_baking_account> tcp://localhost:9793/<address_baking_account> -f`
 
-See [section s-2]() for more details about these operations. 
+See [section s-2](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket) for more details about these commands. 
+
+To launch for example the baker program, just type:
+
+`./tezos-baker-004-Pt24m4xi -port 8733 -R tcp://localhost:9793/<address_baking_account> run with local node /<some_location>/.tezos-node <alias_baking_account>`
+
+and similar for the endorser program. The non-default port 8733 is used for the rpc communication and the tezos data are stored in a non-default _<[]()some_location[]()>_ (both to be set in the _config.json_ file).
+
 ***
 
-F-25) Restart the node, bake and endorse programs with a crontab scripts
+F-25) Automatic restart of the node, baking and endorsing programs with a crontab script
 
-Why restart? With time the amount of free ram memory available for cache decreases. A restart will reset theram memory freeing the used memory.
-The following script _tz-restart.sh_ is called every 2 days at 1am to stop and start again the tezos programs. As a user type:
+Why restart? With time the amount of free ram memory available for cache decreases. A restart will reset the ram freeing the used memory.
+The following script _tz-restart.sh_ is called every 2 days at 1am, it will stop and start again the tezos programs. As a user type:
 
 `crontab -e`
 
@@ -646,25 +653,47 @@ _sleep 60_\
 _sync ; echo 3 | sudo tee -a /proc/sys/vm/drop_caches_
 
 _D=$(ls /tmp/.X11-unix |tr 'X' ':')_\
-_sleep 20
-_DISPLAY=$D xterm -geometry 168x40+902+450 -hold -e bash -c "/home/tzuser/tezos/tezos-node run"&
-_sleep 120
-_DISPLAY=$D xterm -geometry 120x40+0+0 -hold -e bash -c "/home/tzuser/tezos/tezos-baker-004-Pt24m4xi -port 8733 -R tcp://localhost:9793/tz1drxUo8vN9ZgMBb2sv3Apax3ibRmSNynoe run with local node /media/hd/.tezos-node maxtez-raspbaker1X"&
-_sleep 30
-_DISPLAY=$D xterm -geometry 120x40+0+470 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi -port 8733 -R tcp://localhost:9793/tz1drxUo8vN9ZgMBb2sv3Apax3ibRmSNynoe run <[]()baking_account[]()>"&
-_sleep 10
+_sleep 20_\
+_DISPLAY=$D xterm -geometry 168x40+902+450 -hold -e bash -c "/home/<[]()user[]()>/tezos/tezos-node run"&_\
+_sleep 120_\
+_DISPLAY=$D xterm -geometry 120x40+0+0 -hold -e bash -c "/home/<[]()user[]()>/tezos/tezos-baker-004-Pt24m4xi -port 8733 -R tcp://localhost:9793/<[]()address_baking_account[]()> run with local node /<some_location>/.tezos-node <[]()alias_baking_account[]()>"&_\
+_sleep 30_\
+_DISPLAY=$D xterm -geometry 120x40+0+470 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi -port 8733 -R tcp://localhost:9793/<[]()address_baking_account[]()> run <[]()alias_baking_account[]()>"&_\
+_sleep 10_
 
-For this particular example the <[]()user[]()> name is _tzuser_.\
 The _sleep_ statements gives the RPI3 some time to complete the various tasks before starting a new one.
 In the script the line "D=$(ls /tmp/.X11-unix |tr 'X' ':')" defines the display number that is used by the GUI.
+If the _sudo_ command is disabled (as it should) make sure that the following lines are included in the sudoers file, as root type `visudo` and add at the end of the file:
 
+_<[]()user[]()> ALL=(root) !ALL_\
+_<[]()user[]()> ALL=(root) NOPASSWD:/bin/tee_
 
-In the above script file more elaborate commands are also included as commented lines (starting with "#")
-which can be used to implement some security measures discussed on the wiki pages [[s-1]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-1%5D-Simple-instructions-to-bake-and-keep-(most-of)-your-tezzies-offline), [[s-2]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-2%5D-Learn-how-to-use-the-tezos-signer-program-with-a-tcp-port-or-a-unix-socket), [[s-3]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bs-3%5D-Few-steps-to-increase-security-of-the-baker-account-without-a-ledger-nano).\
-With the script _tz-stop.sh_ the various programs are ended automatically.
+The automatic restart is very practical but only in combination with the remote-signer, even running on a local machine, because the baker and endorser programs do not need the password to operate since the remote-signer is handling the signing and it does not need a restart.\
+A problem may arise if the timing of the automatic restart operation overlap with a baking or endorsing slot. The above
+script should be modified to 1) probe for the current blockchain head number,  2) assess the proximity of incoming baking and endorsing 3) eventually delay the restart. This modified script will be made available 
+
 ***
 
-F-25) Final remarks
+F-25) Inquire the Tezos network from a remote machine on a local network
+
+It is very convenient to be able to perform certain operations using the tezos-client program from a remote machine different than the one running the tezos node. Security can be increased for example when the remote machine is only
+connected to a local network while completely off the internet. 
+The remote machine not running the node must have all the Tezos programs installed.
+In the machine running the node, the file _config.json_ should be modified by replacing:
+
+_&nbsp;&nbsp;&nbsp;"listen-addr": "localhost:8733",_
+
+with something like this:
+
+_&nbsp;&nbsp;&nbsp;"listen-addr": "192.168.0.5:8733",_
+
+where it is assumed that _192.168.0.5_ is the local ip address of the running node. To find out this ip address, type `ip a`. Now the remote machine can inquire the network by tapping into the running node. A simple test would be to type the following command on the remote machine:
+
+`/home/<user>/tezos/tezos-client -addr 192.168.0.5 rpc get /chains/main/blocks/head/helpers/current_level`
+
+***
+
+F-26) Final remarks
 
 Keep the Fedora packages updated regularly:
 
