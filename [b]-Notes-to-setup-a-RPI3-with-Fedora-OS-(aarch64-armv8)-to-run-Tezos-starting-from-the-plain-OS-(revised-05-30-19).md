@@ -676,7 +676,7 @@ script should be modified to 1) probe for the current blockchain head number,  2
 
 ***
 
-F-25) Inquire the Tezos network from a remote machine on a local network
+F-26) Inquire the Tezos network from a remote machine on a local network
 
 It is very convenient to be able to perform certain operations using the tezos-client program from a remote machine different than the one running the tezos node. Security can be increased for example when the remote machine is only
 connected to a local network while completely off the internet. 
@@ -695,7 +695,7 @@ where it is assumed that _192.168.0.5_ is the local ip address of the running no
 
 ***
 
-F-26) Final remarks
+F-27) Final remarks
 
 Keep the Fedora packages updated regularly:
 
