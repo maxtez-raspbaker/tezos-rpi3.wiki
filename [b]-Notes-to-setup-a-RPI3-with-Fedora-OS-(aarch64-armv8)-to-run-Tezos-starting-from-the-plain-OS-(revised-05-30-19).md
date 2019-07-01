@@ -613,11 +613,14 @@ F-24) Use a remote signer (locally)
 
 The main advantage of using the remote signer is that the password of the secret key need to be given only at the start of tezos-signer. The tezos-baker and tezos-endorser can be restarted as needed (see next section) while the tezos-signer keeps running. To launch the tezos-signer on the same machine running the node:
 
-./tezos-signer launch socket signer -p 9793 -M 0x01,0x02
+`./tezos-signer -d /home/<[]()user[]()>/.tezos-signer launch socket signer -p 9793 -M 0x01,0x02`
 
-The socket tpc communication port is arbitrarily set to 9793. The flag _-M 0x01,0x02_ allows the program to sign only baking and endorsing operations (no transactions).
-./tezos-client import secret key <[]()alias_baking_account[]()> tcp://localhost:9793/<[]()address_baking_account[]()> -f
+The socket tpc communication port is arbitrarily set to 9793. The location of the original keys is specified by
+the flag _-d /home/<[]()user[]()>/.tezos-signer_. Make sure the keys are in that location before moving to the next step. The flag _-M 0x01,0x02_ allows the program to sign only baking and endorsing operations (no transactions). The following command will import in the default location (_/home/<[]()user[]()>/.tezos-client_) the secret key in a "special format":
 
+`./tezos-client -d /home/<[]()user[]()>/.tezos-signer import secret key <[]()alias_baking_account[]()> tcp://localhost:9793/<[]()address_baking_account[]()> -f
+
+See [section s-2]() for more details about these operations. 
 ***
 
 F-25) Restart the node, bake and endorse programs with a crontab scripts
