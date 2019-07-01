@@ -1,4 +1,10 @@
 
+More info about the purpose of this section can be found in [section [b] point F-25)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-%28aarch64-armv8%29-to-run-Tezos-starting-from-the-plain-OS-%28revised-05-30-19%29)
+
+A different crontab instruction should be used, replace 
+
+with 
+
 If the ssh service is disabled, the easy way to upload/download data is using an external storage unit.
 To access the external drive, as a root/superuser type:\
 `fdisk -l`\
