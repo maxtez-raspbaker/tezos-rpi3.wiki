@@ -670,7 +670,7 @@ _<[]()user[]()> ALL=(root) NOPASSWD:/bin/tee_
 
 The automatic restart is very practical but only in combination with the remote-signer, even running on a local machine, because the baker and endorser programs do not need the password to operate since the remote-signer is handling the signing and it does not need a restart.\
 A problem may arise if the timing of the automatic restart operation overlap with a baking or endorsing slot. The above
-script should be modified to 1) probe for the current blockchain head number,  2) assess the proximity of incoming baking and endorsing 3) eventually delay the restart. This modified script can be found in [section [d]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bd%5D-Bash-script-to-automatically-restart-Tezos-programs-wisely)
+script should be modified to 1) probe for the current blockchain head number,  2) assess the proximity of incoming baking and endorsing 3) eventually delay the restart. This modified script can be found in [section [d]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bd%5D-Bash-script-to-automatically-restart-Tezos-programs-wisely).
 
 ***
 
