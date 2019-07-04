@@ -1,5 +1,5 @@
 
-More info about the purpose of this section can be found in [page [b] point F-25)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-%28aarch64-armv8%29-to-run-Tezos-starting-from-the-plain-OS-%28revised-07-04-19%29).\
+More info about the purpose of this section can be found in [page [b] point F-26)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-%28aarch64-armv8%29-to-run-Tezos-starting-from-the-plain-OS-%28revised-07-04-19%29).\
 A different _crontab_ instruction should be used, replace this:
 
 _0 1 */2 * * /home/<[]()user[]()>/tz-restart.sh_
