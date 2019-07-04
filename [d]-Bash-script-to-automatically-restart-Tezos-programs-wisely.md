@@ -272,5 +272,6 @@ _sleep 30_\
 _DISPLAY=$D xterm -geometry 120x40+0+470 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi -port 8733 -R tcp://localhost:9793/<[]()address_baking_account[]()> run <[]()alias_baking_account[]()>"&_\
 _sleep 10_
 
+_################################################################_
 
-NOTE: if the remote-signer is located on a different machine, replace _tcp://localhost:9793_ with the IP address of the remote-signer machine, for example _tcp://192.168.0.1:9793_
+(NOTE: if the remote-signer is located on a different machine, replace _tcp://localhost:9793_ with the IP address of the remote-signer machine, for example _tcp://192.168.0.1:9793_)
