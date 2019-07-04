@@ -11,7 +11,7 @@ See also [page [f]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-
 ***
 ****01/04/2019**** (revised 01/27/19): The current Tezos on the mainnet is quite demanding in terms of memory and disk I/O resources. Until the new release that hopefully will mitigate the problem, here are few hints to keep the RPI3 node synced while running the baking/endorsing daemons.
 
-* apply the kernel parameters listed on [page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-07-01-19)), point F-21)
+* apply the kernel parameters listed on [page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-07-04-19)), point F-21)
 * enable zram (point F-18)
 * use the parameters listed in the _config.json_ file shown on the same page, point F-22) 
 * modify the _fstab_ file, points F-18 and F-23 (set the flag _-o noatime_ for the root filesystem and disable the physical swap).
@@ -44,7 +44,7 @@ Note: at the present time, the zeronet network is out of reach, the RPI3 cannot 
 ***
 ****11/09/2018****: There have been reports of problems during booting, the screen going black with no further video output. The problem seems to be not specific to any particular OS. The excellent post on Reddit by u/AtmosFear explains [how to fix this issue](https://old.reddit.com/r/tezos/comments/92ynl1/tezos_client_installation_issues_on_raspberry_pi/).      
 If this is not the first initiation of the OS, the booting process does get to the end, the problem is just the lost video signal. If the RPI3 was previously set to allow ssh access, the remedy posted by u/AtmosFear can be also applied from a remote machine without the need to use a second display.    
-The solution seems to work well also for a different problem, the X11 windows (Motif) occasionally may freeze. The solution outlined here is also reported [on page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-07-01-19)).
+The solution seems to work well also for a different problem, the X11 windows (Motif) occasionally may freeze. The solution outlined here is also reported [on page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-07-04-19)).
 
 ***
 ****11/04/2018****: As the blockchain keeps growing (~29GB currently), the use of an external SD card to store the data is not more economically viable. The following storage setup has been tested for about a couple of weeks:  
