@@ -609,13 +609,32 @@ _UUID=9a926ac9-5938-4539-bb79-72f87b36095f &nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbs
 
 ***
 
-F-24) Use a remote signer (locally)
+F-24) Inquire the Tezos network from a remote machine on a local network
+
+It is very convenient to be able to perform certain operations using the tezos-client program from a remote machine different than the one running the tezos node. Security can be increased for example when the remote machine is only
+connected to a local network while completely off the internet. 
+The remote machine not running the node must have all the Tezos programs installed.
+In the machine running the node, the file _config.json_ should be modified by replacing:
+
+_&nbsp;&nbsp;&nbsp;"listen-addr": "localhost:8733",_
+
+with something like this:
+
+_&nbsp;&nbsp;&nbsp;"listen-addr": "192.168.0.5:8733",_
+
+where it is assumed that _192.168.0.5_ is the local ip address of the running node. To find out this ip address, type `ip a`. Now the remote machine can inquire the network by tapping into the running node. A simple test would be to type the following command on the remote machine:
+
+`/home/<user>/tezos/tezos-client -addr 192.168.0.5 rpc get /chains/main/blocks/head/helpers/current_level`
+
+***
+
+F-25) Use a remote signer (locally and remotely)
 
 The main advantage of using the remote signer is that the password of the secret key needs to be provided only at the start of tezos-signer program. The tezos-baker and tezos-endorser can be restarted as needed (see next section) while the tezos-signer keeps running. To launch the tezos-signer on the same machine running the node:
 
 `./tezos-signer -d /home/<user>/.tezos-signer launch socket signer -p 9793 -M 0x01,0x02`
 
-The socket tpc communication port is arbitrarily set to 9793. The location of the original keys is specified by
+The socket tpc communication uses the localhost (127.0.0.1) address and a port arbitrarily set to 9793. The location of the original keys is specified by
 the flag _-d /home/<[]()user[]()>/.tezos-signer_. Important: make sure the original key files are in the subfolder _.tezos-signer_ before moving to the next step. The flag _-M 0x01,0x02_ allows the program to sign only baking and endorsing operations (no transactions). The following command will import in the default location (_/home/<[]()user[]()>/.tezos-client_) the secret key in a "special format":
 
 `./tezos-client -d /home/<user>/.tezos-signer import secret key <alias_baking_account> tcp://localhost:9793/<address_baking_account> -f`
@@ -628,9 +647,36 @@ To launch for example the baker program, just type:
 
 and similar for the endorser program. The non-default port 8733 is used for the rpc communication and the tezos data are stored in a non-default _<[]()some_location[]()>_ (both to be set in the _config.json_ file).
 
++++++++++++++++++++++++++++++++++++++++++
+
+If the remote-signer is launched from a remote machine not running a tezos node, the command is similar to the one above here but the address of the remote machine needs to be specified:
+
+`./tezos-signer -d /home/<user>/.tezos-signer launch socket signer -a 192.168.0.9 -p 9793 -M 0x01,0x02`
+
+where it is assumed that the IP address of the remote machine within the local network is 192.168.0.9\
+The firewall should allow the communication between machines through the designated port 9793, on Fedora the following command will do the job:
+
+`firewall-cmd --permanent --zone=public --add-port=9793/tcp`
+
+The remote machine can be isolated from the internet by editing the ethernet interface file _ifcfg-eth0_ which in Fedora is located here _/etc/sysconfig/network-scripts_. Make a copy of the file first, then replace the line:
+ 
+_BOOTPROTO=dhcp_\
+with
+
+_BOOTPROTO=static_\
+_IPADDR=192.168.0.9_\
+_NETMASK=255.255.255.0_\
+_BROADCAST=10.0.0.255_
+
+then restart the network (`nmcli con load /etc/sysconfig/network-scripts/ifcfg-eth0` and `nmcli con up eth0`) or reboot the machine.\
+The local network IP address of the machines is assigned by the local router or modem. This address can be reserved, for example the local IP address of the tezos-signer machine will always be 192.168.0.9. One would need to enter the configuration page of the router or modem and assign a unique IP address to a particular machine identified by the MAC address of the ethernet card on that machine. The specific instructions for the task depends on the router model.
+
+On the machine running the node all the commands described earlier to import the secret key and launch the baking and endorsing programs should be modified to include the correct IP address of the remote-signer by replacing _tcp://localhost:9793_ with _tcp://192.168.0.9:9793_
+
+
 ***
 
-F-25) Automatic restart of the node, baking and endorsing programs with a crontab script
+F-26) Automatic restart of the node, baking and endorsing programs with a crontab script
 
 Why restart? With time the amount of free ram memory available for cache decreases. A restart will reset the ram freeing the used memory.
 The following script _tz-restart.sh_ is called every 2 days at 1am, it will stop and start again the tezos programs. As a user type:
@@ -663,7 +709,8 @@ _sleep 30_\
 _DISPLAY=$D xterm -geometry 120x40+0+470 -hold -e bash -c "/home/tzuser/tezos/tezos-endorser-004-Pt24m4xi -port 8733 -R tcp://localhost:9793/<[]()address_baking_account[]()> run <[]()alias_baking_account[]()>"&_\
 _sleep 10_
 
-The _sleep_ statements gives the RPI3 some time to complete the various tasks before starting a new one.
+The _sleep_ statements gives the RPI3 some time to complete the various tasks before starting a new one.\
+Replace _tcp://localhost:9793/_ with _tcp://192.168.0.9:9793/_ if the remote-signer is located on a different machine, for example one with IP address 192.168.0.9.\
 In the script the line "D=$(ls /tmp/.X11-unix |tr 'X' ':')" defines the display number that is used by the GUI.
 If the _sudo_ command is disabled (as it should) make sure that the following lines are included in the sudoers file, as root type `visudo` and add at the end of the file:
 
@@ -673,25 +720,6 @@ _<[]()user[]()> ALL=(root) NOPASSWD:/bin/tee_
 The automatic restart is very practical but only in combination with the remote-signer, even running on a local machine, because the baker and endorser programs do not need the password to operate since the remote-signer is handling the signing and it does not need a restart.\
 A problem may arise if the timing of the automatic restart operation overlap with a baking or endorsing slot. The above
 script should be modified to 1) probe for the current blockchain head number,  2) assess the proximity of incoming baking and endorsing 3) eventually delay the restart. This modified script can be found on [page [d]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bd%5D-Bash-script-to-automatically-restart-Tezos-programs-wisely).
-
-***
-
-F-26) Inquire the Tezos network from a remote machine on a local network
-
-It is very convenient to be able to perform certain operations using the tezos-client program from a remote machine different than the one running the tezos node. Security can be increased for example when the remote machine is only
-connected to a local network while completely off the internet. 
-The remote machine not running the node must have all the Tezos programs installed.
-In the machine running the node, the file _config.json_ should be modified by replacing:
-
-_&nbsp;&nbsp;&nbsp;"listen-addr": "localhost:8733",_
-
-with something like this:
-
-_&nbsp;&nbsp;&nbsp;"listen-addr": "192.168.0.5:8733",_
-
-where it is assumed that _192.168.0.5_ is the local ip address of the running node. To find out this ip address, type `ip a`. Now the remote machine can inquire the network by tapping into the running node. A simple test would be to type the following command on the remote machine:
-
-`/home/<user>/tezos/tezos-client -addr 192.168.0.5 rpc get /chains/main/blocks/head/helpers/current_level`
 
 ***
 
