@@ -666,7 +666,7 @@ with
 _BOOTPROTO=static_\
 _IPADDR=192.168.0.9_\
 _NETMASK=255.255.255.0_\
-_BROADCAST=10.0.0.255_
+_BROADCAST=192.168.0.255_
 
 then restart the network (`nmcli con load /etc/sysconfig/network-scripts/ifcfg-eth0` and `nmcli con up eth0`) or reboot the machine.\
 The local network IP address of the machines is assigned by the local router or modem. This address can be reserved, for example the local IP address of the tezos-signer machine will always be 192.168.0.9. One would need to enter the configuration page of the router or modem and assign a unique IP address to a particular machine identified by the MAC address of the ethernet card on that machine. The specific instructions for the task depends on the router model.
