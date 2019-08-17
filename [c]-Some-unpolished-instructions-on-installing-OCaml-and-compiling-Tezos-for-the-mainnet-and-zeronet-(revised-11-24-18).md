@@ -8,22 +8,22 @@ Preliminary step: as a root/superuser install the following Fedora packages:\
 
 ***
 
-**Part I** Install or update OCaml (version 4.07.1) and Opam (version 2.0.4).\
+**Part I** Install or update OCaml (version 4.07.1) and Opam (version 2.0.5).\
 The following steps apply also if you have already installed Fedora 28 (aarch32/armv7) using the image file provided in this wiki pages (RPI3-TEZOS-050618.img).
 
 Install the necessary opam program, as a _root/superuser_ type:
 
 <!-- `wget https://raw.github.com/ocaml/opam/master/shell/opam_installer.sh -O - | sh -s /usr/local/bin`-->
 (aarch32/armv7)\
-`wget https://github.com/ocaml/opam/releases/download/2.0.4/opam-2.0.4-armhf-linux`\
+`wget https://github.com/ocaml/opam/releases/download/2.0.5/opam-2.0.5-armhf-linux`\
 then type\
-`cp opam-2.0.4-armhf-linux /usr/local/bin/opam`
+`cp opam-2.0.5-armhf-linux /usr/local/bin/opam`
 
 or\
 (aarch64/armv8)\
-`wget https://github.com/ocaml/opam/releases/download/2.0.4/opam-2.0.4-arm64-linux`\
+`wget https://github.com/ocaml/opam/releases/download/2.0.5/opam-2.0.5-arm64-linux`\
 then type\
-`cp opam-2.0.4-arm64-linux /usr/local/bin/opam`
+`cp opam-2.0.5-arm64-linux /usr/local/bin/opam`
 
 \
 and\
