@@ -7,10 +7,10 @@ and revised compilation instructions on
 [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-mainnet-and-zeronet-(revised-11-24-18))
 - ****11/21/18**** Useful and detailed info by Bake'n'rolls and Fabrice Le Fessant (OCamlPRO) on how to forge an operation on the Tezos network. Links [here](https://medium.com/@bakenrolls/sending-multiple-transactions-in-one-batch-using-tezos-rpc-6cab3a21f254) and [here](http://www.ocamlpro.com/2018/11/21/an-introduction-to-tezos-rpcs-signing-operations/)
 - ****11/10/18**** TzDutch is kindly providing updated blockchain data for quick sync of the node. Link [here](https://www.tzdutch.com/quicksync/)
-- ****11/09/18**** Black screen during the booting process? some info in the Update page [g]
-- ****11/04/18**** Feedback on using an external HDD for storage on page [g] Updates
-- ****09/24/18**** To keep the RPI3 fully functional on the mainnet, please store the blockchain data on an external storage unit (see page [g] Updates for some info and page [f] for the easy setup of the external storage device.
-- ****09/01/18**** Current status of the project on page [g] Updates
+- ****11/09/18**** Black screen during the booting process? some info in the Update page [i]
+- ****11/04/18**** Feedback on using an external HDD for storage on page [i] Updates
+- ****09/24/18**** To keep the RPI3 fully functional on the mainnet, please store the blockchain data on an external storage unit (see page [i] Updates for some info and page [f] for the easy setup of the external storage device.
+- ****09/01/18**** Current status of the project on page [i] Updates
 - ****08/25/18**** new info: Add zswap to improve cache performance (page [b]). How to store the chain data on an external drive (page [f]). Use of the flag _--endorsement-delay x_ (pages [s-2], [s-3]]
 - ****08/09/18**** On page [b] completely revised notes to build a Tezos node with Fedora 28 (aarch64/armv7)
 - ****08/08/18**** A little digression, new page [tz] on Probability, baked blocks and frozen deposit 
