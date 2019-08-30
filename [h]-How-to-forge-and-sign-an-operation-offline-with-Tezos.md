@@ -1,2 +1,2 @@
 
-this will be next, after describing how to use nitrokey HSM 2 
+this will be next, after describing how to use Nitrokey HSM 2 
