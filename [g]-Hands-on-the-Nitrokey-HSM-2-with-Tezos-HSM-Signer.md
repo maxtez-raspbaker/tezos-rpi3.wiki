@@ -113,7 +113,7 @@ For this reason this is not a recommended setup for real use with real XTZ on th
 **Setup and use of the Nitrokey HSM 2**
  
 Some info about the installation of the Nitrokey HSM 2 [here](https://www.nitrokey.com/documentation/installation#p:nitrokey-hsm&os:linux) and [here](https://raymii.org/s/articles/Get_Started_With_The_Nitrokey_HSM.html).\
-The setup of the Nitrokey HSM 2 begins with the installation of few packages (name may differ for different Linux distros) as a root:
+The setup of the Nitrokey HSM 2 begins with the installation of few packages (names may differ for different Linux distros) as a root:
 
 `dnf install opensc ccid pcsc-tools`
 
