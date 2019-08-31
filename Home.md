@@ -32,7 +32,7 @@ For info/requests/questions: maxtez.raspbaker@gmail.com
 * [[d] Bash script to automatically restart Tezos programs wisely](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bd%5D-Bash-script-to-automatically-restart-Tezos-programs-wisely)
 * [[e] How to clone the SD card and shrink the image](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Be%5D-How-to-clone-the-SD-card-and-shrink-the-image)
 * [[f] Run Tezos with blockchain data stored on a usb external storage unit and create a swap file on a SSD](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bf%5D-Run-Tezos-with-blockchain-data-stored-on-a-usb-external-storage-unit-and-create-a-swap-file-on-a-SSD)
-* [[g] Hands on Nitrokey HSM 2 with Tezos HSM Signer](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-Hands-on-Nitrokey-HSM-2-with-Tezos-HSM-Signer)
+* [[g] Hands on Nitrokey HSM 2 with Tezos HSM Signer](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-Hands-on-the-Nitrokey-HSM-2-with-Tezos-HSM-Signer)
 * [[h] How to forge and sign an operation offline with Tezos](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bh%5D-How-to-forge-and-sign-an-operation-offline-with-Tezos)
 * [[i] UPDATES](https://github.com/maxtez-raspbaker/tezos-RPI3/wiki/%5Bi%5D-UPDATES)
 * [[j] Archived NEWS](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bj%5D-Archived-NEWS)
