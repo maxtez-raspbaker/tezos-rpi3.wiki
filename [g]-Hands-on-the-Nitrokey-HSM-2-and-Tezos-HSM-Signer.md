@@ -228,7 +228,7 @@ Almost the final piece of information, this is the command to remove the key ide
 `pkcs11-tool --module /usr/lib64/pkcs11/opensc-pkcs11.so --login --pin 123456 --delete-object --type privkey --id 10`
 
 the command given earlier, `pkcs11-tool --list-objects` will show that the key has been effectively removed.\
-The public key identified for example by the id number 10 should be extracted with using the command:
+The public key identified for example by the id number 10 should be extracted with the command:
 
 `pkcs15-tool --read-public-key 10 -o my-first-tz3-pub-key.pem`
 
@@ -241,7 +241,7 @@ and the output is something like this:
 _Tezos Public Key:  p2pk75Y1yosQjRdjY5Kes6JWyy3fMF556AXrYfKGwdoU2wh7RC5yy9d_\
 _Tezos Public Key Hash:  tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk_
 
-As discussed earlier, to use the tezos-HSM-Signer from Polychain Labs a file with the key info needs to be created. The file (e.g. key1.yaml) should look like this:
+(only the public key is derived). As discussed earlier, to use the tezos-HSM-Signer from Polychain Labs a file with the key info needs to be created. The file (e.g. key1.yaml) should look like this:
 
 _- Name: tz3 number 1_\
   _PublicKeyHash: tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk_\
