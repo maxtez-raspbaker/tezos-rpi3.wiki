@@ -86,7 +86,7 @@ To launch the tezos signer type:
 `/home/<user>/go/bin/tezos-hsm-signer --bind "localhost:8733" --hsm-so "/usr/lib64/pkcs11/libsofthsm2.so" --hsm-pin "1234" --enable-generic --enable-voting --enable-tx --tx-daily-max 99 --keyfile "/home/<user>/.config/softhsm2/key.yaml" --debug`
  
 note that with the above command the signer runs on the Tezos node (not on a remote machine) and communication with Tezos takes place via the localhost on port 8733 (arbitrary). In addition the `--hsm-pin` is the user PIN defined earlier.
-For additional info see the readme in the [Polychain Labs repository](https://gitlab.com/polychainlabs/tezos-hsm-signer)
+For additional info see the readme in the [Polychain Labs repository](https://gitlab.com/polychainlabs/tezos-hsm-signer).\
 It is convenient to replace the input of the user PIN  with a file that stores the user PIN (for example _pin.txt_), in this case replace `--hsm-pin "1234"` with the flag --hsm-pin-file /home/<user>/.config/softhsm2/pin.txt`.
 The file _pin.txt_ can be removed after the program has been launched.\
 Now the private key can be imported with the command:
@@ -105,7 +105,7 @@ To make a transfer (just a simulation using the flag `--dry-run`):
 Final note. The use of the SoftHSM utility creates a token on the hard disk where the private key is stored. 
 The only protection is provided by the user PIN. The level of security is no better than having a Tezos encrypted private key stored in the folder _/home/<[]()user[]()>/.tezos-signer_ folder\.
 
-For this reason this is not a recommended setup for real use with real XTZ on the Tezos mainnet network.
+For this reason this is not a recommended setup for real use with real XTZ on the Tezos mainnet network, unless the tezos-hsm-signer runs on a different machine connected only within a local network.
 
 
 ***
@@ -139,7 +139,7 @@ _polkit.addRule(function(action, subject) {_\
             _return polkit.Result.YES;    }_\
 _});_
 
-Make sure to replace _<[]()user[]()>_ with the actual user name on the line starting with _subject.user_.
+Make sure to replace _<[]()user[]()>_ with the actual user name on the two lines starting with _subject.user_.
 
 
 A couple of commands to check the card:
@@ -147,6 +147,51 @@ A couple of commands to check the card:
 `pcsc_scan`\
 `opensc-tool --list-readers`
 
+The Nitrokey HSM 2 can implement a backup system to help restore the private keys in case of accident. 
+The method involves the creation of one or more Device Key Encryption Keys (DKEK). The DKEK is a 256-Bit AES key.
+The command to create a DKEK key stored in the file _dkek-share-1.pbe_ (arbitrary) is the following:
+
+`sc-hsm-tool --create-dkek-share dkek-share-1.pbe`
+
+A strong encryption password should be provided for every DKEK key.\
+Now the Nitrokey HSM 2 can be initialize:
+
+`sc-hsm-tool --initialize --so-pin 3537363231383830 --pin 648219 --dkek-shares 3`
+
+please note: when the card is initialized for the first time 3537363231383830 is the default so-pin (security officer pin for administration purposes), it should be changed (see below). 648219 is also the default user pin and should be changed as well. 3 DKEK keys (arbitrary number) will be used to import/export any key stored on the card. The flag can be omitted, in that case no backup will be possible. 
+
+A couple of commands to check the status:
+
+`sc-hsm-tool`\
+`pkcs11-tool --list-objects`
+
+The card is not fully initialized until the 3 DKEK keys are imported:
+
+`sc-hsm-tool --import-dkek-share dkek-share-1.pbe`
+
+this command should be repeated to import the other 2 DKEK keys.
+
+To change the SO PIN:
+
+pkcs11-tool --module /usr/lib64/pkcs11/opensc-pkcs11.so --login --login-type so --so-pin 3537363231383830 --change-pin --new-pin 7537373231384831
+
+the location of the library _opensc-pkcs11.so_ may vary on different linux distros. The so-pin consists of exactly 16 hexadecimal characters. When the SO PIN is needed, only 15 attempts are allowed before the card is permanently blocked. It can be re-initialized but if no backup of the keys has been created in advance, the keys are lost forever!
+
+The user pin can be changed with:
+
+`pkcs11-tool --login --pin 648219 --change-pin --new-pin 123456`
+
+or
+
+`pkcs11-tool --login --login-type so --so-pin=7537373231384831 --init-pin --new-pin=123456`
+
+the user PIN consists of 4-16 ASCII characters. Note that only 3 attempts are allowed to input the user PIN before
+the card is blocked. It can be unlocked without any loss of data with the last command above here which requires the input of the SO PIN.
+
+Important: the card can be re-initialized with the command given earlier (`sc-hsm-tool --initialize...`), the user PIN and the number of DKEK keys can be changed but the SO PIN must be the one currently in use, don't loose the SO PIN number or the card becomes unusable!\
+Once the card has been re-initialized the DKEK should be imported as well, regardless whether they are the old ones or new keys.
+
+Now we can finally create a pair of keys (public/private).
 
 ### TO BE CONTINUED ###
 
