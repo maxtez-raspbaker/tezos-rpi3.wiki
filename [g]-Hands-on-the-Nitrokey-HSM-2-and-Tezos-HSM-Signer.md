@@ -1,3 +1,4 @@
+**...ALMOST DONE...**
 
 The [Nitrokey HSM 2](https://shop.nitrokey.com/shop/product/nitrokey-hsm-2-7) is a tamper-resistant USB hardware storage unit for cryptographic keys. Just to be clear, I have no affiliation or financial interest in sponsoring any Nitrokey product. 
      
@@ -147,9 +148,7 @@ A couple of commands to check the card:
 `pcsc_scan`\
 `opensc-tool --list-readers`
 
-The Nitrokey HSM 2 can implement a backup system to help restore the private keys in case of accident. 
-The method involves the creation of one or more Device Key Encryption Keys (DKEK). The DKEK is a 256-Bit AES key.
-The command to create a DKEK key stored in the file _dkek-share-1.pbe_ (arbitrary) is the following:
+The Nitrokey HSM 2 can implement a backup system to help restore the private keys on the same card or a new one in case of accident. The method involves the creation of one or more Device Key Encryption Keys (DKEK). The DKEK is a 256-Bit AES key. The command to create a DKEK key stored in the file _dkek-share-1.pbe_ (arbitrary) is the following:
 
 `sc-hsm-tool --create-dkek-share dkek-share-1.pbe`
 
@@ -191,9 +190,84 @@ the card is blocked. It can be unlocked without any loss of data with the last c
 Important: the card can be re-initialized with the command given earlier (`sc-hsm-tool --initialize...`), the user PIN and the number of DKEK keys can be changed but the SO PIN must be the one currently in use, don't loose the SO PIN number or the card becomes unusable!\
 Once the card has been re-initialized the DKEK should be imported as well, regardless whether they are the old ones or new keys.
 
-Now we can finally create a pair of keys (public/private).
+Now we can finally create a pair of keys (public/private) that can be used with Tezos.\
+Nitrokey HSM 2 supports two of the three cryptographic curves available to generate Tezos keys, secp256k1 (tz2) and NIST-p256 (tz3). However in my test I found that with a tz2 key stored on the card, Tezos operations cannot be successfully signed, that is the signature is not cryptographically correct. At the moment the reason is unclear, it is not a problem of the Tezos-HSM-Signer from Polychain Labs. It could be be related to the opensc-pkcs11.so or the pkcs11-tool utility.
+
+The tz3 key instead works perfectly!\
+To generate a NIST-p256/secp256r1/prime256v1 key pair (tz3):
+
+`pkcs11-tool --module /usr/lib64/pkcs11/opensc-pkcs11.so --login --pin 123456 --keypairgen --key-type EC:prime256v1 --id 10 --label "my-first-tz3-key"`
+
+where the id number (10) and the label are arbitrary. Up to 300 key-pairs can be generated and stored using a command similar to the one above.\
+A practical note: in my tests I found that the sequence of key-pairs defined by the flags `--key-type`, `--id` and `--label` are unique and cannot be changed even after re-initializing the card. For example, if the above command
+refers to the third key-pair generated on the card and the Nitrokey HSM 2 is later re-initialized, the third key-pair after re-initialization will always have the same features (key-type, id, label), even if new flags are applied or if new DKEK keys (or no DKEK) are used. 
+
+To check the new keys:
+
+`pkcs11-tool --test --login --pin 123456`
+
+To backup a particular key, we need to extract a "Key ref" number using:
+
+`pkcs15-tool --dump`
+
+Then the following command will generate a file _wrap-key-1.bin_ (arbitrary) that contains the encrypted private key under the DKEK keys which have been previously installed on the Nitrokey card:
+
+`sc-hsm-tool --wrap-key wrap-key-1.bin --key-reference 1 --pin 123456`
+
+where _1_ is the "Key ref" number retrieved with the previous command `pkcs15-tool --dump`. 
+
+To restore a backup key on the same card or a new Nitrokey HSM 2, one needs the DKEK file(s) used to wrap the key (e.g. dkek-share-1.pbe), the associated password(s) and the encrypted key file (e.g. wrap-key-1.bin)
+
+The commands to initialize a card and to import the DKEK keys have been given earlier. The last command to import the private key is the following:
+ 
+`sc-hsm-tool --unwrap-key wrap-key-1.bin --key-reference 3 --pin 654321 --force`
+
+where the "Key ref" number does not have to be the original number and, in this example the user PIN has been also redefined.\
+Almost the final piece of information, this is the command to remove the key identified by the flag `--id 10`:
+
+`pkcs11-tool --module /usr/lib64/pkcs11/opensc-pkcs11.so --login --pin 123456 --delete-object --type privkey --id 10`
+
+the command given earlier, `pkcs11-tool --list-objects` will show that the key has been effectively removed.\
+The public key identified for example by the id number 10 should be extracted with using the command:
+
+`pkcs15-tool --read-public-key 10 -o my-first-tz3-pub-key.pem`
+
+Now the public key can be derived in Tezos format using the key-encoder program from Polychain Labs (see info on install and use _key-encoder_ somewhere above here):
+
+`/home/<user>/go/bin/key-encoder my-first-tz3-pub-key.pem`
+
+and the output is something like this:
+
+_Tezos Public Key:  p2pk75Y1yosQjRdjY5Kes6JWyy3fMF556AXrYfKGwdoU2wh7RC5yy9d_\
+_Tezos Public Key Hash:  tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk_
+
+As discussed earlier, to use the tezos-HSM-Signer from Polychain Labs a file with the key info needs to be created. The file (e.g. key1.yaml) should look like this:
+
+_- Name: tz3 number 1_\
+  _PublicKeyHash: tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk_\
+  _PublicKey: p2pk75Y1yosQjRdjY5Kes6JWyy3fMF556AXrYfKGwdoU2wh7RC5yy9d_\
+  _HsmSlot: 0_\
+  _HsmLabel: my-first-tz3-key_\
+_- Name: ""_
+
+Now the command to launch the signer is the following:
+
+`/home/<user>/go/bin/tezos-hsm-signer --bind "localhost:8733" --hsm-so "/usr/lib64/pkcs11/opensc-pkcs11.so" --hsm-pin "123456" --enable-generic --enable-voting --enable-tx --tx-daily-max 99 --keyfile "/home/<user>/key1.yaml" --debug`
+
+See earlier description on how to replace the input of the user PIN number with an input file with the user PIN number.
+and details about this command. Note that comparing the similar use with SoftHSM2 the library _libsofthsm2.so_ has been replaced with _opensc-pkcs11.so_.\
+Same as before, the link to the private key stored in the Nitrokey HSM 2 should be imported with the following command
+
+`./tezos-client import secret key alias_for_the_HSM_key http://localhost:8733/tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk`
+
+and now the key is fully operational, for example to make a transfer:
+
+`./tezos-client transfer 0.02 from alias_for_the_HSM_key to some_recipient`
 
 ### TO BE CONTINUED ###
+TO DISCUSS\
+launching the baker/endorser\
+use of the Nitrokey HSM 2 from a different machine not running the tezos node.
 
 
 
