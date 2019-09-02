@@ -263,12 +263,30 @@ and now the key is fully operational, for example to make a transfer:
 
 `./tezos-client transfer 0.02 from alias_for_the_HSM_key to some_recipient`
 
-### TO BE CONTINUED ###
-TO DISCUSS\
-launching the baker/endorser\
-use of the Nitrokey HSM 2 from a different machine not running the tezos node.
+++++++++++++++++++++++++++++++++++++++++
 
-On 
+The basic setup of the tezos-signer  operating from a remote machine (within a local network) was describe on 
+section [F-25) of page b](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-09-02-19)).\
+The same applies also with a Nitrokey HSM 2 plugged in to a machine that only runs the tezos-hsm-signer program while the Tezos node runs on a different machine.
+The command to launch the signer is something like this:
+
+`/home/<user>/go/bin/tezos-hsm-signer --bind "192.168.0.9:9783" --hsm-so "/usr/lib64/pkcs11/opensc-pkcs11.so" --hsm-pin-file /home/<user>/pin.txt --keyfile "/home/<user>/key1.yaml" --debug`
+
+where the local IP address of the signer machine is _192.168.0.9_ (it can be something else, depending on the DSL router setup). Note that the user PIN is included in the file pin.txt (location and filename can be defined differently, for example a different file on a USB flash drive).
+Note also that the above command allos only for baking/endorsing operations, no transactions or voting are allowed (compare the command with the one given earlier). Note that a port, in this case 9783, must be opened through the firewall (see [section F-25) of page b](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-09-02-19))).\
+To import the link to the key stored on the Nitrokey HMS 2, the command to be used on the Tezos node machine is similar to the one given earlier:
+
+`./tezos-client import secret key alias_for_the_HSM_key http://192.168.0.9:9783/tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk`
+
+Now the baker program can be launched on the tezos node with a command similar to the one given in section [F-25)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-09-02-19)):
+
+`./tezos-baker-004-Pt24m4xi -R http://192.168.0.9:9783/tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk run with local node /<some_location>/.tezos-node alias_for_the_HSM_key`
+
+and similar for the endorser program:
+
+`./tezos-endorser-004-Pt24m4xi -R http://192.168.0.9:9783/tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk run alias_for_the_HSM_key`
+
+
 
 
 
