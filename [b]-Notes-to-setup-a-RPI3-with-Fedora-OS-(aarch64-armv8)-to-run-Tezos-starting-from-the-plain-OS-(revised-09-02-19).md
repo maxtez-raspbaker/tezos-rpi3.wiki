@@ -655,7 +655,7 @@ and similar for the endorser program. The non-default port 8733 is used for the 
 
 +++++++++++++++++++++++++++++++++++++++++
 
-If the remote-signer is launched from a remote machine not running a tezos node, the command is similar to the one above here but the address of the remote machine needs to be specified:
+If the tezos-signer is launched from a remote machine not running a tezos node, the command is similar to the one above here but the address of the remote machine needs to be specified:
 
 `./tezos-signer -d /home/<user>/.tezos-signer launch socket signer -a 192.168.0.9 -p 9793 -M 0x01,0x02`
 
@@ -677,7 +677,7 @@ _BROADCAST=192.168.0.255_
 then restart the network (`nmcli con load /etc/sysconfig/network-scripts/ifcfg-eth0` and `nmcli con up eth0`) or reboot the machine.\
 The local network IP address of the machines is assigned by the local router or modem. This address can be reserved, for example the local IP address of the tezos-signer machine will always be 192.168.0.9. One would need to enter the configuration page of the router or modem and assign a unique IP address to a particular machine identified by the MAC address of the ethernet card on that machine. The specific instructions for the task depends on the router model.
 
-On the machine running the node all the commands described earlier to import the secret key and launch the baking and endorsing programs should be modified to include the correct IP address of the remote-signer by replacing _tcp://localhost:9793_ with _tcp://192.168.0.9:9793_
+On the machine running the node all the commands described earlier to import the secret key and launch the baking and endorsing programs should be modified to include the correct IP address of the tezos-signer by replacing _tcp://localhost:9793_ with _tcp://192.168.0.9:9793_
 
 
 ***
@@ -716,14 +716,14 @@ _DISPLAY=$D xterm -geometry 120x40+0+470 -hold -e bash -c "/home/tzuser/tezos/te
 _sleep 10_
 
 The _sleep_ statements gives the RPI3 some time to complete the various tasks before starting a new one.\
-Replace _tcp://localhost:9793/_ with _tcp://192.168.0.9:9793/_ if the remote-signer is located on a different machine, for example one with IP address 192.168.0.9.\
+Replace _tcp://localhost:9793/_ with _tcp://192.168.0.9:9793/_ if the tezos-signer is located on a different machine, for example one with IP address 192.168.0.9.\
 In the script the line "D=$(ls /tmp/.X11-unix |tr 'X' ':')" defines the display number that is used by the GUI.
 If the _sudo_ command is disabled (as it should) make sure that the following lines are included in the sudoers file, as root type `visudo` and add at the end of the file:
 
 _<[]()user[]()> ALL=(root) !ALL_\
 _<[]()user[]()> ALL=(root) NOPASSWD:/bin/tee_
 
-The automatic restart is very practical but only in combination with the remote-signer, even running on a local machine, because the baker and endorser programs do not need the password to operate since the remote-signer is handling the signing and it does not need a restart.\
+The automatic restart is very practical but only in combination with the tezos-signer, even running on a local machine, because the baker and endorser programs do not need the password to operate since the tezos-signer is handling the signing and it does not need a restart.\
 A problem may arise if the timing of the automatic restart operation overlap with a baking or endorsing slot. The above
 script should be modified to 1) probe for the current blockchain head number,  2) assess the proximity of incoming baking and endorsing 3) eventually delay the restart. This modified script can be found on [page [d]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bd%5D-Bash-script-to-automatically-restart-Tezos-programs-wisely).
 
