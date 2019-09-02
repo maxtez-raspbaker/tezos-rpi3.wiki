@@ -1,4 +1,3 @@
-**...ALMOST DONE...**
 
 The [Nitrokey HSM 2](https://shop.nitrokey.com/shop/product/nitrokey-hsm-2-7) is a tamper-resistant USB hardware storage unit for cryptographic keys. Just to be clear, I have no affiliation or financial interest in sponsoring any Nitrokey product. 
      
@@ -268,6 +267,8 @@ and now the key is fully operational, for example to make a transfer:
 TO DISCUSS\
 launching the baker/endorser\
 use of the Nitrokey HSM 2 from a different machine not running the tezos node.
+
+On 
 
 
 
