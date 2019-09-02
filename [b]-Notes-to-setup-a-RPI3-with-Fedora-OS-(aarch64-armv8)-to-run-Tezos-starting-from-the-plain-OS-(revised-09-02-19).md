@@ -141,7 +141,7 @@ Type:
 
 `dnf install nmap policycoreutils-python-utils crontabs`
 
-check the status of the network and disable the wifi connection (for security reason):
+check the status of the network and turnoff the wifi connection (for security reason):
 
 `nmcli general status`\
 `nmcli device status`
@@ -152,6 +152,12 @@ check the status of the network and disable the wifi connection (for security re
 to look for open ports:
 
 `nmap -sT -O localhost`
+
+To save some ram memory, disable completely bluetooth (and wifi) on boot. Edit the file _/boot/efi/config.txt_ and add
+the following lines (first line for bluetooth, second line for wifi): 
+
+_dtoverlay=pi3-disable-bt_\
+_dtoverlay=pi3-disable-wifi_
 
 
 ***
