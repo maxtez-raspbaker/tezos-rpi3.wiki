@@ -3,7 +3,7 @@ The [Nitrokey HSM 2](https://shop.nitrokey.com/shop/product/nitrokey-hsm-2-7) is
      
 Why not considering other HSM (hardware secure module) products (e.g. Yubico)? I personally like that both hardware and software are open-source (including the firmware). Other reasons to choose Nitrokey are listed on their [web-site](https://www.nitrokey.com/).
 
-Why not a Ledger? The Nitrokey HSM 2 can store up to 300 ECC keys (Tezos implicit accounts). When used in combination with the [Tezos-HSM-Signer](https://gitlab.com/polychainlabs/tezos-hsm-signer) from Polychain Labs, multiple keys can be enabled at the same time for any type of operation (transaction, voting, baking). Practical use case (discussed later), a Tezos signer machine offline, connected via a local network to multiple Tezos nodes, each one handling a different account. This is actually my RPI3 Tezos setup.
+Why not a Ledger? The Nitrokey HSM 2 can store up to 300 ECC keys (Tezos implicit accounts). When used in combination with the [Tezos-HSM-Signer](https://gitlab.com/polychainlabs/tezos-hsm-signer) from Polychain Labs, multiple keys can be enabled at the same time for any type of operation (transaction, voting, baking). Practical use case (discussed later), a Tezos signer machine offline, connected via a local network to multiple Tezos nodes, each one handling a different account/key. This is actually my RPI3 Tezos setup.
 
 ***
 
@@ -13,7 +13,7 @@ First install few Linux packages, with Fedora, type as a root:
   
 `dnf install opensc softhsm`   
    
-then we want to get access to the utility as a user. Create two directories in the user folder: _/home/<[]()user[]()>/.config/softhsm2_ and also _/home/<[]()user[]()>/.config/softhsm2/tokens_. Then copy the file /etc/softhsm2.conf in _/home/<[]()user[]()>/.config/softhsm2_ and make sure the file is set with <[]()user[]()> ownership (`chown <[]()user[]()> softhsm.conf` and  `chgrp <[]()user[]()> softhsm.conf`). Then edit the file and add the following line:    
+then we want to get access to the utility as a user. Create two directories in the user folder: _/home/<[]()user[]()>/.config/softhsm2_ and also _/home/<[]()user[]()>/.config/softhsm2/tokens_ Then copy the file /etc/softhsm2.conf in _/home/<[]()user[]()>/.config/softhsm2_ and make sure the file is set with <[]()user[]()> ownership (`chown <user> softhsm.conf` and  `chgrp <user> softhsm.conf`). Then edit the file and add the following line:    
 
 _directories.tokendir = /home/<[]()user[]()>/.config/softhsm2/tokens/     
 
@@ -37,7 +37,7 @@ Now we can create a private key using for example the secp256k1 algorithm which 
 
 `openssl ecparam -name secp256k1 -genkey -noout -out secp256k1-key.pem`
 
-the key is stored in the file _secp256k1-key.pem_. To extract the public key:
+the key is stored in the file _secp256k1-key.pem_ (arbitrary). To extract the public key:
 
 `openssl ec -in secp256k1-key.pem -pubout -out secp256k1-key-pub.pem`
 
@@ -50,15 +50,15 @@ Now we can store the private key in the token slot:
 `softhsm2-util --import secp256k1-key.p8.pem --label "Account-1 secp256k1" --id 1111 --token "Account-1"`
 
 (the label name and the id number are arbitrary). Use the command `softhsm2-util --show-slots` to check the status, and also to retrieve the slot number (e.g. _1558605113_).     
-Now we need to derive the Tezos keys from the keys in PEM format. For this we can use another great utility from Polychain Labs (key-encoder). Before installing the program which is written in go, as a root install the go compiler with:
+Now we need to derive the Tezos keys from the keys in PEM format. For this we can use another great utility from Polychain Labs ([key-encoder](https://gitlab.com/polychainlabs/key-encoder)). Before installing the program which is written using the go programming language, as a root install the go compiler with:
 
 `dnf install golang`
 
-then create a directory _/home/<[]()user[]()>/go_ and download and compile the key-encoder program with:
+then create a directory _/home/<[]()user[]()>/go_ and download and compile the key-encoder program with the following command:
 
 `go get -u gitlab.com/polychain/key-encoder`
 
-We can also install the tezos-hsm-signer program with:
+We can also download and install the tezos-hsm-signer program with:
 
 `go get -u gitlab.com/polychain/tezos-hsm-signer`
 
@@ -71,7 +71,7 @@ _Tezos Secret Key:  spsk2J245hLjTC5E1eDBtZWRnF7UFvaegdl5j2gN8BdbTWiDY26ZdB_
 _Tezos Public Key:  sppk7csgKD4NUKoCeq17zH5ZLQQPAUpBSda9PGpfg9ags3jU1L8aYQ3_    
 _Tezos Public Key Hash:  tz2TYCfZ21b4LntYyGoJPbR81nAwgQCY3q5N_
 
-After this operation, the file _secp256k1-key.pem_ should be deleted or stored elsewhere.\
+After this operation, the file _secp256k1-key.pem_ should be deleted or moved elsewhere since it contains the private key. It is not needed anymore because the private key is stored inside the token slot.\
 With the above info we have to create a file (e.g. _key.yaml_) with the details to access the private key which should look like this:
 
 _- Name: secp256k1_\
@@ -87,7 +87,7 @@ To launch the tezos signer type:
  
 note that with the above command the signer runs on the Tezos node (not on a remote machine) and communication with Tezos takes place via the localhost on port 8733 (arbitrary). In addition the `--hsm-pin` is the user PIN defined earlier.
 For additional info see the readme in the [Polychain Labs repository](https://gitlab.com/polychainlabs/tezos-hsm-signer).\
-It is convenient to replace the input of the user PIN  with a file that stores the user PIN (for example _pin.txt_), in this case replace `--hsm-pin "1234"` with the flag --hsm-pin-file /home/<user>/.config/softhsm2/pin.txt`.
+It is convenient to replace the input of the user PIN  with a file that stores the user PIN (for example _pin.txt_), in this case replace `--hsm-pin "1234"` with the flag `--hsm-pin-file /<some-location>/pin.txt`.
 The file _pin.txt_ can be removed after the program has been launched.\
 Now the private key can be imported with the command:
 
@@ -103,16 +103,16 @@ To make a transfer (just a simulation using the flag `--dry-run`):
  `./tezos-client transfer 0.001 from secp256k1 to some-recipient --dry-run`
 
 Final note. The use of the SoftHSM utility creates a token on the hard disk where the private key is stored. 
-The only protection is provided by the user PIN. The level of security is no better than having a Tezos encrypted private key stored in the folder _/home/<[]()user[]()>/.tezos-signer_ folder\.
+The only protection is provided by the user PIN. The level of security is no better than having a basic wallet with the Tezos encrypted private key stored in the folder _/home/<[]()user[]()>/.tezos-signer_ folder\.
 
-For this reason this is not a recommended setup for real use with real XTZ on the Tezos mainnet network, unless the tezos-hsm-signer runs on a different machine connected only within a local network.
+For this reason this is not a recommended setup for real use with real XTZ on the Tezos mainnet network, unless the token slot with the private key and the tezos-hsm-signer program are on a different machine connected only within a local network.
 
 
 ***
 
 **Setup and use of the Nitrokey HSM 2**
  
-Some info about the installation of the Nitrokey HSM 2 [here](https://www.nitrokey.com/documentation/installation#p:nitrokey-hsm&os:linux) and [here](https://raymii.org/s/articles/Get_Started_With_The_Nitrokey_HSM.html).\
+Some info about the installation of the Nitrokey HSM 2 can be found [here](https://www.nitrokey.com/documentation/installation#p:nitrokey-hsm&os:linux) and [here](https://raymii.org/s/articles/Get_Started_With_The_Nitrokey_HSM.html).\
 The setup of the Nitrokey HSM 2 begins with the installation of few packages (names may differ for different Linux distros) as a root:
 
 `dnf install opensc ccid pcsc-tools`
@@ -147,7 +147,8 @@ A couple of commands to check the card:
 `pcsc_scan`\
 `opensc-tool --list-readers`
 
-The Nitrokey HSM 2 can implement a backup system to help restore the private keys on the same card or a new one in case of accident. The method involves the creation of one or more Device Key Encryption Keys (DKEK). The DKEK is a 256-Bit AES key. The command to create a DKEK key stored in the file _dkek-share-1.pbe_ (arbitrary) is the following:
+The Nitrokey HSM 2 can implement a backup system to help restore the private keys on the same card or a new one in case of accident. The method involves the creation of one or more Device Key Encryption Keys (DKEK). 
+The DKEK is a 256-Bit AES key. The command to create a DKEK key stored in the file _dkek-share-1.pbe_ (arbitrary) is the following:
 
 `sc-hsm-tool --create-dkek-share dkek-share-1.pbe`
 
@@ -156,7 +157,8 @@ Now the Nitrokey HSM 2 can be initialize:
 
 `sc-hsm-tool --initialize --so-pin 3537363231383830 --pin 648219 --dkek-shares 3`
 
-please note: when the card is initialized for the first time 3537363231383830 is the default so-pin (security officer pin for administration purposes), it should be changed (see below). 648219 is also the default user pin and should be changed as well. 3 DKEK keys (arbitrary number) will be used to import/export any key stored on the card. The flag can be omitted, in that case no backup will be possible. 
+Please note: when the card is initialized for the first time 3537363231383830 is the default so-pin (security officer pin for administration purposes), it should be changed (see below). 648219 is also the default user pin and should be changed as well. 3 DKEK keys (arbitrary number) will be used to import/export any key stored on the card. The flag can be omitted, in that case no backup will be possible. 
+See also [the n-of-m threashold scheme](https://github.com/OpenSC/OpenSC/wiki/SmartCardHSM) for a more advanced protection measure.
 
 A couple of commands to check the status:
 
@@ -167,7 +169,7 @@ The card is not fully initialized until the 3 DKEK keys are imported:
 
 `sc-hsm-tool --import-dkek-share dkek-share-1.pbe`
 
-this command should be repeated to import the other 2 DKEK keys.
+this command should be repeated to import the other 2 DKEK keys. Once the DKEK keys have been imported the files should be removed and stored separately in super-safe locations.
 
 To change the SO PIN:
 
@@ -183,23 +185,24 @@ or
 
 `pkcs11-tool --login --login-type so --so-pin=7537373231384831 --init-pin --new-pin=123456`
 
-the user PIN consists of 4-16 ASCII characters. Note that only 3 attempts are allowed to input the user PIN before
-the card is blocked. It can be unlocked without any loss of data with the last command above here which requires the input of the SO PIN.
+the user PIN consists of 4-16 ASCII characters. Note that, when the user PIN is required by a particular operation,
+only 3 attempts are allowed to input the correct user PIN number before the card is blocked. It can be unlocked without any loss of data with the last command above here which requires the input of the SO PIN.
 
 Important: the card can be re-initialized with the command given earlier (`sc-hsm-tool --initialize...`), the user PIN and the number of DKEK keys can be changed but the SO PIN must be the one currently in use, don't loose the SO PIN number or the card becomes unusable!\
-Once the card has been re-initialized the DKEK should be imported as well, regardless whether they are the old ones or new keys.
+Once the card has been re-initialized the DKEK should be imported as well, even if the same DKEK key(s) are used again.
 
-Now we can finally create a pair of keys (public/private) that can be used with Tezos.\
+Now we can finally create a pair of keys (public/private) that will keep our XTZ.\
 Nitrokey HSM 2 supports two of the three cryptographic curves available to generate Tezos keys, secp256k1 (tz2) and NIST-p256 (tz3). However in my test I found that with a tz2 key stored on the card, Tezos operations cannot be successfully signed, that is the signature is not cryptographically correct. At the moment the reason is unclear, it is not a problem of the Tezos-HSM-Signer from Polychain Labs. It could be be related to the opensc-pkcs11.so or the pkcs11-tool utility.
 
-The tz3 key instead works perfectly!\
+The tz3 key instead works perfectly!
+
 To generate a NIST-p256/secp256r1/prime256v1 key pair (tz3):
 
 `pkcs11-tool --module /usr/lib64/pkcs11/opensc-pkcs11.so --login --pin 123456 --keypairgen --key-type EC:prime256v1 --id 10 --label "my-first-tz3-key"`
 
 where the id number (10) and the label are arbitrary. Up to 300 key-pairs can be generated and stored using a command similar to the one above.\
 A practical note: in my tests I found that the sequence of key-pairs defined by the flags `--key-type`, `--id` and `--label` are unique and cannot be changed even after re-initializing the card. For example, if the above command
-refers to the third key-pair generated on the card and the Nitrokey HSM 2 is later re-initialized, the third key-pair after re-initialization will always have the same features (key-type, id, label), even if new flags are applied or if new DKEK keys (or no DKEK) are used. 
+refers to the third key-pair generated on the card and the Nitrokey HSM 2 is later re-initialized, the third key-pair after re-initialization will always have the same features (key-type, id, label), even if new flags are applied or if new DKEK keys are created/imported (or there are no DKEK keys at all). 
 
 To check the new keys:
 
@@ -213,16 +216,19 @@ Then the following command will generate a file _wrap-key-1.bin_ (arbitrary) tha
 
 `sc-hsm-tool --wrap-key wrap-key-1.bin --key-reference 1 --pin 123456`
 
-where _1_ is the "Key ref" number retrieved with the previous command `pkcs15-tool --dump`. 
+where _1_ is for example the "Key ref" number retrieved with the previous command `pkcs15-tool --dump`. No need to say that the file _wrap-key-1.bin_ should be kept in a safe location (different that the location of the DKEK file(s)).
 
-To restore a backup key on the same card or a new Nitrokey HSM 2, one needs the DKEK file(s) used to wrap the key (e.g. dkek-share-1.pbe), the associated password(s) and the encrypted key file (e.g. wrap-key-1.bin)
+To restore a backup key on the same card or a different Nitrokey HSM 2, one needs:\
+a) the DKEK file(s) used to wrap the key (e.g. dkek-share-1.pbe),\
+b) the associated password(s) and            
+c) the encrypted key file(s) (e.g. wrap-key-1.bin)
 
 The commands to initialize a card and to import the DKEK keys have been given earlier. The last command to import the private key is the following:
  
 `sc-hsm-tool --unwrap-key wrap-key-1.bin --key-reference 3 --pin 654321 --force`
 
 where the "Key ref" number does not have to be the original number and, in this example the user PIN has been also redefined.\
-Almost the final piece of information, this is the command to remove the key identified by the flag `--id 10`:
+Almost the final piece of information, this is the command to remove a particular key identified by the flag `--id 10`:
 
 `pkcs11-tool --module /usr/lib64/pkcs11/opensc-pkcs11.so --login --pin 123456 --delete-object --type privkey --id 10`
 
@@ -240,7 +246,7 @@ and the output is something like this:
 _Tezos Public Key:  p2pk75Y1yosQjRdjY5Kes6JWyy3fMF556AXrYfKGwdoU2wh7RC5yy9d_\
 _Tezos Public Key Hash:  tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk_
 
-(only the public key is derived). As discussed earlier, to use the tezos-HSM-Signer from Polychain Labs a file with the key info needs to be created. The file (e.g. key1.yaml) should look like this:
+(note that only the public key is derived). As discussed earlier, to use the tezos-HSM-Signer from Polychain Labs, a file with the key info needs to be created. The file (e.g. key1.yaml) should look like this:
 
 _- Name: tz3 number 1_\
   _PublicKeyHash: tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk_\
@@ -253,38 +259,40 @@ Now the command to launch the signer is the following:
 
 `/home/<user>/go/bin/tezos-hsm-signer --bind "localhost:8733" --hsm-so "/usr/lib64/pkcs11/opensc-pkcs11.so" --hsm-pin "123456" --enable-generic --enable-voting --enable-tx --tx-daily-max 99 --keyfile "/home/<user>/key1.yaml" --debug`
 
-See earlier description on how to replace the input of the user PIN number with an input file with the user PIN number.
-and details about this command. Note that comparing the similar use with SoftHSM2 the library _libsofthsm2.so_ has been replaced with _opensc-pkcs11.so_.\
+See earlier description on how to replace the input of the user PIN number with an input file with the user PIN number
+and some info about this command. Comparing the similar use with SoftHSM2, one can see that the library _libsofthsm2.so_ has been replaced with _opensc-pkcs11.so_.\
 Same as before, the link to the private key stored in the Nitrokey HSM 2 should be imported with the following command
 
 `./tezos-client import secret key alias_for_the_HSM_key http://localhost:8733/tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk`
 
-and now the key is fully operational, for example to make a transfer:
+where _alias_for_the_HSM_key_ is an arbitrary name. And now the key is fully operational, for example to make a transfer:
 
 `./tezos-client transfer 0.02 from alias_for_the_HSM_key to some_recipient`
 
 ++++++++++++++++++++++++++++++++++++++++
 
 The basic setup of the tezos-signer  operating from a remote machine (within a local network) was describe on 
-section [F-25) of page b](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-09-02-19)).\
+section [F-25) of page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-09-02-19)).\
 The same applies also with a Nitrokey HSM 2 plugged in to a machine that only runs the tezos-hsm-signer program while the Tezos node runs on a different machine.
 The command to launch the signer is something like this:
 
 `/home/<user>/go/bin/tezos-hsm-signer --bind "192.168.0.9:9783" --hsm-so "/usr/lib64/pkcs11/opensc-pkcs11.so" --hsm-pin-file /home/<user>/pin.txt --keyfile "/home/<user>/key1.yaml" --debug`
 
-where the local IP address of the signer machine is _192.168.0.9_ (it can be something else, depending on the DSL router setup). Note that the user PIN is included in the file pin.txt (location and filename can be defined differently, for example a different file on a USB flash drive).
-Note also that the above command allos only for baking/endorsing operations, no transactions or voting are allowed (compare the command with the one given earlier). Note that a port, in this case 9783, must be opened through the firewall (see [section F-25) of page b](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-09-02-19))).\
+where the local IP address of the signer machine is _192.168.0.9_ (it can be something else, depending on the DSL router setup). Note that the user PIN is included in the file _pin.txt_ (location and filename can be defined differently, for example a different file on a USB flash drive that can be removed after the signer is launched).
+Note also that the above command allows only for baking/endorsing operations, no transactions or voting are allowed (compare the command with the one given earlier). Final remark, a port, in this case 9783, must be opened through the firewall (see [section F-25) of page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-09-02-19))).\
 To import the link to the key stored on the Nitrokey HMS 2, the command to be used on the Tezos node machine is similar to the one given earlier:
 
 `./tezos-client import secret key alias_for_the_HSM_key http://192.168.0.9:9783/tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk`
 
-Now the baker program can be launched on the tezos node with a command similar to the one given in section [F-25)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-09-02-19)):
+Now the baking program can be launched on the tezos node with a command similar to the one given in section [F-25)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-09-02-19)):
 
 `./tezos-baker-004-Pt24m4xi -R http://192.168.0.9:9783/tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk run with local node /<some_location>/.tezos-node alias_for_the_HSM_key`
 
-and similar for the endorser program:
+and similar for the endorsing program:
 
 `./tezos-endorser-004-Pt24m4xi -R http://192.168.0.9:9783/tz3XpeMdS15SzLddm6jRknG65fsHTeBtoYCsk run alias_for_the_HSM_key`
+
+
 
 
 
