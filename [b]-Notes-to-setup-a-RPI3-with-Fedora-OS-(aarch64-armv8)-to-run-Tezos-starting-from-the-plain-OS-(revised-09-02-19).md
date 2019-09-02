@@ -634,9 +634,9 @@ where it is assumed that _192.168.0.5_ is the local ip address of the running no
 
 ***
 
-F-25) Use a remote signer (locally and remotely)
+F-25) Use of the Tezos signer (locally and remotely)
 
-The main advantage of using the remote signer is that the password of the secret key needs to be provided only at the start of tezos-signer program. The tezos-baker and tezos-endorser can be restarted as needed (see next section) while the tezos-signer keeps running. To launch the tezos-signer on the same machine running the node:
+The main advantage of using the Tezos signer is that the password of the secret key needs to be provided only at the start of tezos-signer program. The tezos-baker and tezos-endorser can be restarted as needed (see next section) while the tezos-signer keeps running. To launch the tezos-signer on the same machine running the node:
 
 `./tezos-signer -d /home/<user>/.tezos-signer launch socket signer -p 9793 -M 0x01,0x02`
 
