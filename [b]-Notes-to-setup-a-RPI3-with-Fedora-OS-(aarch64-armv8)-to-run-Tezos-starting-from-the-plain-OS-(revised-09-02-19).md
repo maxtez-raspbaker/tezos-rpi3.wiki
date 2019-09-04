@@ -153,7 +153,7 @@ to look for open ports:
 
 `nmap -sT -O localhost`
 
-To save some ram memory, disable completely bluetooth (and wifi) on boot. Edit the file _/boot/efi/config.txt_ and add
+To disable completely bluetooth (and wifi) on boot, edit the file _/boot/efi/config.txt_ and add
 the following lines (first line for bluetooth, second line for wifi): 
 
 _dtoverlay=pi3-disable-bt_\
