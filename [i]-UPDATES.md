@@ -1,5 +1,5 @@
 ***
-****09/02/2019****: Small update to completely disable bluetooth and wifi on boot and save some ram memory
+****09/02/2019****: Small update to completely disable bluetooth and wifi on boot
 [page [b], F-6)](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-09-02-19)).
 
 ***
