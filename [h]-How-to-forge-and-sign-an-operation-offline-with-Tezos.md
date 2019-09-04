@@ -32,7 +32,7 @@ We also need the hash of the head of the Tezos chain using:
 the output is something like this: _BLQG6Z3Q58HJ2vsrskk7Py1zjPeuMPSwvKWcWL9qgzT4o2tK5Kv_         
 Now we can forge the operation (for example a transfer of 0.5 XTZ):
 
-`/home/<user>/tezos/tezos-client -d /home/max/.tezos-client1 rpc post /chains/main/blocks/head/helpers/forge/operations with   '{"branch": "BLQG6Z3Q58HJ2vsrskk7Py1zjPeuMPSwvKWcWL9qgzT4o2tK5Kv","contents":[{"kind":"transaction","source":"tz-address-of-the-account","destination":"tz-address-of-the-recipient","fee":"1284","counter":"208080","gas_limit": "10300","storage_limit":"0","amount":"500000"}]}'`
+`/home/<user>/tezos/tezos-client -d /home/max/.tezos-client1 rpc post /chains/main/blocks/head/helpers/forge/operations with   '{"branch": "BLQG6Z3Q58HJ2vsrskk7Py1zjPeuMPSwvKWcWL9qgzT4o2tK5Kv","contents":[{"kind":"transaction","source":"tz-address-of-the-account","destination":"tz-address-of-the-recipient","fee":"1284","counter":"2233","gas_limit": "10300","storage_limit":"0","amount":"500000"}]}'`
 
 and the output would be something like this:
 
