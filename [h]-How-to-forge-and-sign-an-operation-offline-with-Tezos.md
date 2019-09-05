@@ -107,7 +107,8 @@ The operation can also be pre-applied with the final parameters:
 
 and make sure that the _"operation_result": { "status": "applied"_.
 Before actually injecting the operation the signature must be converted from base58check format (_edsigxxx_ or _sigxxx_) to a binary format (like the data) and part of the head and tail of the string should be removed 
-(see [{1}](https://www.ocamlpro.com/2018/11/21/an-introduction-to-tezos-rpcs-signing-operations/)). The following bash script does the job:
+(see [{1}](https://www.ocamlpro.com/2018/11/21/an-introduction-to-tezos-rpcs-signing-operations/)).       
+The following bash script does the job:
 
 _#! /bin/bash_
 
