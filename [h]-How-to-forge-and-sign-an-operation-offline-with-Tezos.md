@@ -101,13 +101,13 @@ _...._\
 The important outcome is that the operation has been successfully applied (_"status": "applied"_) and that the 
 _consumed_gas": "10200"_ which is slightly below the gas we have used for the operation (10300). If the gas needs to be adjusted, then we need to forge a new operation and repeat the steps up to this point.
 
-The operation can also be pre-applied with the final parameters 
+The operation can also be pre-applied with the final parameters: 
 
 `/home/<user>/tezos/tezos-client -addr 10.0.0.8 -port 8736 rpc post /chains/main/blocks/head/helpers/preapply/operations with '[{"protocol":"Pt24m4xiPbLDhVgVfABUjirbmda3yohdN82Sp9FeuAXJ4eV9otd","branch":"BLQG6Z3Q58HJ2vsrskk7Py1zjPeuMPSwvKWcWL9qgzT4o2tK5Kv","contents":[{ "kind": "transaction","source":"tz-address-of-the-sender","destination":"tz-address-of-the-receiver","fee":"1284","counter": "2234","gas_limit":"10300","storage_limit":"0","amount":"500000"}],"signature":"edsigtkCcLbuypcx613n5eTTanaWVNrQtBWnspEdk7Qk4c8M44hbRr3vSxYwSWqCiAJ8cZQsGwhnMEkv2SCuL1W92Qyy56tc5Ah"}]'`
 
 and make sure that the _"operation_result": { "status": "applied"_.
 Before actually injecting the operation the signature must be converted from base58check format (_edsigxxx_ or _sigxxx_) to a binary format (like the data) and part of the head and tail of the string should be removed 
-(see [{1}](https://www.ocamlpro.com/2018/11/21/an-introduction-to-tezos-rpcs-signing-operations/)). The following bash programs does the job:
+(see [{1}](https://www.ocamlpro.com/2018/11/21/an-introduction-to-tezos-rpcs-signing-operations/)). The following bash script does the job:
 
 _#! /bin/bash_
 
@@ -127,11 +127,11 @@ _)_\
 _unset dcr; for i in {0..57}; do dcr+="${i}s${base58[i]}"; done_\
 _function decodeBase58() {_\
   _echo -n "$1" | sed -e's/^\(1*\).*/\1/' -e's/1/00/g' | tr -d '\n'_\
-  _unset hex; while read line; do hex+=$(echo -n $line | tr -d '/ \n'); done \_       
+  _unset hex; while read line; do hex+=$(echo -n $line | tr -d '/ \n'); done \\_       
   _<<< $(dc -e "$dcr 16o0$(sed 's/./ 58*l&+/g' <<<$1)p")_\
-  _if [ `expr $(echo -n $hex | wc -c) % 2` -gt 0 ]; then echo -n "0$hex"; else echo -n $hex; fi_\
+  _if [ \`expr $(echo -n $hex | wc -c) % 2` -gt 0 ]; then echo -n "0$hex"; else echo -n $hex; fi_\
 _}_
-
+ 
 _output=$(decodeBase58 $sign)_\
 _# echo $output_\
 _# use this if signed with the usual command_\
@@ -145,7 +145,7 @@ If the remote-signer is used then comment/uncomment the relevant lines near the 
 The output is something like this:
 
 _edsigtkCcLbuypcx613n5eTTanaWVNrQtBWnspEdk7Qk4c8M44hbRr3vSxYwSWqCiAJ8cZQsGwhnMEkv2SCuL1W92Qyy56tc5Ah_\
-_output:_\ _5EBBF12C0018EE580172FF31417331CB3F4442F10C18E2945A2FAB07EFA5C8873D09CC94B3FFA6D6A7557F0EF9663F0944A53911F343E37A79E2E7AFDA65370D_  
+_output: 5EBBF12C0018EE580172FF31417331CB3F4442F10C18E2945A2FAB07EFA5C8873D09CC94B3FFA6D6A7557F0EF9663F0944A53911F343E37A79E2E7AFDA65370D_  
 
 
 ### to be continued...
