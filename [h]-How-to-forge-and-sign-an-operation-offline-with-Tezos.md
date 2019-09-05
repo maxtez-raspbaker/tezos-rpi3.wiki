@@ -46,9 +46,106 @@ The next step is to sign the data on the local machine:
 `/home/<user>/tezos/tezos-client sign bytes 0x035ac6c138159603caf6cb86edecf17cb97fcdbb40c4565e1a1b6473b8c49bf3a0080000c7e427bcb6dbbd87e98b7282cd60b6ad85e12f20840ad0d90cbc5000a0c21e0000bc569ac8f60a30b1c78529f5322b92702cd4b33600 for alias-of-the-sender`
 
 Following this command, the password of the encrypted key of the sender must be provided.
-It is assumed that the keys are stored in the default location (/.tezos-client). Note that the the string _0x03_ has been pre-appended to the data. It indicates a generic operation (it is not a baking or endorsing operation).
+It is assumed that the keys are stored in the default location (/.tezos-client). Note that the the string _0x03_ has been pre-appended to the data. It indicates a generic operation (it is not a baking or endorsing operation). The output looks like this:
 
-If multiple transactions are needed, it is convenient to use the tezos-signer program because the password is only required once after launching the tezos-signer program. Alternatively one can use an account stored on a Ledger or another HSM like a Nitrokey HSM 2. In the latter case one needs to use the tezos-HSM-Signer progrma from Polychain Labs (see [page[g]]()).
+_Signature: edsigtkCcLbuypcx613n5eTTanaWVNrQtBWnspEdk7Qk4c8M44hbRr3vSxYwSWqCiAJ8cZQsGwhnMEkv2SCuL1W92Qyy56tc5Ah_
+
+If multiple transactions are needed, it is convenient to use the tezos-signer program because the password is only required once after launching the tezos-signer program. Alternatively one can also use an account stored on a Ledger or another HSM like a Nitrokey HSM 2. In the latter case one needs to use the tezos-HSM-Signer progrma from Polychain Labs (see [page[g]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-Hands-on-the-Nitrokey-HSM-2-and-Tezos-HSM-Signer)).        
+When the keys are not stored on a HSM, it is simpler to make a copy of the keys in a new folder (e.g. /.tezos-client0),
+then launch the signer:
+
+`/home/max/tezos/tezos-signer -d /home/<user>/.tezos-client0 launch socket signer -p 9792`
+
+where the port 9792 is arbitrary. Then the link to the key should be imported in the default location (/.tezos-client):
+
+`/home/<user>/tezos/tezos-client -d /home/max/.tezos-client0 import secret key alias-of-the-sender tcp://localhost:9792/tz-address-of-the-sender -f`
+
+and now one can sign any number of operations on the machine offline without the need of re-entering the password each time:
+
+`/home/<user>/tezos/tezos-client -R tcp://localhost:9792/tz-address-of-the-sender sign bytes 0x035ac6c138159603caf6cb86edecf17cb97fcdbb40c4565e1a1b6473b8c49bf3a0080000c7e427bcb6dbbd87e98b7282cd60b6ad85e12f20840ad0d90cbc5000a0c21e0000bc569ac8f60a30b1c78529f5322b92702cd4b33600 for alias-of-the-sender`
+
+and the output is something like this:
+
+_Signature: sigaP9DYh5Ygm3wrnnWRcPqHDyc2KxCsvHSYt1P4k5bnL6kseqMA1MsVhXUEav4pxG7sPf2BzzQ8xFhQs8MMo4DvtyBZ24aY_
+
+Note that the signature is slightly different from the one obtained without the tezos-signer even though the data and the signer are the same. We can check that the signature is correct:
+
+`/home/<user>/tezos/tezos-client check that 0x035ac6c138159603caf6cb86edecf17cb97fcdbb40c4565e1a1b6473b8c49bf3a0080000c7e427bcb6dbbd87e98b7282cd60b6ad85e12f20840ad0d90cbc5000a0c21e0000bc569ac8f60a30b1c78529f5322b92702cd4b33600 was signed by alias-of-the-sender to produce edsigtkCcLbuypcx613n5eTTanaWVNrQtBWnspEdk7Qk4c8M44hbRr3vSxYwSWqCiAJ8cZQsGwhnMEkv2SCuL1W92Qyy56tc5Ah`
+
+or, if we have used the tezos-signer: 
+
+`/home/<user>/tezos/tezos-client check that
+0x035ac6c138159603caf6cb86edecf17cb97fcdbb40c4565e1a1b6473b8c49bf3a0080000c7e427bcb6dbbd87e98b7282cd60b6ad85e12f20840ad0d90cbc5000a0c21e0000bc569ac8f60a30b1c78529f5322b92702cd4b33600 was signed by alias-of-the-sender to produce sigaP9DYh5Ygm3wrnnWRcPqHDyc2KxCsvHSYt1P4k5bnL6kseqMA1MsVhXUEav4pxG7sPf2BzzQ8xFhQs8MMo4DvtyBZ24aY`
+
+We can simulate the operation to check if everything is correct and to find out the real gas requirement
+
+`/home/<user>/tezos/tezos-client -addr 10.0.0.8 -port 8736 rpc post /chains/main/blocks/head/helpers/scripts/run_operation with '{"branch":"BLQG6Z3Q58HJ2vsrskk7Py1zjPeuMPSwvKWcWL9qgzT4o2tK5Kv","contents":[{"kind":"transaction","source":"tz-address-of-the-sender","destination":"tz-address-of-the-recipient","fee": "1284","counter":"2234","gas_limit":"10300","storage_limit":"0","amount": "500000"} ],"signature":"edsigtkCcLbuypcx613n5eTTanaWVNrQtBWnspEdk7Qk4c8M44hbRr3vSxYwSWqCiAJ8cZQsGwhnMEkv2SCuL1W92Qyy56tc5Ah" }'`
+
+We can also use the signature obtained with the tezos-signer (_sigaP9DYh5Ygm3wrnnWRcPqHDyc2KxCsvHSYt1P4k5bnL6kseqMA1MsVhXUEav4pxG7sPf2BzzQ8xFhQs8MMo4DvtyBZ24aY_) to produce the same result.     
+Part of the output is something like this:
+
+_...._\
+_...._\
+            _"operation_result":_\
+              _{ "status": "applied",_\
+                _"balance_updates":_\
+                  _[ { "kind": "contract",_\
+                      _"contract": "tz-address-of-the-sender",_\
+                      _"change": "-500000" },_\
+                    _{ "kind": "contract",_\
+                      _"contract": "tz-address-of-the-recipient",_\
+                      _"change": "500000" } ], "consumed_gas": "10200" } } } ],_\
+  _"signature":_\
+    _"edsigtkCcLbuypcx613n5eTTanaWVNrQtBWnspEdk7Qk4c8M44hbRr3vSxYwSWqCiAJ8cZQsGwhnMEkv2SCuL1W92Qyy56tc5Ah" }_
+
+The important outcome is that the operation has been successfully applied (_"status": "applied"_) and that the 
+_consumed_gas": "10200"_ which is slightly below the gas we have used for the operation (10300). If the gas needs to be adjusted, then we need to forge a new operation and repeat the steps up to this point.
+
+The operation can also be pre-applied with the final parameters 
+
+`/home/<user>/tezos/tezos-client -addr 10.0.0.8 -port 8736 rpc post /chains/main/blocks/head/helpers/preapply/operations with '[{"protocol":"Pt24m4xiPbLDhVgVfABUjirbmda3yohdN82Sp9FeuAXJ4eV9otd","branch":"BLQG6Z3Q58HJ2vsrskk7Py1zjPeuMPSwvKWcWL9qgzT4o2tK5Kv","contents":[{ "kind": "transaction","source":"tz-address-of-the-sender","destination":"tz-address-of-the-receiver","fee":"1284","counter": "2234","gas_limit":"10300","storage_limit":"0","amount":"500000"}],"signature":"edsigtkCcLbuypcx613n5eTTanaWVNrQtBWnspEdk7Qk4c8M44hbRr3vSxYwSWqCiAJ8cZQsGwhnMEkv2SCuL1W92Qyy56tc5Ah"}]'`
+
+and make sure that the _"operation_result": { "status": "applied"_.
+Before actually injecting the operation the signature must be converted from base58check format (_edsigxxx_ or _sigxxx_) to a binary format (like the data) and part of the head and tail of the string should be removed 
+(see [{1}](https://www.ocamlpro.com/2018/11/21/an-introduction-to-tezos-rpcs-signing-operations/)). The following bash programs does the job:
+
+_#! /bin/bash_
+
+_# binary ouput (cutted properly) is the same using either of the two signatures below_\
+_# this is signed with the usual command_\
+_sign="edsigtkCcLbuypcx613n5eTTanaWVNrQtBWnspEdk7Qk4c8M44hbRr3vSxYwSWqCiAJ8cZQsGwhnMEkv2SCuL1W92Qyy56tc5Ah"_\
+_# this is signed with remote-signer_\
+_# sign="sigaP9DYh5Ygm3wrnnWRcPqHDyc2KxCsvHSYt1P4k5bnL6kseqMA1MsVhXUEav4pxG7sPf2BzzQ8xFhQs8MMo4DvtyBZ24aY"_
+
+_echo $sign_
+
+_declare -a base58=(_\
+    _1 2 3 4 5 6 7 8 9_\
+  _A B C D E F G H   J K L M N   P Q R S T U V W X Y Z_\
+  _a b c d e f g h i j k   m n o p q r s t u v w x y z_\
+_)_\
+_unset dcr; for i in {0..57}; do dcr+="${i}s${base58[i]}"; done_\
+_function decodeBase58() {_\
+  _echo -n "$1" | sed -e's/^\(1*\).*/\1/' -e's/1/00/g' | tr -d '\n'_\
+  _unset hex; while read line; do hex+=$(echo -n $line | tr -d '/ \n'); done \_       
+  _<<< $(dc -e "$dcr 16o0$(sed 's/./ 58*l&+/g' <<<$1)p")_\
+  _if [ `expr $(echo -n $hex | wc -c) % 2` -gt 0 ]; then echo -n "0$hex"; else echo -n $hex; fi_\
+_}_
+
+_output=$(decodeBase58 $sign)_\
+_# echo $output_\
+_# use this if signed with the usual command_\
+_cut_output=$(echo $output | cut -c11-138)_\
+_# use this if signed with remote-signer_\
+_# cut_output=$(echo $output | cut -c7-134)_\
+_echo "output:" $cut_output_
+
+Save the above text on a file and make it executable (e.g. `chmod 777 binary_convert.sh`) then run it `./binary_convert.sh`, just replace the input _sign_ string with the the one for the actual operation.
+If the remote-signer is used then comment/uncomment the relevant lines near the end of the program.       
+The output is something like this:
+
+_edsigtkCcLbuypcx613n5eTTanaWVNrQtBWnspEdk7Qk4c8M44hbRr3vSxYwSWqCiAJ8cZQsGwhnMEkv2SCuL1W92Qyy56tc5Ah_\
+_output:_\ _5EBBF12C0018EE580172FF31417331CB3F4442F10C18E2945A2FAB07EFA5C8873D09CC94B3FFA6D6A7557F0EF9663F0944A53911F343E37A79E2E7AFDA65370D_  
 
 
 ### to be continued...
