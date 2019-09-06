@@ -153,6 +153,5 @@ Finally to inject the operation (for real), simply put together the converted si
 
 `/home/<user>/tezos/tezos-client -addr 192.168.0.1 -port 8736 rpc post /injection/operation?chain=main with '"5ac6c138159603caf6cb86edecf17cb97fcdbb40c4565e1a1b6473b8c49bf3a0080000c7e427bcb6dbbd87e98b7282cd60b6ad85e12f20840ad0d90cbc5000a0c21e0000bc569ac8f60a30b1c78529f5322b92702cd4b336005EBBF12C0018EE580172FF31417331CB3F4442F10C18E2945A2FAB07EFA5C8873D09CC94B3FFA6D6A7557F0EF9663F0944A53911F343E37A79E2E7AFDA65370D"' `
 
-This whole procedure can be automated in a script or a program, the script referenced [earlier](https://github.com/figment-networks/tezos-batch-payments/blob/master/tezos-batch-payments.bash) is a nice example for automatic payments.
+This whole procedure can be automated in a script or a program. The script referenced [earlier](https://github.com/figment-networks/tezos-batch-payments/blob/master/tezos-batch-payments.bash) is a nice example for making automatic payments.
 
-### to be continued...
