@@ -1,11 +1,11 @@
 **work in progress**
 
-The content of this page is based on the contribution of few articles on the subject, [{1}](https://www.ocamlpro.com/2018/11/21/an-introduction-to-tezos-rpcs-signing-operations/), [{2}](https://medium.com/@bakenrolls/sending-multiple-transactions-in-one-batch-using-tezos-rpc-6cab3a21f254), [{3}](https://medium.com/chain-accelerator/how-to-use-tezos-rpcs-16c362f45d64).\
+The content of this page is based on the contribution of few articles on this topic, [{1}](https://www.ocamlpro.com/2018/11/21/an-introduction-to-tezos-rpcs-signing-operations/), [{2}](https://medium.com/@bakenrolls/sending-multiple-transactions-in-one-batch-using-tezos-rpc-6cab3a21f254), [{3}](https://medium.com/chain-accelerator/how-to-use-tezos-rpcs-16c362f45d64).\
 There are also libraries such as [eztz](https://github.com/TezTech/eztz) and [ConseilJS](https://github.com/Cryptonomic/ConseilJS) available to perform the same type of operation without the need of the Tezos software.
 
 The idea here is to show how to forge and sign, for example a transaction, on a machine offline using only the Tezos software (rpc). The machine is connected through a local network to a second machine running a Tezos node live (the second machine is on the internet). This is not a strict requirement but it will facilitate certain steps of the procedure.
 
-The strict requirement is that the machine forging the operation also needs to run a Tezos node with the latest protocol, even if it is offline and no peers are found (_p2p.maintenance: Too few connections (0)_).      
+The strict requirement is that the machine forging the operation also needs to run a Tezos node with the latest protocol, even if it is offline and obviously no peers can be found (_p2p.maintenance: Too few connections (0)_).      
 Once the node is launched, we can retrieve the protocol hash:
 
 `/home/<user>/tezos/tezos-client rpc get /chains/main/blocks/head/protocols`
@@ -20,7 +20,7 @@ The parameters associated to the protocol are shown using the following command:
 `/home/<user>/tezos/tezos-client rpc get /chains/main/blocks/head/context/constants`
 
 Among the various parameters the constant useful for forging an operation is: "hard_gas_limit_per_operation": "800000".    
-Next we need the counter of the operations performed by the account that we want to use for the transaction. This information should be retrieved from the second machine. Assuming that the local ip address of the second machine is for example 192.168.0.9 and the file _config.json_ of this machine includes a line like this: _"rpc": {"listen-addr": "192.168.0.9:8736"_ where the port 8736 is arbitrary (see also [step F-24) on page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-09-02-19))), the following command can be used on the offline machine to send a request to the second machine:
+Next we need the counter of the operations performed by the account that we want to use for the transaction. This information should be retrieved from the second machine. Assuming that the local ip address of the second machine is for example 192.168.0.9 and the file _config.json_ of this second machine includes a line like this: _"rpc": {"listen-addr": "192.168.0.9:8736"_ where the port 8736 is arbitrary (see also [step F-24) on page [b]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-(aarch64-armv8)-to-run-Tezos-starting-from-the-plain-OS-(revised-09-02-19))), the following command can be used on the offline machine to send a request to the second machine:
 
 `/home/<user>/tezos/tezos-client -addr 192.168.0.9 -port 8736 rpc get /chains/main/blocks/head/context/contracts/tz-address-of-the-sender/counter`
 
@@ -29,7 +29,7 @@ We also need the hash of the head of the Tezos chain using:
 
 `/home/<user>/tezos/tezos-client --addr 192.168.0.9 -port 8736 rpc get /chains/main/blocks/head/hash`
 
-the output is something like this: _BLQG6Z3Q58HJ2vsrskk7Py1zjPeuMPSwvKWcWL9qgzT4o2tK5Kv_. As far as I understand an operation can be forget from a branch of the network that is not older than ~60 blocks, that means that the above hash code is usable to inject an operation within ~60 minutes from the above inquire (~1 block per minute).        
+the output is something like this: _BLQG6Z3Q58HJ2vsrskk7Py1zjPeuMPSwvKWcWL9qgzT4o2tK5Kv_. As far as I understand an operation can be forged from a branch of the network that is not older than ~60 blocks, that means that the above hash code is usable to inject an operation within ~60 minutes from the above inquire (~1 block per minute).        
 Now we can forge the operation (for example a transfer of 0.5 XTZ, or 500000 mutez):
 
 `/home/<user>/tezos/tezos-client -d /home/max/.tezos-client1 rpc post /chains/main/blocks/head/helpers/forge/operations with   '{"branch": "BLQG6Z3Q58HJ2vsrskk7Py1zjPeuMPSwvKWcWL9qgzT4o2tK5Kv","contents":[{"kind":"transaction","source":"tz-address-of-the-sender","destination":"tz-address-of-the-recipient","fee":"1284","counter":"2234","gas_limit": "10300","storage_limit":"0","amount":"500000"}]}'`
@@ -103,7 +103,7 @@ _consumed_gas": "10200"_ which is slightly below the gas we have used for the op
 
 The operation can also be pre-applied with the final parameters: 
 
-`/home/<user>/tezos/tezos-client -addr 10.0.0.8 -port 8736 rpc post /chains/main/blocks/head/helpers/preapply/operations with '[{"protocol":"Pt24m4xiPbLDhVgVfABUjirbmda3yohdN82Sp9FeuAXJ4eV9otd","branch":"BLQG6Z3Q58HJ2vsrskk7Py1zjPeuMPSwvKWcWL9qgzT4o2tK5Kv","contents":[{ "kind": "transaction","source":"tz-address-of-the-sender","destination":"tz-address-of-the-receiver","fee":"1284","counter": "2234","gas_limit":"10300","storage_limit":"0","amount":"500000"}],"signature":"edsigtkCcLbuypcx613n5eTTanaWVNrQtBWnspEdk7Qk4c8M44hbRr3vSxYwSWqCiAJ8cZQsGwhnMEkv2SCuL1W92Qyy56tc5Ah"}]'`
+`/home/<user>/tezos/tezos-client -addr 192.168.0.9 -port 8736 rpc post /chains/main/blocks/head/helpers/preapply/operations with '[{"protocol":"Pt24m4xiPbLDhVgVfABUjirbmda3yohdN82Sp9FeuAXJ4eV9otd","branch":"BLQG6Z3Q58HJ2vsrskk7Py1zjPeuMPSwvKWcWL9qgzT4o2tK5Kv","contents":[{ "kind": "transaction","source":"tz-address-of-the-sender","destination":"tz-address-of-the-receiver","fee":"1284","counter": "2234","gas_limit":"10300","storage_limit":"0","amount":"500000"}],"signature":"edsigtkCcLbuypcx613n5eTTanaWVNrQtBWnspEdk7Qk4c8M44hbRr3vSxYwSWqCiAJ8cZQsGwhnMEkv2SCuL1W92Qyy56tc5Ah"}]'`
 
 and make sure that the _"operation_result": { "status": "applied"_.
 Before actually injecting the operation the signature must be converted from base58check format (_edsigxxx_ or _sigxxx_) to a binary format (like the data) and part of the head and tail of the string should be removed 
@@ -141,12 +141,18 @@ _# use this if signed with remote-signer_\
 _# cut_output=$(echo $output | cut -c7-134)_\
 _echo "output:" $cut_output_
 
+The script was extracted from [here](https://github.com/figment-networks/tezos-batch-payments/blob/master/tezos-batch-payments.bash), the original source should be [this](https://github.com/grondilu/bitcoin-bash-tools/blob/master/bitcoin.sh).
 Save the above text on a file and make it executable (e.g. `chmod 777 binary_convert.sh`) then run it `./binary_convert.sh`, just replace the input _sign_ string with the the one for the actual operation.
 If the remote-signer is used then comment/uncomment the relevant lines near the end of the program.       
 The output is something like this:
 
 _edsigtkCcLbuypcx613n5eTTanaWVNrQtBWnspEdk7Qk4c8M44hbRr3vSxYwSWqCiAJ8cZQsGwhnMEkv2SCuL1W92Qyy56tc5Ah_\
 _output: 5EBBF12C0018EE580172FF31417331CB3F4442F10C18E2945A2FAB07EFA5C8873D09CC94B3FFA6D6A7557F0EF9663F0944A53911F343E37A79E2E7AFDA65370D_  
+
+Finally to inject the operation (for real), simply put together the converted signature and the data and submit the following command from the offline machine to the active Tezos node (second machine):
+
+`/home/<user>/tezos/tezos-client -addr 192.168.0.1 -port 8736 rpc post /injection/operation?chain=main with '"5ac6c138159603caf6cb86edecf17cb97fcdbb40c4565e1a1b6473b8c49bf3a0080000c7e427bcb6dbbd87e98b7282cd60b6ad85e12f20840ad0d90cbc5000a0c21e0000bc569ac8f60a30b1c78529f5322b92702cd4b336005EBBF12C0018EE580172FF31417331CB3F4442F10C18E2945A2FAB07EFA5C8873D09CC94B3FFA6D6A7557F0EF9663F0944A53911F343E37A79E2E7AFDA65370D"' `
+
 
 
 ### to be continued...
