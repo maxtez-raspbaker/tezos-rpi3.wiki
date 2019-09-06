@@ -37,8 +37,7 @@ and the output data would be something like this:
 
 _"5ac6c138159603caf6cb86edecf17cb97fcdbb40c4565e1a1b6473b8c49bf3a0080000c7e427bcb6dbbd87e98b7282cd60b6ad85e12f20840ad0d90cbc5000a0c21e0000bc569ac8f60a30b1c78529f5322b92702cd4b33600"_
 
-The _"fee"_ is the cost of a transfer, for example to a non-empty account, defined by the current protocol.
-_"gas_limit"_ seems arbitrary, however as will be shown later, it can be tested before injecting the operation, and eventually adjusted. _"storage_limit"_ is set to zero since it is not needed for a transfer.
+Note that the counter has been increased by one. The _"fee"_ is the cost of a transfer, for example to a non-empty account, defined by the current protocol. _"gas_limit"_ seems arbitrary, however as will be shown later, it can be tested before injecting the operation, and eventually adjusted. _"storage_limit"_ is set to zero since it is not needed for a transfer.
 
 The next step is to sign the data on the offline machine:
 
