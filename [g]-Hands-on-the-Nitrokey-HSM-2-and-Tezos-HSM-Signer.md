@@ -201,9 +201,6 @@ To generate a NIST-p256/secp256r1/prime256v1 key pair (tz3):
 `pkcs11-tool --module /usr/lib64/pkcs11/opensc-pkcs11.so --login --pin 123456 --keypairgen --key-type EC:prime256v1 --id 10 --label "my-first-tz3-key"`
 
 where the id number (10) and the label are arbitrary. Up to 300 key-pairs can be generated and stored using a command similar to the one above.\
-A practical note: in my tests I found that the sequence of key-pairs defined by the flags `--key-type`, `--id` and `--label` are unique and cannot be changed even after re-initializing the card. For example, if the above command
-refers to the third key-pair generated on the card and the Nitrokey HSM 2 is later re-initialized, the third key-pair after re-initialization will always have the same features (key-type, id, label), even if new flags are applied or if new DKEK keys are created/imported (or there are no DKEK keys at all). 
-
 To check the new keys:
 
 `pkcs11-tool --test --login --pin 123456`
