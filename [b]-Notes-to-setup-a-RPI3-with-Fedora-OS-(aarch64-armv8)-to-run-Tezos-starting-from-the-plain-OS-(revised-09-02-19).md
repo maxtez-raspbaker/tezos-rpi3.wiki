@@ -630,8 +630,9 @@ _&nbsp;&nbsp;&nbsp;"listen-addr": "192.168.0.5:8733",_
 
 where it is assumed that _192.168.0.5_ is the local ip address of the running node. To find out this ip address, type `ip a`. Now the remote machine can inquire the network by tapping into the running node. A simple test would be to type the following command on the remote machine:
 
-`/home/<user>/tezos/tezos-client -addr 192.168.0.5 rpc get /chains/main/blocks/head/helpers/current_level`
+`/home/<user>/tezos/tezos-client -addr 192.168.0.5 -port 8733 rpc get /chains/main/blocks/head/helpers/current_level`
 
+Note: a port must be opened through the firewall on the machine running the node (e.g. `firewall-cmd --permanent --zone=public --add-port=8733/tcp`, then to apply the change restart the firewall with `systemctl restart firewalld`)
 ***
 
 F-25) Use of the Tezos signer (locally and remotely)
