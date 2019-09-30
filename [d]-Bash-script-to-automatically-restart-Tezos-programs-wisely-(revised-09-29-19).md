@@ -270,7 +270,7 @@ _blockjp=${block[$jp]}_
  _echo $blockjp_\
  _echo \`expr $blockj \+ 15\` \`expr $current_block \+ 15 \+ $scale \* \( $blockj - $current_block \) \/ 10\` "scale" $scale_\
  _sleep_time=\`expr $sleep_time \+ 60 \* $scale \* \( $blockj - $current_block \) \/ 10 \`_\
- -echo "got it! restart later" $j $blockj `expr \( $blockj - $current_block \)` $sleep_time"sec"_\
+ -echo "got it! restart later" $j $blockj \`expr \( $blockj - $current_block \)\` $sleep_time"sec"_\
  _break 2_\
  _fi_
 
