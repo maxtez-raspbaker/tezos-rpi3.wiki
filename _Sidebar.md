@@ -1,5 +1,6 @@
 ### NEWS
 (archived NEWS on [page [j]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bh%5D-archived-NEWS/_edit))
+- ****10/18/19**** A new Tezos protocol has been activated (005). Some essential info in the [UPDATES page [i]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bi%5D-UPDATES)
 - ****09/06/19**** Next [page [h]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bh%5D-How-to-forge-and-sign-an-operation-offline-with-Tezos) on forging and signing operations offline using Tezos
 - ****09/02/19**** New [page [g]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bg%5D-Hands-on-the-Nitrokey-HSM-2-and-Tezos-HSM-Signer) on using the [Nitrokey HSM 2](https://shop.nitrokey.com/shop/product/nitrokey-hsm-2-7) with the [Tezos-hsm-signer](https://gitlab.com/polychainlabs/tezos-hsm-signer) from Polychain Labs
 - ****07/01/19****(revised 07/04/19) New info on how to poke a node remotely on a local network ([page [b] F-24](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bb%5D-Notes-to-setup-a-RPI3-with-Fedora-OS-%28aarch64-armv8%29-to-run-Tezos-starting-from-the-plain-OS-%28revised-09-02-19%29/)), 
