@@ -258,7 +258,7 @@ _for scale in \`seq 20 -2 10\`;_\
 _do_\
 _echo "scale" $scale"/10"_
 
-_for j in \`seq $((first_p+1)) $((imax-1))\`;_\
+_for j in \`seq $first_p $((imax-1))\`;_\
 _do_
 
 _blockj=${block[$j]}_\
