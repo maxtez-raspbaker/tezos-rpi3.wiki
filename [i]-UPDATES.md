@@ -2,7 +2,7 @@
 ****10/18/2019****: New Tezos protocol. The Tezos software must be upgraded (some instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-mainnet-and-zeronet-(revised-11-24-18))). Instructions on this wiki will be revised. In the meantime, replace the baker and endorser commands, 
 _tezos-baker-004-Pt24m4xi_ and _tezos-endorser-004-Pt24m4xi_ with _tezos-baker-005-PsBabyM1_ and _tezos-endorser-005-PsBabyM1_
 
-Originated accounts (KT1) are not necessary anymore to make a delegation. More later. Some info [here](https://gitlab.com/cryptiumlabs/tezos/blob/master/specs/migration_004_to_005.md)
+Originated accounts (KT accounts) are not necessary anymore to make a delegation. More later. Some info [here](https://gitlab.com/cryptiumlabs/tezos/blob/master/specs/migration_004_to_005.md)
 
 ***
 ****09/02/2019****: Small update to completely disable bluetooth and wifi on boot
