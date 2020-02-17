@@ -1,6 +1,6 @@
 ***
 ****02/19/2020****: Tezos is a great project that unfortunately took a path that RPI3 cannot follow anymore.
-If you believe that RPI4 can be a viable alternative, there are a couple of very good links to get started:      
+If you believe that RPI4 can be a viable alternative, there are a couple of very good places to get started:      
 https://asbjornenge.com/tezpi/          
 https://www.tezos.org.sg/the-berry-good-guide-to-setting-up-tezos-node-baker-using-raspberry-pi-ubuntu/          
 
