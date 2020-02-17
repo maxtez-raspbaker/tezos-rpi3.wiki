@@ -6,7 +6,7 @@ https://www.tezos.org.sg/the-berry-good-guide-to-setting-up-tezos-node-baker-usi
 
 I wish all the best to Tezos!
 
-p.s. RPI3 are alive and well, baking on the [Dune network](https://dune.readthedocs.io/en/stable/)
+p.s. RPI3 are alive and well, baking on the [Dune network](https://dune.readthedocs.io/en/stable/overview.html)
 
 ***
 ****10/18/2019****: New Tezos protocol. The Tezos software must be upgraded (some instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-mainnet-and-zeronet-(revised-11-24-18))).      
