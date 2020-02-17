@@ -1,4 +1,14 @@
 ***
+****02/19/2020****: Tezos is a great project that unfortunately took a path that RPI3 cannot follow anymore.
+If you believe that RPI4 can be a viable alternative, there are a couple of very good links to get started:      
+https://asbjornenge.com/tezpi/          
+https://www.tezos.org.sg/the-berry-good-guide-to-setting-up-tezos-node-baker-using-raspberry-pi-ubuntu/          
+
+I wish all the best to Tezos!
+
+p.s. RPI3 are alive and well, baking on the [Dune network](https://dune.readthedocs.io/en/stable/)
+
+***
 ****10/18/2019****: New Tezos protocol. The Tezos software must be upgraded (some instructions on [page [c]](https://github.com/maxtez-raspbaker/tezos-rpi3/wiki/%5Bc%5D-Some-unpolished-instructions-on-installing-OCaml-and-compiling-Tezos-for-the-mainnet-and-zeronet-(revised-11-24-18))).      
 This wiki will be revised soon. In the meantime, replace the baker and endorser commands, 
 _tezos-baker-004-Pt24m4xi_ and _tezos-endorser-004-Pt24m4xi_ with _tezos-baker-005-PsBabyM1_ and _tezos-endorser-005-PsBabyM1_
